@@ -2,12 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>
-/* 임시(2026-10-31 20:30 KST부터 24시간): 명함 QR → Chance's Tales 로 보낸다. 기한이 지나면 아무 일도 안 한다 — 지울 때 이 블록만.
-   포트폴리오를 보려면 ?stay=1 */
-if (Date.now() < Date.parse('2026-11-01T20:30:00+09:00') && !/[?&]stay=1/.test(location.search))
-  location.replace('https://euichanlee0608-svg.github.io/global-footnotes/');
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Euichan Lee</title>
 <meta name="description" content="Euichan Lee, mechanical engineering undergraduate at Korea University. DFT, sequential optimization, reliability-based design, and the limits of each result.">
@@ -118,6 +112,15 @@ details[open]:not(.closing) .mark{background:var(--ink);border-color:var(--ink)}
 details[open]:not(.closing) .mark::before,details[open]:not(.closing) .mark::after{background:var(--bg)}
 details[open]:not(.closing) .mark::after{transform:translate(-50%,-50%) rotate(0deg)}
 
+/* one small picture per research/project row: the real figure or its data, so the page says something before anything is opened */
+.has-thumb summary{grid-template-columns:148px minmax(0,1fr) 36px;column-gap:20px}
+.has-thumb .mark{grid-column:3}
+.thumb{display:block;width:148px;height:111px;object-fit:cover;border:1px solid var(--line);margin-top:4px}
+svg.thumb{background:var(--surf);fill:var(--ink);font:500 11.5px "IBM Plex Sans",sans-serif}
+svg.thumb path{fill:none;stroke-width:1.6}
+svg.thumb .g{stroke:var(--line)} svg.thumb .k{stroke:var(--ink)} svg.thumb .d{stroke:var(--ink3);stroke-dasharray:4 3}
+svg.thumb .m,svg.thumb .o{fill:var(--ink3)}
+
 /* opened body: tied to its title by a rule on the left, a little smaller, fades in */
 .more{margin:0 0 26px;padding:2px 0 2px 22px;border-left:2px solid var(--ink);max-width:44rem;font-size:15.5px}
 @keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -137,8 +140,6 @@ figure{margin:18px 0 8px}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
 figcaption{font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:8px}
 figcaption b{font-weight:600;color:var(--ink2)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:start}
-.split figure{margin-top:0}
 
 .plain{list-style:none;padding:0;margin:0}
 .plain li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink2)}
@@ -162,27 +163,49 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
   .aff{margin-bottom:12px}
   .langbar{margin-bottom:8px}
   .asks{margin-bottom:14px}
-  .toc{display:flex;gap:4px;position:sticky;top:0;z-index:2;background:var(--bg);margin:8px -16px 0;padding:6px 16px;border-top:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .toc{display:flex;gap:2px;justify-content:space-between;font-size:14.5px;position:sticky;top:0;z-index:2;background:var(--bg);margin:8px -16px 0;padding:6px 16px;border-top:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
   .toc li{flex:none}
-  .toc a{display:block;padding:8px 10px;white-space:nowrap;min-height:44px;line-height:28px}
+  .toc a{display:block;padding:8px 4px;white-space:nowrap;min-height:44px;line-height:28px}
   .toc a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--ink)}
   .lead{margin:20px 0 28px}
-  .split{grid-template-columns:minmax(0,1fr)}
-  .split figure{max-width:240px}
 }
 @media (max-width:640px){
+  /* rows read at full width: the picture floats beside the title only, and the mark sits in the last line */
+  summary,.has-thumb summary{display:block;position:relative;padding:22px 0 20px}
+  .has-thumb .thumb{float:right;width:104px;height:78px;margin:4px 0 8px 14px}
+  summary .mark,.has-thumb .mark{position:absolute;right:0;bottom:18px;margin:0}
+  summary > div > p:last-child{padding-right:46px}
+  .where,.when,.uses{font-size:14.5px;color:var(--ink2)}
+  .gist{color:var(--ink);line-height:1.65;margin-top:8px}
+  .uses{color:var(--ink3)}
+  .more{padding:0;border-left:0;font-size:16px;margin-bottom:32px}
+  .more p,.more ul{color:var(--ink)}
+  .more p{margin-bottom:16px}
+  .did li,.limit{font-size:15px}
+  .limit{color:var(--ink2)!important}
+  figcaption{font-size:14.5px;color:var(--ink2)}
+  /* header: language beside the name, so the first item shows on the first screen */
+  .wrap{display:block;position:relative}
+  .side{display:contents} /* lets the tab bar stay on top for the whole page */
+  .langbar{position:absolute;top:26px;right:16px;margin:0}
+  main,.pane{scroll-margin-top:62px}
+  .name-ko{margin:4px 0 10px}
+  .asks{margin-bottom:8px}
+  .lead,html[lang="ko"] .lead{font-size:18px;line-height:1.6;margin:16px 0 24px}
+  html[lang="ko"] .lead{font-size:16.5px;line-height:1.75}
+  .js main:has(#research:not(.on)) .lead{display:none}
+  .js main:has(#research:not(.on)){padding-top:22px}
   .name{font-size:32px}
   h2{font-size:28px}
   html[lang="ko"] h2{font-size:22px}
   .top{flex-direction:column;gap:0}
   .when{white-space:normal}
-  .more{padding-left:16px}
   .did{grid-template-columns:minmax(0,1fr)}
   .did ul{grid-template-columns:minmax(0,1fr)}
   .did b{margin-bottom:4px}
   .plain li,.skills li{grid-template-columns:minmax(0,1fr);gap:0}
   .skills .sk-head{display:none}
-  .langopt{min-height:44px;padding:0 18px;font-size:14px}
+  .langopt{min-height:44px;padding:0 12px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.lang-thumb,.mark,.mark::before,.mark::after{transition:none}.js .pane.on{animation:none}}
 
@@ -249,6 +272,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <li><a href="#research"><span lang="en">Research</span><span lang="ko">연구</span></a></li>
     <li><a href="#experience"><span lang="en">Experience</span><span lang="ko">경력</span></a></li>
     <li><a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a></li>
+    <li><a href="#awards"><span lang="en">Awards</span><span lang="ko">수상</span></a></li>
     <li><a href="#education"><span lang="en">Education</span><span lang="ko">학력·기술</span></a></li>
   </ul>
 </aside>
@@ -263,29 +287,47 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <h2><span lang="en">Research</span><span lang="ko">연구</span></h2>
     <p class="pane-note"><span lang="en">Open an item for the method, results and limits.</span><span lang="ko">항목을 열면 방법·결과·한계를 보실 수 있습니다.</span></p>
 
-    <details class="entry">
+    <details class="entry has-thumb">
       <summary>
+        <img class="thumb" src="assets/figures/thumb_dft.png" alt="" width="480" height="360">
         <div>
-          <div class="top"><h3><span lang="en">Which oxygen group drives an rGO humidity sensor (DFT)</span><span lang="ko">rGO 습도 센서의 신호를 만드는 산소 작용기 (DFT)</span></h3><span class="when"><span lang="en">Sep 2026 - present</span><span lang="ko">2026.09 – 진행 중</span></span></div>
+          <div class="top"><h3><span lang="en">Can water dipoles explain an rGO humidity sensor's voltage? (DFT)</span><span lang="ko">rGO 습도 센서의 전압, 물 쌍극자로 설명되는가 (DFT)</span></h3><span class="when"><span lang="en">Sep - Dec 2026</span><span lang="ko">2026.09 – 12</span></span></div>
           <p class="where"><span lang="en">Materials Innovation Lab (Prof. Byungseok Seo), Korea University</span><span lang="ko">고려대학교 Materials Innovation Lab (서병석 교수)</span></p>
-          <p class="gist"><span lang="en">Comparing, by first-principles calculation, which oxygen group produces the signal in the lab's rGO humidity sensor.</span><span lang="ko">연구실 rGO 습도 센서의 신호를 어떤 산소 작용기가 만드는지 제일원리 계산으로 비교하고 있습니다.</span></p>
-          <p class="uses"><span lang="en">Quantum ESPRESSO (PBE+D3) · adsorption modeling · cost and convergence testing · Python</span><span lang="ko">Quantum ESPRESSO (PBE+D3) · 흡착 구조 모델링 · 계산 비용·수렴 점검 · Python</span></p>
+          <p class="gist"><span lang="en">In a simplified model the effect is large enough. Whether it follows humidity as measured could not be decided, and I state which measurement would decide it.</span><span lang="ko">단순화한 모형에서 신호의 크기는 설명됩니다. 습도에 따른 변화까지 맞는지는 판정하지 못했고, 무엇을 재면 가릴 수 있는지 정리했습니다.</span></p>
+          <p class="uses"><span lang="en">Quantum ESPRESSO (PBE+D3) · molecular dynamics with a machine-learned potential (MACE) · site-occupancy model · sensitivity analysis</span><span lang="ko">Quantum ESPRESSO (PBE+D3) · 기계학습 퍼텐셜(MACE) 분자동역학 · 자리 점유 모형 · 민감도 분석</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Built water-adsorption models on four surfaces</li><li>Found and fixed three bugs in the structure-building code</li><li>Measured memory and time per cell size, then chose the cell</li><li>Limited the claim to what DFT error allows</li></ul><ul lang="ko"><li>표면 4종의 물 흡착 모델 구축</li><li>구조 생성 코드의 버그 3개 발견·수정</li><li>셀 크기별 메모리·시간을 재고 셀 크기 결정</li><li>DFT 오차가 허용하는 범위로 주장 한정</li></ul></div>
-        <p lang="en">The lab's rGO sensor, made by electrically assisted thermal stamping (EATS), outputs 0.71 to 3.03 mV as relative humidity rises from 50 to 100%. The usual explanation is water adsorbing on oxygen groups, but no one has calculated which group carries most of the effect. I place one water molecule on graphene, epoxy, hydroxyl and carboxyl sites and compute adsorption energy, charge transfer and work-function shift under the same settings (Quantum ESPRESSO, PBE+D3, dipole correction).</p>
-        <p lang="ko">연구실이 EATS 공정으로 만든 rGO 센서는 상대습도가 50%에서 100%로 오를 때 0.71 mV에서 3.03 mV의 전압을 냅니다. 물 분자가 산소 작용기에 흡착해 생기는 신호로 설명되지만, 어느 작용기가 주된 역할을 하는지 계산한 결과는 아직 없습니다. 그래핀·에폭시·하이드록시·카복실 기판에 물 분자를 하나씩 올리고, 흡착에너지·전하 이동·일함수 변화를 같은 계산 조건(Quantum ESPRESSO, PBE+D3, 쌍극자 보정)으로 구하고 있습니다.</p>
-        <p lang="en">So far I fixed three bugs in the model-building code (a bond shortened by the order of structural edits, an upside-down water molecule, a vacuum layer that was too thin), measured the cost of larger cells (a 5×5 cell took 18.4 GB and about 15 minutes per SCF cycle, so I use 3×3), and have nine calculations running.</p>
-        <p lang="ko">지금까지 모델 생성 코드의 버그 3개(구조 변형 순서 때문에 결합 길이가 짧아지는 문제, 뒤집힌 물 분자, 얇은 진공층)를 고쳤습니다. 셀 크기별 비용도 측정했는데, 5×5 셀은 메모리 18.4 GB에 SCF 1회 약 15분이 걸려 3×3 셀로 정했습니다. 현재 계산 9건이 돌고 있습니다.</p>
-        <p class="limit" lang="en"><b>Limits</b>DFT error is larger than the energy range that humidity changes, so I claim only the ranking between groups, not absolute values or a fit to the humidity curve. Lateral interaction in a 3×3 cell and other mechanisms such as ionic conduction are not ruled out.</p>
-        <p class="limit" lang="ko"><b>한계</b>DFT 오차가 습도 변화에 해당하는 에너지 범위보다 큽니다. 그래서 절댓값이나 습도-신호 곡선이 아니라 작용기 사이의 순위까지만 주장합니다. 3×3 셀의 측면 상호작용, 이온 전도 같은 다른 메커니즘은 배제하지 못했습니다.</p>
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Modeled 12 states: four surface sites, one to four water molecules</li><li>Trained a machine-learned potential and averaged over room-temperature motion</li><li>Linked humidity to voltage with a site-occupancy model</li><li>Re-ran the model under 144 combinations of assumptions</li></ul><ul lang="ko"><li>자리 4종과 물 1~4개로 표면 상태 12개 모델링</li><li>기계학습 퍼텐셜을 학습시켜 상온의 움직임까지 평균</li><li>자리 점유 모형으로 습도와 전압 연결</li><li>가정을 144가지로 바꿔 결론이 유지되는지 확인</li></ul></div>
+        <p lang="en">The lab's reduced graphene oxide (rGO) sensor gives 0.71 mV at 50% relative humidity and 3.03 mV at 100%, and responds in 5.75 s (Seo et al., <i>Adv. Mater.</i>, 2026). The paper attributes the voltage to the dipole layer of water adsorbed on the surface. I used density functional theory to test whether that explanation agrees with three measured quantities: the size of the signal, its dependence on humidity, and the response time.</p>
+        <p lang="ko">연구실의 rGO 센서는 상대습도 50%에서 0.71 mV, 100%에서 3.03 mV를 내고 5.75초 만에 반응합니다(Seo et al., <i>Adv. Mater.</i>, 2026). 논문은 이 전압을 표면에 붙은 물의 쌍극자층으로 설명합니다. 이 설명이 측정값 세 가지, 곧 신호의 크기와 습도 의존성, 응답 시간과 맞는지 제일원리(DFT) 계산으로 확인했습니다.</p>
+        <p lang="en">I placed water on an 18-carbon sheet that was bare or carried one epoxy, hydroxyl or carboxyl group, and took the effect of water as the work-function change from the same structure with the water deleted. In some states the relaxed structure and the room-temperature average had opposite signs, so I trained a MACE potential on the DFT data, ran 120 ps of molecular dynamics, and recomputed 14 to 15 snapshots per state with DFT.</p>
+        <p lang="ko">탄소 18개짜리 그래핀 조각에 맨 표면, 에폭시, 하이드록시, 카복실 자리를 만들고 물을 붙였습니다. 물의 효과는 같은 구조에서 물만 지웠을 때와의 일함수 차이로 정의했습니다. 멈춘 구조와 상온 평균의 부호가 반대인 상태가 있어, DFT 데이터로 학습시킨 MACE로 120 ps를 움직인 뒤 상태마다 14~15장면을 DFT로 다시 계산해 평균했습니다.</p>
+        <figure>
+          <picture><source media="(max-width:640px)" srcset="assets/figures/dft_structures_m.png" width="938" height="1512"><img src="assets/figures/dft_structures.png" alt="Relaxed structures of two water molecules on bare, epoxy, hydroxyl and carboxyl graphene sites, from above and from the side." width="1870" height="744" loading="lazy"></picture>
+          <figcaption><span lang="en"><b>Fig. 1.</b> Two water molecules on each of the four sites after relaxation, seen from above and from the side. Carbon is grey, oxygen red, hydrogen white.</span><span lang="ko"><b>그림 1.</b> 자리 네 종류에 물 분자 두 개가 붙은 안정 구조를 위와 옆에서 본 모습입니다. 회색은 탄소, 빨간색은 산소, 흰색은 수소입니다.</span></figcaption>
+        </figure>
+        <ul lang="en">
+          <li>Size is not the obstacle. The calculated shift in surface potential is larger than the measured voltage change, so the size can match even if only part of it reaches the electrodes.</li>
+          <li>The humidity dependence could not be decided. The answer changes with the humidity at which the sensor reads zero, and measurements exist only from 50% up. Data below 50% would settle it.</li>
+          <li>In this model the response above 50% humidity comes from epoxy sites, because hydroxyl and carboxyl sites are already nearly full.</li>
+          <li>The response time was narrowed to two candidates: release of the most strongly bound water, and vapor transport across the air layer. Varying the flow rate would separate them.</li>
+        </ul>
+        <ul lang="ko">
+          <li>크기는 걸림돌이 아니었습니다. 계산한 표면 전위 변화가 측정된 전압 변화보다 커서, 그중 일부만 전극에 나타나도 크기는 맞을 수 있습니다.</li>
+          <li>습도 의존성은 판정하지 못했습니다. 센서가 0을 읽는 습도를 어디로 두느냐에 따라 답이 달라지는데, 측정값은 50% 이상에만 있습니다. 50% 아래를 재면 가릴 수 있습니다.</li>
+          <li>이 모형에서 습도 50% 위의 반응은 에폭시 자리에서 나옵니다. 하이드록시와 카복실 자리는 이미 거의 차 있기 때문입니다.</li>
+          <li>응답 시간의 원인은 두 가지로 좁혔습니다. 가장 세게 붙은 물이 떨어지는 과정과 공기층을 건너는 수증기의 이동입니다. 유속을 바꿔 재면 둘을 가릴 수 있습니다.</li>
+        </ul>
+        <p class="limit" lang="en"><b>Limits</b>Everything here holds only inside a simplified model: one site on a small sheet, assumed site densities, no water between sheets. I did not calculate what share of the potential shift appears as voltage, or its sign, and ion transport remains an open candidate. The results are unpublished, so calculated values are left out of this page.</p>
+        <p class="limit" lang="ko"><b>한계</b>모든 결론은 단순화한 모형 안에서만 성립합니다. 작은 판 위의 자리 하나만 다뤘고, 자리 밀도는 가정했으며, 판 사이의 물은 넣지 않았습니다. 전위 변화 중 얼마가 전압으로 나타나는지와 전압의 부호는 계산하지 못했고, 이온 이동도 배제되지 않은 후보입니다. 미발표 결과라 계산값은 이 페이지에 싣지 않았습니다.</p>
       </div>
     </details>
 
-    <details class="entry">
+    <details class="entry has-thumb">
       <summary>
+        <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><path class="g" d="M16 100H144"/><path class="d" d="M132 24V100"/><path class="k" d="M16 44H79.8M16 64H74M16 84H114.6"/><circle cx="79.8" cy="44" r="4"/><circle cx="74" cy="64" r="4"/><circle cx="114.6" cy="84" r="4"/><text x="88" y="48">22</text><text x="82" y="68">20</text><text x="98" y="78">34</text><text class="m" x="132" y="18" text-anchor="middle">40</text><text class="m" x="16" y="114">0</text></svg>
         <div>
           <div class="top"><h3><span lang="en">Should the lab adopt sequential (Bayesian) optimization?</span><span lang="ko">순차 최적화(베이지안 최적화) 도입 검토</span></h3><span class="when"><span lang="en">Aug 2026</span><span lang="ko">2026.08</span></span></div>
           <p class="where"><span lang="en">Independent study, 21-page report to the Materials Innovation Lab</span><span lang="ko">개인 수행, Materials Innovation Lab 보고서(21쪽)</span></p>
@@ -315,8 +357,9 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
       </div>
     </details>
 
-    <details class="entry">
+    <details class="entry has-thumb">
       <summary>
+        <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><path class="g" d="M16 100H144"/><path class="d" d="M26 53.3L74 76.7L122 100"/><path class="k" d="M26 100L74 53.3L122 30"/><circle cx="26" cy="100" r="4"/><circle cx="74" cy="53.3" r="4"/><circle cx="122" cy="30" r="4"/><circle class="o" cx="26" cy="53.3" r="4"/><circle class="o" cx="74" cy="76.7" r="4"/><circle class="o" cx="122" cy="100" r="4"/><text x="129" y="34">30%</text><text class="m" x="129" y="95">0%</text></svg>
         <div>
           <div class="top"><h3><span lang="en">Can a small local LLM learn an engineer's judgment?</span><span lang="ko">엔지니어의 판단을 로컬 소형 LLM이 배울 수 있는가</span></h3><span class="when">2026</span></div>
           <p class="where"><span lang="en">Poster, KU AI Forum 2026 (supported by HUSS and the National Research Foundation of Korea)</span><span lang="ko">2026 KU AI 포럼 포스터 발표 (인문사회디지털융합인재양성사업단·한국연구재단 지원)</span></p>
@@ -332,8 +375,8 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <p lang="en">Committing to one dominant variable came from the instruction alone: 66.7% to 100% on the large model and 66.7% to 95.8% on the small one. Agreement with my actual choice rose only on the large model, from 0% to 30%. In blind comparison, the instruction-only answers were preferred 16 to 8.</p>
         <p lang="ko">지배 변수 하나를 정하는 형식은 지시만으로 대형 모델 66.7→100%, 소형 모델 66.7→95.8%까지 올라갔습니다. 반면 제 실제 선택과의 일치는 대형 모델에서만 0→30%로 올랐습니다. 조건을 가린 비교에서는 지시만 준 답이 16 대 8로 더 많이 선택됐습니다.</p>
         <figure>
-          <img src="assets/figures/tacit_transfer.png" alt="Decision format rises on both models with instruction; agreement with my choice rises only on the cloud model." width="1870" height="765" loading="lazy">
-          <figcaption><span lang="en"><b>Fig. 1.</b> Form and content separate. Form rises with the instruction on both models (left); agreement with my choice rises only on the cloud model (right).</span><span lang="ko"><b>그림 1.</b> 형식과 내용이 갈립니다. 형식은 지시만으로 두 모델 모두 오르고(왼쪽), 제 선택과의 일치는 클라우드 모델에서만 오릅니다(오른쪽).</span></figcaption>
+          <picture><source media="(max-width:640px)" srcset="assets/figures/tacit_transfer_m.png" width="935" height="1510"><img src="assets/figures/tacit_transfer.png" alt="Decision format rises on both models with instruction; agreement with my choice rises only on the cloud model." width="1870" height="765" loading="lazy"></picture>
+          <figcaption><span lang="en"><b>Fig. 2.</b> Form and content separate. Form rises with the instruction on both models (first graph); agreement with my choice rises only on the cloud model (second graph).</span><span lang="ko"><b>그림 2.</b> 형식과 내용이 갈립니다. 형식은 지시만으로 두 모델 모두 오르고(첫 번째 그래프), 제 선택과의 일치는 클라우드 모델에서만 오릅니다(두 번째 그래프).</span></figcaption>
         </figure>
         <p class="limit" lang="en"><b>Limits</b>The content result rests on ten held-out items and is not significant (Fisher p = 0.21). One seed, one grading model and one local model were tested, and I judged content agreement myself.</p>
         <p class="limit" lang="ko"><b>한계</b>내용 일치 결과는 10문항에 근거하며 유의하지 않습니다(Fisher p = 0.21). 시드·채점 모델·로컬 모델이 각각 하나였고, 내용 일치 판정은 제가 직접 했습니다.</p>
@@ -343,21 +386,21 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
 
   <section id="experience" class="pane">
     <h2><span lang="en">Experience</span><span lang="ko">경력</span></h2>
-    <p class="pane-note"><span lang="en">Work, programs and awards.</span><span lang="ko">인턴, 참여 사업, 수상.</span></p>
+    <p class="pane-note"><span lang="en">Research, internship and programs.</span><span lang="ko">연구실, 인턴, 참여 사업.</span></p>
 
     <details class="entry">
       <summary>
         <div>
           <div class="top"><h3><span lang="en">Undergraduate researcher, Materials Innovation Lab</span><span lang="ko">Materials Innovation Lab 학부연구생</span></h3><span class="when"><span lang="en">Sep 2026 - present</span><span lang="ko">2026.09 – 현재</span></span></div>
           <p class="where"><span lang="en">Korea University, Prof. Byungseok Seo</span><span lang="ko">고려대학교, 서병석 교수 연구실</span></p>
-          <p class="gist"><span lang="en">Running first-principles calculations on the lab's rGO humidity sensor.</span><span lang="ko">연구실 rGO 습도 센서의 제일원리 계산을 맡고 있습니다.</span></p>
-          <p class="uses"><span lang="en">DFT · materials modeling · research computing</span><span lang="ko">DFT · 소재 모델링 · 연구 계산</span></p>
+          <p class="gist"><span lang="en">First-principles study of the lab's rGO humidity sensor, completed in December 2026.</span><span lang="ko">연구실 rGO 습도 센서의 제일원리 계산 연구를 2026년 12월에 마쳤습니다.</span></p>
+          <p class="uses"><span lang="en">DFT · molecular dynamics · research computing</span><span lang="ko">DFT · 분자동역학 · 연구 계산</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <p lang="en">The lab works on nanomaterial films made by electrically assisted thermal stamping (EATS). My part is computational: modeling how water interacts with oxygen groups on rGO, so the sensor's mechanism can be argued from calculation rather than assumption. <a href="https://matinnovlab.com/" target="_blank" rel="noopener">Lab website</a></p>
-        <p lang="ko">연구실은 EATS 공정으로 만든 나노소재 필름을 연구합니다. 제 몫은 계산 쪽으로, rGO의 산소 작용기와 물 분자의 상호작용을 모델링해 센서 메커니즘을 가정이 아니라 계산으로 설명하는 일입니다. <a href="https://matinnovlab.com/" target="_blank" rel="noopener">연구실 웹사이트</a></p>
+        <p lang="en">The lab works on nanomaterial films made by electrically assisted thermal stamping (EATS). My part is computational: testing the proposed mechanism of the rGO humidity sensor against its measured values (first item under Research). <a href="https://matinnovlab.com/" target="_blank" rel="noopener">Lab website</a></p>
+        <p lang="ko">연구실은 EATS 공정으로 만든 나노소재 필름을 연구합니다. 저는 계산을 맡아, rGO 습도 센서의 작동 원리로 제시된 설명이 측정값과 맞는지 확인했습니다(연구 탭 첫 항목). <a href="https://matinnovlab.com/" target="_blank" rel="noopener">연구실 웹사이트</a></p>
       </div>
     </details>
 
@@ -365,17 +408,19 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
       <summary>
         <div>
           <div class="top"><h3><span lang="en">Design optimization intern, NumeReal</span><span lang="ko">NumeReal 설계최적화 인턴</span></h3><span class="when"><span lang="en">Aug 2026 - Jan 2027 (expected)</span><span lang="ko">2026.08 – 2027.01 (예정)</span></span></div>
-          <p class="gist"><span lang="en">Benchmarking commercial optimization tools. In a side study, a surrogate optimum labeled 95% reliable turned out 1.3% reliable on the real solver.</span><span lang="ko">상용 최적화 도구를 벤치마킹하고 있습니다. 따로 진행한 실험에서는 대리모델이 '신뢰도 95%'라고 낸 해가 실제 solver에서 1.3%였습니다.</span></p>
-          <p class="uses"><span lang="en">HyperStudy · optiSLang · PIAnO · HyperMesh PhysicsAI · Python API automation · RBDO (SORA, FORM)</span><span lang="ko">HyperStudy · optiSLang · PIAnO · HyperMesh PhysicsAI · Python API 자동화 · RBDO(SORA, FORM)</span></p>
+          <p class="gist"><span lang="en">Benchmarking commercial optimization tools. In a study of my own, only 7 of 32 surrogate-based optima met the constraint on the real solver.</span><span lang="ko">상용 최적화 도구를 벤치마킹하고 있습니다. 따로 진행한 실험에서는 대리모델이 찾은 최적해 32개 중 7개만 실제 solver에서 제약을 만족했습니다.</span></p>
+          <p class="uses"><span lang="en">HyperStudy · optiSLang · PIAnO · HyperMesh PhysicsAI · Python API automation · RBDO</span><span lang="ko">HyperStudy · optiSLang · PIAnO · HyperMesh PhysicsAI · Python API 자동화 · RBDO</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Benchmark four commercial optimization and CAE tools</li><li>Automated 1,420 tutorial runs through the Python API</li><li>Checked surrogate optima against the real solver</li></ul><ul lang="ko"><li>상용 최적화·CAE 도구 4종 벤치마킹</li><li>Python API로 튜토리얼 1,420건 자동 실행</li><li>대리모델 최적해를 실제 solver로 재검증</li></ul></div>
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Benchmark four commercial optimization and CAE tools</li><li>Ran the real solver about 3,600 times on tutorial problems</li><li>Re-evaluated every reported optimum on the solver</li></ul><ul lang="ko"><li>상용 최적화·CAE 도구 4종 벤치마킹</li><li>튜토리얼 문제에서 실제 solver 약 3,600회 실행</li><li>보고된 최적해를 모두 solver로 재평가</li></ul></div>
         <p lang="en">At work I benchmark commercial optimization and CAE tools: Altair HyperStudy, Ansys optiSLang, PIDOTECH PIAnO and Altair HyperMesh PhysicsAI.</p>
         <p lang="ko">업무로는 상용 최적화·CAE 도구(Altair HyperStudy, Ansys optiSLang, 피도텍 PIAnO, Altair HyperMesh PhysicsAI)를 벤치마킹하고 있습니다.</p>
-        <p lang="en">Separately, on my own time, I scripted two public HyperStudy tutorials through its Python API and ran all 1,420 combinations of optimization, reliability and RBDO settings. A surrogate optimum reported as 95% reliable was 1.3% reliable on the real solver, and SORA was the only RBDO method that hit its target. The lesson I wrote up: check a surrogate's optimum against the solver, never against the same surrogate.</p>
-        <p lang="ko">이와 별도로 개인 시간에 HyperStudy 공개 튜토리얼 2종을 Python API로 자동화해, 최적화·신뢰성·RBDO 설정 조합 1,420건을 모두 돌렸습니다. 대리모델이 '신뢰도 95%'라고 보고한 해는 실제 solver에서 1.3%였고, 목표 신뢰도를 실제로 맞춘 RBDO 기법은 SORA 하나였습니다. 결론은 대리모델이 찾은 해를 같은 대리모델이 아니라 실제 solver로 확인해야 한다는 것입니다.</p>
+        <p lang="en">Separately, on my own time, I tested when surrogate-based optimization can be trusted, using public HyperStudy tutorial problems. Every reported optimum was re-evaluated on the solver and against a 1,000-point validation set. Only 7 of 32 surrogate-based optima met the constraint, against 8 of 8 found directly with the solver, and a design reported at 95.3% reliability measured 1.3% over 300 solver runs.</p>
+        <p lang="ko">이와 별도로 개인 시간에, 대리모델 기반 최적화의 결과를 언제 믿을 수 있는지 HyperStudy 공개 튜토리얼 문제로 확인했습니다. 보고된 최적해는 모두 solver와 1,000점 검증 세트로 다시 평가했습니다. 대리모델로 얻은 최적해 32개 중 제약을 만족한 것은 7개였고, solver로 직접 구한 8개는 모두 만족했습니다. 신뢰도 95.3%로 보고된 설계는 solver 300회에서 1.3%였습니다.</p>
+        <p lang="en">I also tested ways to screen out bad optima. Requiring four surrogates to agree rejected all 34 violating designs but also 4 of 6 valid ones, and staged sampling cut the worst-case bias 11.6 times. My recommendation: check a surrogate's optimum on the solver, never on the same surrogate.</p>
+        <p lang="ko">잘못된 해를 걸러내는 방법도 시험했습니다. 대리모델 4종이 모두 동의해야 통과시키면 위반 설계 34개를 전부 걸렀지만 가능한 설계 6개 중 4개도 탈락했고, 단계적 표본 추출은 최악의 편향을 11.6배 줄였습니다. 결론은 대리모델이 찾은 해를 같은 대리모델이 아니라 실제 solver로 확인해야 한다는 것입니다.</p>
       </div>
     </details>
 
@@ -384,15 +429,108 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <div>
           <div class="top"><h3><span lang="en">Next-Generation Engineer program (PRAXIS)</span><span lang="ko">2026 차세대 공학자 양성사업 (PRAXIS 사업단)</span></h3><span class="when"><span lang="en">Oct 2026 - Feb 2027</span><span lang="ko">2026.10 – 2027.02</span></span></div>
           <p class="where"><span lang="en">Selected as an Excellent Research Team, Dec 2026</span><span lang="ko">우수연구팀 선정 (2026.12)</span></p>
-          <p class="gist"><span lang="en">I own the drone safety constraint in a subway, ground and drone logistics optimization project. In progress.</span><span lang="ko">지하철·지상·드론을 잇는 물류 최적화 과제에서 드론 안전 제약을 맡고 있습니다(진행 중).</span></p>
-          <p class="uses"><span lang="en">Gaussian process regression · FORM reliability analysis · Monte Carlo simulation</span><span lang="ko">가우시안 프로세스 회귀 · FORM 신뢰성 해석 · 몬테카를로 시뮬레이션</span></p>
+          <p class="gist"><span lang="en">I own the drone safety limits in a project that picks subway hub stations for parcel delivery in Seoul. In progress.</span><span lang="ko">서울 자치구별 지하철 택배 허브역을 고르는 과제에서 드론 안전 제약을 맡고 있습니다(진행 중).</span></p>
+          <p class="uses"><span lang="en">Energy model calibration · FORM reliability analysis · Monte Carlo simulation</span><span lang="ko">에너지 모형 보정 · FORM 신뢰성 해석 · 몬테카를로 시뮬레이션</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Correct a drone energy model with GP regression on 209 flights</li><li>Set a payload limit with FORM under weather uncertainty</li><li>Verify the failure rate by Monte Carlo</li></ul><ul lang="ko"><li>비행 기록 209건으로 드론 에너지 모델을 GP 보정</li><li>기상 불확실성을 넣은 FORM으로 적재 상한 산정</li><li>몬테카를로로 사고율 검증</li></ul></div>
-        <p lang="en">Team of four, project "Optimizing a ground, subway and air logistics system". Freight rides Seoul subway Line 3, then splits between ground vehicles and drones at transfer hubs. My part: correcting a multirotor energy model against 209 public flight logs with Gaussian process regression, setting a payload limit by FORM with temperature and gusts as random variables, and checking by Monte Carlo that the failure rate stays at or below 0.1%.</p>
-        <p lang="ko">4인 팀, 과제명 「지상–지하–공중 기반 미래 물류 시스템 최적화」. 지하철 3호선으로 옮긴 화물을 환적 거점에서 지상 차량과 드론으로 나눠 배송하는 문제입니다. 제 몫은 세 가지입니다. 멀티로터 동력식과 공개 비행 기록 209건의 오차를 가우시안 프로세스 회귀로 보정하고, 기온·돌풍을 확률변수로 둔 FORM으로 적재 상한을 정하고, 그 상한에서 사고율이 0.1% 이하로 유지되는지 몬테카를로로 확인합니다.</p>
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Calibrated a drone energy model on 197 public flights (2.1% error)</li><li>Set a safe range for each weather condition</li><li>Compared mean-value and probability-based plans</li></ul><ul lang="ko"><li>공개 비행 197회로 드론 에너지 모형 보정(예측 오차 2.1%)</li><li>날씨 조건별 안전 거리 산정</li><li>평균값 계획과 확률 기준 계획 비교</li></ul></div>
+        <p lang="en">Team of four, project "Optimizing a ground, subway and air logistics system". Parcels ride the subway between districts, then drones and trucks cover the last stretch from one hub station per district. My part is how far a drone can safely fly in each kind of weather: the range at which the chance of running out of battery stays at or below 0.1%.</p>
+        <p lang="ko">4인 팀, 과제명 「지상–지하–공중 기반 미래 물류 시스템 최적화」입니다. 자치구 사이는 지하철로 옮기고, 구마다 정한 허브역 한 곳에서 드론과 트럭이 나눠 배송하는 문제입니다. 저는 날씨에 따라 드론이 어디까지 안전하게 날 수 있는지를 맡았습니다. 기준은 배터리가 소진될 확률 0.1% 이하입니다.</p>
+        <p lang="en">Plans built on average values ran out of battery in 28 to 51% of flights at their range limit. Probability-based plans stayed at or below 0.1% in every weather condition.</p>
+        <p lang="ko">평균값으로 세운 계획은 한계 거리에서 비행의 28~51%가 배터리를 다 썼습니다. 확률 기준으로 세운 계획은 모든 날씨 조건에서 0.1% 이하를 지켰습니다.</p>
+        <p class="limit" lang="en"><b>Limits</b>These are first results from simulation. Calibration against our own drone measurements is still ahead.</p>
+        <p class="limit" lang="ko"><b>한계</b>시뮬레이션으로 얻은 1차 결과이며, 직접 측정한 드론 데이터로 보정하는 일이 남아 있습니다.</p>
+      </div>
+    </details>
+
+    <details class="entry">
+      <summary>
+        <div>
+          <div class="top"><h3><span lang="en">TeX-Corps, Korea's I-Corps program</span><span lang="ko">2026 공공기술기반 시장연계 창업탐색 지원사업(TeX-Corps)</span></h3><span class="when"><span lang="en">Completed Nov 2026</span><span lang="ko">2026.11 수료</span></span></div>
+          <p class="gist"><span lang="en">70 customer interviews, including 50 at UC Berkeley, that changed the problem the team was solving.</span><span lang="ko">UC Berkeley 현지 50건을 포함한 고객 인터뷰 70건으로 팀의 문제 정의를 바꿨습니다.</span></p>
+          <p class="uses"><span lang="en">Customer interviews · problem definition · business model canvas · pitch</span><span lang="ko">고객 인터뷰 · 문제 정의 · 비즈니스 모델 캔버스 · 피칭</span></p>
+        </div>
+        <span class="mark" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Ran 70 customer interviews (50 in Berkeley)</li><li>Reframed the team's problem from the evidence</li><li>Led the business model canvas and pitch deck</li></ul><ul lang="ko"><li>고객 인터뷰 70건 수행(버클리 50건)</li><li>인터뷰 근거로 문제 재정의</li><li>비즈니스 모델 캔버스·피치덱 총괄</li></ul></div>
+        <p lang="en">Ministry of Science and ICT program with on-site training at UC Berkeley. Twenty interviews in Korea and fifty in Berkeley moved the team's problem from simulation debugging time to the gap in understanding during engineering meetings. I led the business model canvas and the pitch deck.</p>
+        <p lang="ko">과학기술정보통신부 사업으로, UC Berkeley 현지 교육이 포함됐습니다. 국내 20건, 버클리 50건의 인터뷰를 거치며 팀의 문제를 '시뮬레이션 디버깅에 드는 시간'에서 '공학 회의에서 생기는 이해 격차'로 바꿨습니다. 비즈니스 모델 캔버스와 피치덱 작성을 총괄했습니다.</p>
+      </div>
+    </details>
+
+  </section>
+
+  <section id="projects" class="pane">
+    <h2><span lang="en">Projects</span><span lang="ko">프로젝트</span></h2>
+    <p class="pane-note"><span lang="en">Personal projects, with figures inside.</span><span lang="ko">개인 프로젝트입니다. 열면 그림이 있습니다.</span></p>
+
+    <details class="entry has-thumb">
+      <summary>
+        <img class="thumb" src="assets/figures/thumb_seqopt.jpg" alt="" width="480" height="360">
+        <div>
+          <div class="top"><h3><span lang="en">seqopt, a desktop app for sequential experiments</span><span lang="ko">seqopt, 실험용 순차 최적화 데스크톱 앱</span></h3><span class="when">2026</span></div>
+          <p class="gist"><span lang="en">Suggests the next experiment only when the data meets the entry conditions; otherwise it says why not.</span><span lang="ko">데이터가 도입 요건을 갖췄을 때만 다음 실험 조건을 추천하고, 아니면 그 이유를 보여 줍니다.</span></p>
+          <p class="uses"><span lang="en">Python · PySide6 · scikit-learn · GitHub Actions CI · Windows packaging</span><span lang="ko">Python · PySide6 · scikit-learn · GitHub Actions CI · 윈도우 배포</span></p>
+        </div>
+        <span class="mark" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Built the GUI, model and checks alone</li><li>Made the refusal part of the code's return types, not just the UI</li><li>Shipped a Windows build that is tested before it is built</li></ul><ul lang="ko"><li>GUI·모델·검사를 단독 개발</li><li>추천 거부를 화면이 아니라 코드 반환 타입으로 강제</li><li>테스트를 통과해야 빌드되는 윈도우 배포</li></ul></div>
+        <p lang="en">Uses a Gaussian process to suggest the next condition, and withholds the suggestion when the data fails the four entry conditions from the sequential optimization review (Research tab). Windows build through CI. Open source, not in use in the lab. <a class="needs-github" hidden href="https://github.com/euichanlee0608-svg/seqopt" target="_blank" rel="noopener">Repository</a></p>
+        <p lang="ko">가우시안 프로세스로 다음 조건을 추천하되, 데이터가 순차 최적화 도입 검토(연구 탭)에서 정한 요건 4가지를 통과하지 못하면 추천하지 않습니다. CI로 윈도우 실행파일을 만듭니다. 공개 레포이며, 연구실에서 실제로 쓰이고 있지는 않습니다. <a class="needs-github" hidden href="https://github.com/euichanlee0608-svg/seqopt" target="_blank" rel="noopener">레포</a></p>
+        <figure>
+          <picture><source media="(max-width:640px)" srcset="assets/figures/seqopt_locked_m.png" width="760" height="340"><img src="assets/figures/seqopt_locked.png" alt="seqopt screen: the requirements were not met, so no recommendation is given." width="1280" height="693" loading="lazy"></picture>
+          <figcaption><span lang="en"><b>Fig. 3.</b> With demo data that fails the entry conditions, the app lists the reasons and gives no suggestion.</span><span lang="ko"><b>그림 3.</b> 도입 요건을 통과하지 못한 예시 데이터에서는 이유를 보여 주고 추천하지 않습니다.</span></figcaption>
+        </figure>
+      </div>
+    </details>
+
+
+    <details class="entry has-thumb">
+      <summary>
+        <img class="thumb" src="assets/figures/thumb_acoustic.jpg" alt="" width="480" height="360">
+        <div>
+          <div class="top"><h3><span lang="en">Broadband acoustic energy harvesting</span><span lang="ko">광대역 음향 에너지 하베스팅</span></h3><span class="when">2026</span></div>
+          <p class="where"><span lang="en">Individual, simulation</span><span lang="ko">개인, 시뮬레이션</span></p>
+          <p class="gist"><span lang="en">Same mean power as a narrowband design, but less variation across 11 measured noise environments.</span><span lang="ko">협대역 설계와 평균 출력은 같지만, 실측 소음 환경 11종에서 출력 편차가 더 작습니다.</span></p>
+          <p class="uses"><span lang="en">Electromechanical modeling · bootstrap confidence intervals · parameter sweeps · Monte Carlo</span><span lang="ko">전기기계 모델링 · 부트스트랩 신뢰구간 · 파라미터 스윕 · 몬테카를로</span></p>
+        </div>
+        <span class="mark" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Modeled a length-graded piezo wire array</li><li>Evaluated it on 11 measured noise environments</li><li>Tested sensitivity to fabrication tolerance and Q</li></ul><ul lang="ko"><li>길이 분포 압전 와이어 배열 모델링</li><li>실측 소음 환경 11종에서 평가</li><li>제작 공차·Q에 대한 민감도 분석</li></ul></div>
+        <p lang="en">A harvester tuned to one resonance misses most of real noise, which spreads over a wide band. I evaluated a piezoelectric wire array with distributed lengths across 11 measured noise environments, using a single-degree-of-freedom electromechanical model, bootstrap 95% intervals and sweeps over fabrication tolerance. Mean power matched a narrowband design (99 vs 108 fW), the coefficient of variation across environments was lower (21% vs 29%), and the gap grew with resonator Q (1.07 to 1.19×). <a href="https://euichanlee0608-svg.github.io/acoustic-harvester/" target="_blank" rel="noopener">Interactive version</a></p>
+        <p lang="ko">공진 하나에 맞춘 하베스터는 넓은 대역에 퍼진 실제 소음의 대부분을 놓칩니다. 길이를 분포시킨 압전 와이어 배열을 실측 소음 환경 11종에서 평가했고, 1자유도 전기기계 모델, 부트스트랩 95% 신뢰구간, 제작 공차 분석을 썼습니다. 평균 출력은 협대역 설계와 비슷했고(99 대 108 fW), 환경 간 변동계수는 21% 대 29%로 낮았으며, 공진 Q가 클수록 차이가 커졌습니다(1.07→1.19배). <a href="https://euichanlee0608-svg.github.io/acoustic-harvester/" target="_blank" rel="noopener">웹 버전</a></p>
+        <figure>
+          <img src="assets/figures/acoustic_heatmap.png" alt="Heatmap of harvester designs against eleven noise environments." width="2223" height="1681" loading="lazy">
+          <figcaption><span lang="en"><b>Fig. 4.</b> Rows are designs, columns are measured noise environments, color is power relative to the best design in that environment. The broadband design (top row) ranges from 32 to 90%, without the very low values some narrowband designs show.</span><span lang="ko"><b>그림 4.</b> 행은 설계, 열은 실측 소음 환경, 색은 해당 환경 최고 설계 대비 출력입니다. 광대역 설계(맨 위)는 32~90%로, 일부 협대역 설계처럼 크게 떨어지는 환경이 없습니다.</span></figcaption>
+        </figure>
+        <p class="limit" lang="en"><b>Limits</b>Absolute output is in femtowatts at 70 dB. The claim is about robustness, not usable power.</p>
+        <p class="limit" lang="ko"><b>한계</b>70 dB에서 절대 출력이 fW 수준입니다. 주장은 쓸 만한 전력이 아니라 강건성에 한정됩니다.</p>
+      </div>
+    </details>
+
+  </section>
+
+  <section id="awards" class="pane">
+    <h2><span lang="en">Awards</span><span lang="ko">수상</span></h2>
+    <p class="pane-note"><span lang="en">Most recent first.</span><span lang="ko">최근 순서입니다.</span></p>
+
+    <details class="entry">
+      <summary>
+        <div>
+          <div class="top"><h3><span lang="en">Excellent Research Team, PRAXIS program</span><span lang="ko">2026 차세대 공학자 양성사업 우수연구팀 선정</span></h3><span class="when"><span lang="en">Dec 2026</span><span lang="ko">2026.12</span></span></div>
+          <p class="where"><span lang="en">Next-Generation Engineer program, team of four</span><span lang="ko">PRAXIS 사업단, 4인 팀</span></p>
+          <p class="gist"><span lang="en">For the subway and drone delivery project, where I own the drone safety limits.</span><span lang="ko">지하철과 드론을 잇는 택배 물류 과제로 선정됐으며, 저는 드론 안전 제약을 맡았습니다.</span></p>
+        </div>
+        <span class="mark" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p lang="en">The project and my part are described under <a href="#experience" data-go="experience">Experience</a>.</p>
+        <p lang="ko">과제 내용과 맡은 일은 <a href="#experience" data-go="experience">경력</a> 탭에 있습니다.</p>
       </div>
     </details>
 
@@ -427,95 +565,6 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
       </div>
     </details>
 
-    <details class="entry">
-      <summary>
-        <div>
-          <div class="top"><h3><span lang="en">TeX-Corps, Korea's I-Corps program</span><span lang="ko">2026 공공기술기반 시장연계 창업탐색 지원사업(TeX-Corps)</span></h3><span class="when"><span lang="en">Completed Jul 2026</span><span lang="ko">2026.07 수료</span></span></div>
-          <p class="gist"><span lang="en">70 customer interviews, including 50 at UC Berkeley, that changed the problem the team was solving.</span><span lang="ko">UC Berkeley 현지 50건을 포함한 고객 인터뷰 70건으로 팀의 문제 정의를 바꿨습니다.</span></p>
-          <p class="uses"><span lang="en">Customer interviews · problem definition · business model canvas · pitch</span><span lang="ko">고객 인터뷰 · 문제 정의 · 비즈니스 모델 캔버스 · 피칭</span></p>
-        </div>
-        <span class="mark" aria-hidden="true"></span>
-      </summary>
-      <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Ran 70 customer interviews (50 in Berkeley)</li><li>Reframed the team's problem from the evidence</li><li>Led the business model canvas and pitch deck</li></ul><ul lang="ko"><li>고객 인터뷰 70건 수행(버클리 50건)</li><li>인터뷰 근거로 문제 재정의</li><li>비즈니스 모델 캔버스·피치덱 총괄</li></ul></div>
-        <p lang="en">Ministry of Science and ICT program with on-site training at UC Berkeley. Twenty interviews in Korea and fifty in Berkeley moved the team's problem from simulation debugging time to the gap in understanding during engineering meetings. I led the business model canvas and the pitch deck.</p>
-        <p lang="ko">과학기술정보통신부 사업으로, UC Berkeley 현지 교육이 포함됐습니다. 국내 20건, 버클리 50건의 인터뷰를 거치며 팀의 문제를 '시뮬레이션 디버깅에 드는 시간'에서 '공학 회의에서 생기는 이해 격차'로 바꿨습니다. 비즈니스 모델 캔버스와 피치덱 작성을 총괄했습니다.</p>
-      </div>
-    </details>
-
-  </section>
-
-  <section id="projects" class="pane">
-    <h2><span lang="en">Projects</span><span lang="ko">프로젝트</span></h2>
-    <p class="pane-note"><span lang="en">Course and personal projects, with figures inside.</span><span lang="ko">수업과 개인 프로젝트입니다. 열면 그림이 있습니다.</span></p>
-
-    <details class="entry">
-      <summary>
-        <div>
-          <div class="top"><h3><span lang="en">seqopt, a desktop app for sequential experiments</span><span lang="ko">seqopt, 실험용 순차 최적화 데스크톱 앱</span></h3><span class="when">2026</span></div>
-          <p class="gist"><span lang="en">Suggests the next experiment only when the data meets the entry conditions; otherwise it says why not.</span><span lang="ko">데이터가 도입 요건을 갖췄을 때만 다음 실험 조건을 추천하고, 아니면 그 이유를 보여 줍니다.</span></p>
-          <p class="uses"><span lang="en">Python · PySide6 · scikit-learn · GitHub Actions CI · Windows packaging</span><span lang="ko">Python · PySide6 · scikit-learn · GitHub Actions CI · 윈도우 배포</span></p>
-        </div>
-        <span class="mark" aria-hidden="true"></span>
-      </summary>
-      <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Built the GUI, model and checks alone</li><li>Made the refusal part of the code's return types, not just the UI</li><li>Shipped a Windows build that is tested before it is built</li></ul><ul lang="ko"><li>GUI·모델·검사를 단독 개발</li><li>추천 거부를 화면이 아니라 코드 반환 타입으로 강제</li><li>테스트를 통과해야 빌드되는 윈도우 배포</li></ul></div>
-        <p lang="en">Uses a Gaussian process to suggest the next condition, and withholds the suggestion when the data fails the four entry conditions from the sequential optimization review (Research tab). Windows build through CI. Open source, not in use in the lab. <a class="needs-github" hidden href="https://github.com/euichanlee0608-svg/seqopt" target="_blank" rel="noopener">Repository</a></p>
-        <p lang="ko">가우시안 프로세스로 다음 조건을 추천하되, 데이터가 순차 최적화 도입 검토(연구 탭)에서 정한 요건 4가지를 통과하지 못하면 추천하지 않습니다. CI로 윈도우 실행파일을 만듭니다. 공개 레포이며, 연구실에서 실제로 쓰이고 있지는 않습니다. <a class="needs-github" hidden href="https://github.com/euichanlee0608-svg/seqopt" target="_blank" rel="noopener">레포</a></p>
-      </div>
-    </details>
-
-
-    <details class="entry">
-      <summary>
-        <div>
-          <div class="top"><h3><span lang="en">Broadband acoustic energy harvesting</span><span lang="ko">광대역 음향 에너지 하베스팅</span></h3><span class="when">2026</span></div>
-          <p class="where"><span lang="en">Individual, simulation</span><span lang="ko">개인, 시뮬레이션</span></p>
-          <p class="gist"><span lang="en">Same mean power as a narrowband design, but less variation across 11 measured noise environments.</span><span lang="ko">협대역 설계와 평균 출력은 같지만, 실측 소음 환경 11종에서 출력 편차가 더 작습니다.</span></p>
-          <p class="uses"><span lang="en">Electromechanical modeling · bootstrap confidence intervals · parameter sweeps · Monte Carlo</span><span lang="ko">전기기계 모델링 · 부트스트랩 신뢰구간 · 파라미터 스윕 · 몬테카를로</span></p>
-        </div>
-        <span class="mark" aria-hidden="true"></span>
-      </summary>
-      <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Modeled a length-graded piezo wire array</li><li>Evaluated it on 11 measured noise environments</li><li>Tested sensitivity to fabrication tolerance and Q</li></ul><ul lang="ko"><li>길이 분포 압전 와이어 배열 모델링</li><li>실측 소음 환경 11종에서 평가</li><li>제작 공차·Q에 대한 민감도 분석</li></ul></div>
-        <p lang="en">A harvester tuned to one resonance misses most of real noise, which spreads over a wide band. I evaluated a piezoelectric wire array with distributed lengths across 11 measured noise environments, using a single-degree-of-freedom electromechanical model, bootstrap 95% intervals and sweeps over fabrication tolerance. Mean power matched a narrowband design (99 vs 108 fW), the coefficient of variation across environments was lower (21% vs 29%), and the gap grew with resonator Q (1.07 to 1.19×). <a href="https://euichanlee0608-svg.github.io/acoustic-harvester/" target="_blank" rel="noopener">Interactive version</a></p>
-        <p lang="ko">공진 하나에 맞춘 하베스터는 넓은 대역에 퍼진 실제 소음의 대부분을 놓칩니다. 길이를 분포시킨 압전 와이어 배열을 실측 소음 환경 11종에서 평가했고, 1자유도 전기기계 모델, 부트스트랩 95% 신뢰구간, 제작 공차 분석을 썼습니다. 평균 출력은 협대역 설계와 비슷했고(99 대 108 fW), 환경 간 변동계수는 21% 대 29%로 낮았으며, 공진 Q가 클수록 차이가 커졌습니다(1.07→1.19배). <a href="https://euichanlee0608-svg.github.io/acoustic-harvester/" target="_blank" rel="noopener">웹 버전</a></p>
-        <figure>
-          <img src="assets/figures/acoustic_heatmap.png" alt="Heatmap of harvester designs against eleven noise environments." width="2223" height="1681" loading="lazy">
-          <figcaption><span lang="en"><b>Fig. 2.</b> Rows are designs, columns are measured noise environments, color is power relative to the best design in that environment. The broadband design (top row) stays high everywhere.</span><span lang="ko"><b>그림 2.</b> 행은 설계, 열은 실측 소음 환경, 색은 해당 환경 최고 설계 대비 출력입니다. 광대역 설계(맨 위)가 모든 환경에서 높게 유지됩니다.</span></figcaption>
-        </figure>
-        <p class="limit" lang="en"><b>Limits</b>Absolute output is in femtowatts at 70 dB. The claim is about robustness, not usable power.</p>
-        <p class="limit" lang="ko"><b>한계</b>70 dB에서 절대 출력이 fW 수준입니다. 주장은 쓸 만한 전력이 아니라 강건성에 한정됩니다.</p>
-      </div>
-    </details>
-
-    <details class="entry">
-      <summary>
-        <div>
-          <div class="top"><h3><span lang="en">Autonomous pole-climbing and harvesting robot</span><span lang="ko">자율 기둥 등반·수확 로봇</span></h3><span class="when">2026</span></div>
-          <p class="where"><span lang="en">Team capstone (4), built and demonstrated; I owned control and power</span><span lang="ko">창의적기계설계 4인 팀, 실물 제작·시연, 제어·전력 담당</span></p>
-          <p class="gist"><span lang="en">Two mismatched motors synchronized on one drive; it climbed on competition day.</span><span lang="ko">사양이 다른 모터 두 개를 하나의 구동계로 맞춰 대회 당일 등반에 성공했습니다.</span></p>
-          <p class="uses"><span lang="en">Arduino control · motor and power electronics · PWM matching · hands-on testing</span><span lang="ko">Arduino 제어 · 모터·전력 회로 · PWM 정합 · 실물 시험</span></p>
-        </div>
-        <span class="mark" aria-hidden="true"></span>
-      </summary>
-      <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Wrote the control software and the climb logic</li><li>Matched two mismatched motors by PWM calculation and tuning</li><li>Sized a capacitor bank against stall-current brownouts</li></ul><ul lang="ko"><li>제어 소프트웨어와 등반 로직 작성</li><li>사양이 다른 두 모터를 PWM 계산·보정으로 동기화</li><li>정지 전류 전압 강하에 맞춰 커패시터 뱅크 설계</li></ul></div>
-        <div class="split">
-          <div>
-            <p lang="en">We kept the design as simple as the task allowed. A one-way bearing and a C-shaped gear take the harvesting motion off the climbing drive, so no extra motor was needed; a ratchet had too much friction to climb (team design). The budget forced two mismatched motors (1/144 vs 1/500 gearing, 24 A vs 2 A stall current) onto one synchronized drive. I computed the PWM from the datasheets and tuned it over dozens of climbs, and an 11,000 µF capacitor bank kept the supply above the 7 V reset threshold during stalls.</p>
-            <p lang="ko">과한 설계를 피하려고 가장 단순한 구조를 택했습니다. 원웨이 베어링과 C형 기어로 수확 동작을 등반 구동계에서 가져와 모터를 하나 줄였고, 처음 쓰려던 래칫은 마찰이 커서 바꿨습니다(팀 설계). 예산 때문에 사양이 다른 두 모터(기어비 1/144와 1/500, 정지 전류 24 A와 2 A)를 하나의 구동계로 묶어야 했습니다. 사양서로 PWM을 역산한 뒤 수십 번의 등반 시험으로 보정했고, 11,000 µF 커패시터 뱅크로 정지 전류가 흐를 때도 전원이 7 V 리셋 전압 아래로 떨어지지 않게 했습니다.</p>
-            <p class="limit" lang="en"><b>Limits</b>It climbed on competition day, but control is simple on/off thresholds and a slight twist remained. The first design was scrapped three weeks before the competition because of a center-of-mass error.</p>
-            <p class="limit" lang="ko"><b>한계</b>대회 당일 등반에는 성공했지만, 제어는 임계값 기반 온-오프 수준이었고 약간의 비틀림이 남았습니다. 첫 설계는 무게중심 오류로 대회 3주 전에 폐기했습니다.</p>
-          </div>
-          <figure>
-            <img src="assets/figures/climbing_robot_build.jpg" alt="The built robot on the pole, with gears, magnets and wiring." width="1050" height="1400" loading="lazy">
-            <figcaption><span lang="en"><b>Fig. 3.</b> The build.</span><span lang="ko"><b>그림 3.</b> 실물.</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </details>
-
   </section>
 
   <section id="education" class="pane">
@@ -532,11 +581,10 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <h3 class="subh"><span lang="en">Skills, and where each one was used</span><span lang="ko">기술과 그 기술을 쓴 곳</span></h3>
     <ul class="plain skills">
       <li class="sk-head"><span lang="en">Skill</span><span lang="ko">기술</span><span><span lang="en">Where I used it</span><span lang="ko">쓴 곳</span></span></li>
-      <li><span><span lang="en">Bayesian optimization, GP regression</span><span lang="ko">베이지안 최적화, GP 회귀</span></span><span><span lang="en">Sequential optimization review, seqopt, PRAXIS drone energy model</span><span lang="ko">순차 최적화 도입 검토, seqopt, PRAXIS 드론 에너지 모델</span></span></li>
-      <li><span><span lang="en">Reliability and RBDO (FORM, SORA)</span><span lang="ko">신뢰성·RBDO (FORM, SORA)</span></span><span><span lang="en">NumeReal surrogate study, PRAXIS payload limit</span><span lang="ko">NumeReal 대리모델 실험, PRAXIS 적재 상한</span></span></li>
-      <li><span><span lang="en">Monte Carlo simulation</span><span lang="ko">몬테카를로 시뮬레이션</span></span><span><span lang="en">PRAXIS failure-rate check, acoustic harvester</span><span lang="ko">PRAXIS 사고율 검증, 음향 하베스터</span></span></li>
-      <li><span><span lang="en">DFT (Quantum ESPRESSO)</span><span lang="ko">DFT (Quantum ESPRESSO)</span></span><span><span lang="en">rGO humidity sensor calculations</span><span lang="ko">rGO 습도 센서 계산</span></span></li>
-      <li><span><span lang="en">Control and power electronics</span><span lang="ko">제어·전력 회로</span></span><span><span lang="en">Climbing robot: motor synchronization, power stabilization</span><span lang="ko">등반 로봇: 모터 동기화, 전원 안정화</span></span></li>
+      <li><span><span lang="en">Bayesian optimization, GP regression</span><span lang="ko">베이지안 최적화, GP 회귀</span></span><span><span lang="en">Sequential optimization review, seqopt</span><span lang="ko">순차 최적화 도입 검토, seqopt</span></span></li>
+      <li><span><span lang="en">Reliability and RBDO (FORM)</span><span lang="ko">신뢰성·RBDO (FORM)</span></span><span><span lang="en">NumeReal surrogate study, PRAXIS safe flight range</span><span lang="ko">NumeReal 대리모델 실험, PRAXIS 안전 거리</span></span></li>
+      <li><span><span lang="en">Monte Carlo simulation</span><span lang="ko">몬테카를로 시뮬레이션</span></span><span><span lang="en">PRAXIS battery-depletion risk, acoustic harvester</span><span lang="ko">PRAXIS 배터리 소진확률, 음향 하베스터</span></span></li>
+      <li><span><span lang="en">DFT (Quantum ESPRESSO) and molecular dynamics (MACE)</span><span lang="ko">DFT (Quantum ESPRESSO), 분자동역학 (MACE)</span></span><span><span lang="en">rGO humidity sensor study</span><span lang="ko">rGO 습도 센서 연구</span></span></li>
       <li><span><span lang="en">LLM evaluation and verification</span><span lang="ko">LLM 평가·검증</span></span><span><span lang="en">KU AI Forum poster, hackathon check loop</span><span lang="ko">KU AI 포럼 포스터, 해커톤 검증 루프</span></span></li>
       <li><span><span lang="en">Commercial CAE and optimization tools</span><span lang="ko">상용 CAE·최적화 도구</span></span><span><span lang="en">HyperStudy, optiSLang, PIAnO, HyperMesh PhysicsAI (NumeReal)</span><span lang="ko">HyperStudy, optiSLang, PIAnO, HyperMesh PhysicsAI (NumeReal)</span></span></li>
       <li><span><span lang="en">Programming</span><span lang="ko">프로그래밍</span></span><span><span lang="en">Python (scikit-learn, PySide6, NumPy), JavaScript, Git and CI</span><span lang="ko">Python (scikit-learn, PySide6, NumPy), JavaScript, Git·CI</span></span></li>
@@ -589,8 +637,8 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <div class="cv-r"><b><span lang="en">Undergraduate Researcher, Materials Innovation Lab, Korea University</span><span lang="ko">고려대학교 Materials Innovation Lab 학부연구생</span></b><span><span lang="en">Sep 2026 - present</span><span lang="ko">2026.09 – 현재</span></span></div>
     <div class="cv-r"><i><span lang="en">Advisor: Prof. Byungseok Seo</span><span lang="ko">지도교수: 서병석 교수</span></i><span></span></div>
     <ul>
-      <li><span lang="en">DFT study (Quantum ESPRESSO, PBE+D3) of water adsorption on graphene, epoxy, hydroxyl and carboxyl sites, to identify which oxygen group drives the lab's EATS rGO humidity sensor. In progress.</span><span lang="ko">연구실 EATS rGO 습도 센서의 신호를 주도하는 산소 작용기를 찾기 위해, 그래핀·에폭시·하이드록시·카복실 기판의 물 흡착을 DFT(Quantum ESPRESSO, PBE+D3)로 계산 중.</span></li>
-      <li><span lang="en">Fixed three bugs in the structure-generation code; chose a 3×3 cell after measuring cost (5×5: 18.4 GB, about 15 min per SCF cycle).</span><span lang="ko">구조 생성 코드의 버그 3개 수정, 계산 비용 실측(5×5 셀: 18.4 GB, SCF 1회 약 15분) 후 3×3 셀 채택.</span></li>
+      <li><span lang="en">Tested with DFT (Quantum ESPRESSO, PBE+D3) whether the water-dipole explanation of the lab's rGO humidity sensor agrees with its measured signal size, humidity dependence and response time (Sep - Dec 2026).</span><span lang="ko">연구실 rGO 습도 센서의 전압을 물 쌍극자로 보는 설명이 신호 크기·습도 의존성·응답 시간 측정값과 맞는지 DFT(Quantum ESPRESSO, PBE+D3)로 검사(2026.09 – 12).</span></li>
+      <li><span lang="en">Modeled 12 surface states with room-temperature averaging (MACE molecular dynamics, 120 ps, snapshots recomputed with DFT). In this simplified model the size is explained, the humidity dependence stays undecided, and the response time is narrowed to two candidates.</span><span lang="ko">표면 상태 12개를 상온 평균으로 계산(MACE 분자동역학 120 ps, 장면별 DFT 재계산). 단순화한 모형에서 크기는 설명되고, 습도 의존성은 판정 보류, 응답 시간은 후보 둘로 좁힘.</span></li>
     </ul>
   </div>
   <div class="cv-e">
@@ -618,13 +666,13 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <div class="cv-r"><b><span lang="en">Design Optimization Intern, NumeReal</span><span lang="ko">NumeReal 설계최적화 인턴</span></b><span><span lang="en">Aug 2026 - Jan 2027 (expected)</span><span lang="ko">2026.08 – 2027.01 (예정)</span></span></div>
     <ul>
       <li><span lang="en">Benchmarking Altair HyperStudy, Ansys optiSLang, PIDOTECH PIAnO and Altair HyperMesh PhysicsAI.</span><span lang="ko">Altair HyperStudy, Ansys optiSLang, 피도텍 PIAnO, Altair HyperMesh PhysicsAI 벤치마킹.</span></li>
-      <li><span lang="en">Independently automated 1,420 HyperStudy tutorial runs through the Python API; a surrogate optimum reported as 95% reliable measured 1.3% on the real solver.</span><span lang="ko">개인 수행으로 HyperStudy 튜토리얼 1,420건을 Python API로 자동 실행. 대리모델이 '신뢰도 95%'로 보고한 해가 실제 solver에서 1.3%임을 확인.</span></li>
+      <li><span lang="en">Self-initiated study of when surrogate-based optimization can be trusted (about 3,600 solver runs): 7 of 32 surrogate-based optima met the constraint; a design reported at 95.3% reliability measured 1.3% over 300 solver runs.</span><span lang="ko">개인 수행으로 대리모델 최적화를 믿을 수 있는 조건 검증(실제 solver 약 3,600회). 대리모델 최적해 32개 중 7개만 제약 만족, 신뢰도 95.3%로 보고된 설계는 solver 300회에서 1.3%.</span></li>
     </ul>
   </div>
   <div class="cv-e">
     <div class="cv-r"><b><span lang="en">Team Member, Next-Generation Engineer Program (PRAXIS)</span><span lang="ko">2026 차세대 공학자 양성사업(PRAXIS 사업단) 팀원</span></b><span><span lang="en">Oct 2026 - Feb 2027</span><span lang="ko">2026.10 – 2027.02</span></span></div>
     <ul>
-      <li><span lang="en">Drone safety constraint for a subway, ground and drone logistics optimization project: GP-corrected energy model (209 public flights), FORM payload limit, Monte Carlo failure-rate check. In progress.</span><span lang="ko">지하철·지상·드론 복합 물류 최적화 과제의 드론 안전 제약 담당: 비행 기록 209건 기반 GP 에너지 보정, FORM 적재 상한, 몬테카를로 사고율 검증(진행 중).</span></li>
+      <li><span lang="en">Drone safety limits for a project that selects subway hub stations for parcel delivery: energy model calibrated on 197 public flights (2.1% error), safe range by weather with FORM and Monte Carlo (battery depletion at or below 0.1%). In progress.</span><span lang="ko">자치구별 지하철 택배 허브역 선정 과제의 드론 안전 제약 담당: 공개 비행 197회로 에너지 모형 보정(오차 2.1%), FORM·몬테카를로로 날씨별 안전 거리 산정(소진확률 0.1% 이하, 진행 중).</span></li>
     </ul>
   </div>
 
@@ -641,7 +689,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <ul><li><span lang="en">Team lead (3). Risk-aware bidding system where the LLM only proposes and code computes and checks.</span><span lang="ko">3인 팀 팀장. LLM은 제안만 하고 계산·검증은 코드가 맡는 고장 리스크 반영 입찰 시스템.</span></li></ul>
   </div>
   <div class="cv-e">
-    <div class="cv-r"><b><span lang="en">TeX-Corps (Korea's I-Corps), Ministry of Science and ICT</span><span lang="ko">2026 공공기술기반 시장연계 창업탐색 지원사업(TeX-Corps), 과학기술정보통신부</span></b><span><span lang="en">Completed Jul 2026</span><span lang="ko">2026.07 수료</span></span></div>
+    <div class="cv-r"><b><span lang="en">TeX-Corps (Korea's I-Corps), Ministry of Science and ICT</span><span lang="ko">2026 공공기술기반 시장연계 창업탐색 지원사업(TeX-Corps), 과학기술정보통신부</span></b><span><span lang="en">Completed Nov 2026</span><span lang="ko">2026.11 수료</span></span></div>
     <ul><li><span lang="en">On-site training at UC Berkeley; 70 customer interviews; led the business model canvas and pitch deck.</span><span lang="ko">UC Berkeley 현지 교육 포함. 고객 인터뷰 70건, 비즈니스 모델 캔버스·피치덱 총괄.</span></li></ul>
   </div>
   <div class="cv-e">
@@ -652,13 +700,12 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
   <ul class="cv-list">
     <li><span lang="en"><b>seqopt</b> (2026). Open-source desktop app for sequential experiment design that withholds suggestions when data fails the entry conditions. Python, PySide6, scikit-learn, CI.</span><span lang="ko"><b>seqopt</b> (2026). 데이터가 도입 요건을 못 갖추면 추천을 막는 순차 실험설계 데스크톱 앱(공개). Python, PySide6, scikit-learn, CI.</span></li>
     <li><span lang="en"><b>Broadband acoustic energy harvesting</b> (2026, simulation). Length-graded piezoelectric wire array; lower power variation across 11 measured noise environments than a narrowband design (CoV 21% vs 29%).</span><span lang="ko"><b>광대역 음향 에너지 하베스팅</b> (2026, 시뮬레이션). 길이 분포 압전 와이어 배열, 실측 소음 환경 11종에서 협대역 설계보다 출력 편차 감소(변동계수 21% 대 29%).</span></li>
-    <li><span lang="en"><b>Autonomous pole-climbing robot</b> (2026, team of 4, built). Owned control and power: synchronized two mismatched motors by PWM calculation; 11,000 µF bank against stall brownouts.</span><span lang="ko"><b>자율 기둥 등반 로봇</b> (2026, 4인 팀, 실물 제작). 제어·전력 담당: 사양이 다른 두 모터를 PWM 계산으로 동기화, 11,000 µF 커패시터 뱅크로 전압 강하 방지.</span></li>
   </ul>
 
   <h2 class="cv-h"><span lang="en">Skills</span><span lang="ko">기술</span></h2>
   <ul class="cv-list cv-skills">
-    <li><b><span lang="en">Methods</span><span lang="ko">방법</span></b><span><span lang="en">Bayesian optimization, Gaussian process regression, RBDO and FORM, Monte Carlo simulation, DFT, design of experiments</span><span lang="ko">베이지안 최적화, 가우시안 프로세스 회귀, RBDO·FORM, 몬테카를로 시뮬레이션, DFT, 실험계획법</span></span></li>
-    <li><b><span lang="en">Software</span><span lang="ko">소프트웨어</span></b><span>Python (NumPy, scikit-learn, PySide6), Quantum ESPRESSO, Altair HyperStudy, HyperMesh, Ansys optiSLang, PIAnO, Git</span></li>
+    <li><b><span lang="en">Methods</span><span lang="ko">방법</span></b><span><span lang="en">Bayesian optimization, Gaussian process regression, RBDO and FORM, Monte Carlo simulation, DFT, molecular dynamics, design of experiments</span><span lang="ko">베이지안 최적화, 가우시안 프로세스 회귀, RBDO·FORM, 몬테카를로 시뮬레이션, DFT, 분자동역학, 실험계획법</span></span></li>
+    <li><b><span lang="en">Software</span><span lang="ko">소프트웨어</span></b><span>Python (NumPy, scikit-learn, PySide6), Quantum ESPRESSO, MACE, Altair HyperStudy, HyperMesh, Ansys optiSLang, PIAnO, Git</span></li>
     <li><b><span lang="en">Languages</span><span lang="ko">언어</span></b><span><span lang="en">Korean (native), English (major courses taught in English)</span><span lang="ko">한국어(모국어), 영어(영강 전공 수강)</span></span></li>
   </ul>
 </div>
@@ -674,7 +721,8 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     if(push){ history.replaceState(null,"","#"+id); if(window.__pv) window.__pv(location.pathname+"#"+id); }
   }
   tabs.forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.getAttribute("href").slice(1),true);
-    var m=document.querySelector("main"); if(m.getBoundingClientRect().top<0) m.scrollIntoView();}});
+    var m=document.querySelector("main"); if(m.getBoundingClientRect().top<62) m.scrollIntoView();}});
+  document.querySelectorAll("[data-go]").forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.go,true);document.querySelector("main").scrollIntoView();}});
   show(location.hash.slice(1),false);
   /* open and close both move: height + fade, then the native open flag is set/cleared */
   var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
