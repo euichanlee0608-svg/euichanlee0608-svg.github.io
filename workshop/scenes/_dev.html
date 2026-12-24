@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>scene dev</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* dev harness only: the same paper, ink and column the Workshop gives a scene. ?id=<scene>&lang=ko|en&theme=dark */
+:root{--bg:#FBFAF8;--surf:#F3F0EA;--ink:#1C1A18;--ink2:#4F4A44;--ink3:#857C72;--line:#E4DFD7;--acc:#1f3a5f}
+:root[data-theme="dark"]{--bg:#141210;--surf:#1E1B17;--ink:#EFEBE4;--ink2:#B3ABA1;--ink3:#8A8177;--line:#332E28;--acc:#8fb0d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+html[lang="ko"] body{font-family:"IBM Plex Sans KR","IBM Plex Sans",system-ui,sans-serif;line-height:1.75}
+.col{max-width:700px;margin:0 auto;padding:20px clamp(16px,4vw,40px) 40px}
+.kind{margin:0 0 2px;color:var(--ink3);font-size:14px}
+h2{font:500 26px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+html[lang="ko"] h2{font:600 20px/1.4 "IBM Plex Sans KR",sans-serif}
+.line{margin:0 0 16px;color:var(--ink2)}
+</style>
+<link rel="stylesheet" href="scene.css">
+</head><body>
+<div class="col"><p class="kind" id="kind"></p><h2 id="name"></h2><p class="line" id="line"></p><div id="host"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="kit.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), id=q.get("id"), lang=q.get("lang")||"ko";
+  document.documentElement.lang=lang; if(q.get("theme")) document.documentElement.dataset.theme=q.get("theme");
+  var s=document.createElement("script"); s.src=id+".js?"+Date.now();
+  s.onload=function(){ var sc=window.WS_SCENES[id]; ["kind","name","line"].forEach(function(k){document.getElementById(k).textContent=WS_KIT.pick(sc[k],lang)});
+    window.SC=sc.mount(document.getElementById("host"),{lang:lang,reduced:q.has("reduced")||matchMedia("(prefers-reduced-motion:reduce)").matches}); };
+  document.body.appendChild(s);
+})();
+</script>
+</body></html>

@@ -15,10 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scenes/scene.css?v=1">
 <style>
 /* same paper and ink as the main page.
-   the page is one header (who, at a glance) and three views behind a sticky tab line:
-   what I made / the path so far / what I work with. one view at a time, so nothing becomes a wall. */
+   the page is one header (who, at a glance) and four views behind a sticky tab line:
+   what I made / research you can turn in 3D / the path so far / what I work with. one view at a time, so nothing becomes a wall. */
 :root{--bg:#FBFAF8;--surf:#F3F0EA;--ink:#1C1A18;--ink2:#4F4A44;--ink3:#857C72;--line:#E4DFD7;--acc:#1f3a5f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141210;--surf:#1E1B17;--ink:#EFEBE4;--ink2:#B3ABA1;--ink3:#8A8177;--line:#332E28;--acc:#8fb0d8}}
 :root[data-theme="dark"]{--bg:#141210;--surf:#1E1B17;--ink:#EFEBE4;--ink2:#B3ABA1;--ink3:#8A8177;--line:#332E28;--acc:#8fb0d8}
@@ -91,6 +92,22 @@ html[lang="ko"] .cap h2{font:600 20px/1.4 "IBM Plex Sans KR",sans-serif}
 .open:hover{background:var(--acc)}
 .rows{display:none}
 
+/* research: one 3D scene at a time. desktop: index on the left, stage on the right. phone: a stepper above the stage */
+.lab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.lab-idx{list-style:none;margin:0;padding:0}
+.lab-idx button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;text-align:left;font:inherit;background:none;border:0;border-left:2px solid transparent;padding:9px 0 9px 14px;margin-left:-14px;color:var(--ink2);cursor:pointer;transition:color .2s,border-color .2s,padding .25s}
+.lab-idx .nm{font:500 20px/1.3 Newsreader,Georgia,serif}
+html[lang="ko"] .lab-idx .nm{font:600 17px/1.45 "IBM Plex Sans KR",sans-serif}
+.lab-idx .kind{font-size:13.5px;color:var(--ink3);white-space:nowrap}
+.lab-idx button[aria-current="true"],.lab-idx button:hover,.lab-idx button:focus-visible{color:var(--ink);border-left-color:var(--ink);padding-left:20px;outline:none}
+.lab-stage{max-width:720px}
+.lab-step{display:none}
+.lab-stage h2{font:500 26px/1.2 Newsreader,Georgia,serif;margin:0}
+html[lang="ko"] .lab-stage h2{font:600 20px/1.4 "IBM Plex Sans KR",sans-serif}
+.lab-line{margin:6px 0 16px;color:var(--ink2);max-width:42rem}
+.lab-ph{display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;color:var(--ink3);font-size:15px}
+.lab-ph p{margin:0;max-width:26rem}
+
 /* path: years sit large in the margin; entries hang off a hairline */
 .year{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 36px}
 .year+.year{margin-top:8px}
@@ -155,6 +172,16 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
   .rows .meta{margin:2px 0 4px;font-size:14px}
   .rows p.d{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
   .rows a.hl{background:var(--surf)}
+  .lab{grid-template-columns:minmax(0,1fr);gap:0}
+  .lab-idx{display:none}
+  .lab-step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin:-10px 0 6px}
+  .lab-step button{width:44px;height:44px;font:inherit;font-size:22px;line-height:1;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+  .lab-step span{text-align:center;color:var(--ink3);font-size:14.5px}
+  #lab > .pnote{display:none}
+  .lab-line{font-size:15px;line-height:1.6;margin:4px 0 10px}
+  .lab-stage .sc-ctl{margin-top:10px;gap:8px 12px}
+  .lab-stage .sc-say{margin-top:8px;font-size:15.5px;line-height:1.6}
+  .lab-stage .meta{display:none}
   .year{grid-template-columns:minmax(0,1fr);gap:0}
   .yr{position:static;font-size:34px;padding:10px 0 6px}
   .ent li{padding:14px 0 16px 22px;grid-template-columns:minmax(0,1fr)}
@@ -165,8 +192,9 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
 @media (max-width:640px){
   .langopt{min-height:44px;padding:0 18px;font-size:14px}
 }
-@media (max-width:360px){.rows a{grid-template-columns:88px minmax(0,1fr);gap:12px}.tabs{gap:20px}}
-@media (prefers-reduced-motion:reduce){.lang-thumb,.screen img,.idx a,.tabline{transition:none}.panel{animation:none}}
+@media (max-width:420px){.tabs{gap:20px}}
+@media (max-width:360px){.rows a{grid-template-columns:88px minmax(0,1fr);gap:12px}.tabs{gap:14px}}
+@media (prefers-reduced-motion:reduce){.lang-thumb,.screen img,.idx a,.lab-idx button,.tabline{transition:none}.panel{animation:none}}
 </style>
 </head>
 <body>
@@ -198,6 +226,7 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
 
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" id="t-work" aria-controls="work" aria-selected="true" data-t="work"><span lang="en">Work</span><span lang="ko">만든 것</span></button>
+    <button class="tab" role="tab" id="t-lab" aria-controls="lab" aria-selected="false" data-t="lab"><span lang="en">Research</span><span lang="ko">연구</span></button>
     <button class="tab" role="tab" id="t-path" aria-controls="path" aria-selected="false" data-t="path"><span lang="en">Path</span><span lang="ko">걸어온 길</span></button>
     <button class="tab" role="tab" id="t-skills" aria-controls="skills" aria-selected="false" data-t="skills"><span lang="en">Skills</span><span lang="ko">다루는 것</span></button>
     <span class="tabline" aria-hidden="true"></span>
@@ -208,6 +237,20 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
     <div class="rows" id="rows"></div>
   </section>
 
+  <section class="panel" id="lab" role="tabpanel" aria-labelledby="t-lab" hidden>
+    <p class="pnote"><span lang="en">Research and project work, rebuilt as scenes you can turn and try. Drag a scene to turn it.</span><span lang="ko">연구와 프로젝트를 직접 돌려 보고 만져 볼 수 있는 장면으로 옮겼습니다. 장면을 끌면 돌아갑니다.</span></p>
+    <div class="lab">
+      <ul class="lab-idx" id="lab-idx"></ul>
+      <div class="lab-stage">
+        <div class="lab-step"><button type="button" id="lab-prev" aria-label="Previous">&lsaquo;</button><span id="lab-count"></span><button type="button" id="lab-next" aria-label="Next">&rsaquo;</button></div>
+        <p class="meta" id="lab-kind"></p>
+        <h2 id="lab-name"></h2>
+        <p class="lab-line" id="lab-line"></p>
+        <div id="lab-host"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="path" role="tabpanel" aria-labelledby="t-path" hidden>
     <div class="year"><div class="yr">2026</div>
       <ol class="ent">
@@ -216,16 +259,16 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
           <p class="d"><span lang="en">A physical prototype made for a children's museum.</span><span lang="ko">어린이박물관에서 쓸 제품을 실물 프로토타입으로 만들었습니다.</span></p></li>
         <li class="now"><h3><span lang="en">Next-Generation Engineer Program</span><span lang="ko">차세대 공학자 양성사업</span></h3><span class="when"><span lang="en">Oct – now</span><span lang="ko">10월 – 진행 중</span></span>
           <p class="role"><span lang="en">Team member</span><span lang="ko">팀원</span></p>
-          <p class="d"><span lang="en">A team project choosing subway stations as parcel hubs for drones and trucks in Seoul. I am responsible for the drone safety limits. Selected as an Excellent Research Team in December 2026.</span><span lang="ko">서울의 지하철역을 드론·트럭 택배 허브로 고르는 팀 과제에서 드론 안전 제약을 맡고 있습니다. 2026년 12월 우수연구팀으로 선정됐습니다.</span></p></li>
+          <p class="d"><span lang="en">A team project choosing subway stations as parcel hubs for drones and trucks in Seoul. I am responsible for the drone safety limits. Selected as an Excellent Research Team in December 2026. <a class="go" href="#lab" data-scene="range"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span><span lang="ko">서울의 지하철역을 드론·트럭 택배 허브로 고르는 팀 과제에서 드론 안전 제약을 맡고 있습니다. 2026년 12월 우수연구팀으로 선정됐습니다. <a class="go" href="#lab" data-scene="range"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span></p></li>
         <li class="now"><h3><span lang="en">Undergraduate researcher, materials lab</span><span lang="ko">소재 연구실 학부연구생</span></h3><span class="when"><span lang="en">Sep – now</span><span lang="ko">9월 – 진행 중</span></span>
-          <p class="d"><span lang="en">Tested by first-principles (DFT) calculation whether a layer of water molecules can explain the voltage of a graphene-oxide humidity sensor.</span><span lang="ko">산화 그래핀 습도 센서의 전압을 표면에 붙은 물 분자로 설명할 수 있는지 제일원리(DFT) 계산으로 확인했습니다.</span></p></li>
+          <p class="d"><span lang="en">Tested by first-principles (DFT) calculation whether a layer of water molecules can explain the voltage of a graphene-oxide humidity sensor. <a class="go" href="#lab" data-scene="dft"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span><span lang="ko">산화 그래핀 습도 센서의 전압을 표면에 붙은 물 분자로 설명할 수 있는지 제일원리(DFT) 계산으로 확인했습니다. <a class="go" href="#lab" data-scene="dft"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span></p></li>
         <li class="now"><h3><span lang="en">Design optimization intern</span><span lang="ko">설계최적화 인턴</span></h3><span class="when"><span lang="en">Aug – now</span><span lang="ko">8월 – 진행 중</span></span>
           <p class="role"><span lang="en">A design-automation startup</span><span lang="ko">설계 자동화 스타트업</span></p>
-          <p class="d"><span lang="en">Benchmarking commercial optimization and simulation software.</span><span lang="ko">상용 최적화·해석 소프트웨어를 벤치마킹하고 있습니다.</span></p></li>
+          <p class="d"><span lang="en">Benchmarking commercial optimization and simulation software. On my own time I tested when an optimum found on a surrogate model can be trusted. <a class="go" href="#lab" data-scene="surrogate"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span><span lang="ko">상용 최적화·해석 소프트웨어를 벤치마킹하고 있습니다. 개인 시간에는 대리모델이 찾은 최적해를 언제 믿을 수 있는지 검증했습니다. <a class="go" href="#lab" data-scene="surrogate"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span></p></li>
         <li><h3><span lang="en">TeX-Corps, Korea's <span style="white-space:nowrap">I-Corps</span> program</span><span lang="ko">TeX-Corps 창업탐색 과정 <span style="white-space:nowrap">(한국형 I-Corps)</span></span></h3><span class="when"><span lang="en">Completed Nov</span><span lang="ko">11월 수료</span></span>
           <p class="d"><span lang="en">Customer discovery in Korea and at UC Berkeley. The interviews changed how our team defined the problem it was solving.</span><span lang="ko">국내와 UC Berkeley 현지에서 고객 인터뷰를 했고, 그 결과로 팀이 풀 문제를 다시 정의했습니다.</span></p></li>
         <li><h3><span lang="en">Report on sequential optimization</span><span lang="ko">순차 최적화 도입 검토 보고</span></h3><span class="when"><span lang="en">Aug</span><span lang="ko">8월</span></span>
-          <p class="d"><span lang="en">Tested on three public datasets how far Bayesian optimization can cut the number of measurements, and set four conditions for using it. The desktop app seqopt came out of this work.</span><span lang="ko">베이지안 최적화가 측정 횟수를 얼마나 줄이는지 공개 데이터 3종으로 시험하고, 도입 요건 4가지를 정했습니다. 이 작업에서 데스크톱 앱 seqopt가 나왔습니다.</span></p></li>
+          <p class="d"><span lang="en">Tested on three public datasets how far Bayesian optimization can cut the number of measurements, and set four conditions for using it. The desktop app seqopt came out of this work. <a class="go" href="#lab" data-scene="seq"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span><span lang="ko">베이지안 최적화가 측정 횟수를 얼마나 줄이는지 공개 데이터 3종으로 시험하고, 도입 요건 4가지를 정했습니다. 이 작업에서 데스크톱 앱 seqopt가 나왔습니다. <a class="go" href="#lab" data-scene="seq"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span></p></li>
         <li><h3><span lang="en">Gold prize, Energy AI Hackathon</span><span lang="ko">에너지 AI 해커톤 금상</span></h3><span class="when"><span lang="en">Jul</span><span lang="ko">7월</span></span>
           <p class="role"><span lang="en">Korea University × Upstage · team lead</span><span lang="ko">고려대학교 × 업스테이지 · 팀장</span></p>
           <p class="d"><span lang="en">A bidding assistant for a virtual power plant that weighs equipment risk against profit. The AI only proposes, code does the math, and a person approves. <a class="go" href="#work" data-app="vpp">See the case study</a></span><span lang="ko">설비 고장 위험과 수익을 함께 따지는 가상발전소 입찰 보조 시스템입니다. AI는 제안만 하고, 계산은 코드가, 승인은 사람이 합니다. <a class="go" href="#work" data-app="vpp">케이스 스터디 보기</a></span></p></li>
@@ -250,10 +293,10 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
     <ul class="sk">
       <li><h3><span lang="en">Optimization and reliability</span><span lang="ko">최적화·신뢰성</span></h3>
         <p><span lang="en">Design of experiments, Bayesian optimization, Gaussian process regression, reliability-based design (RBDO, FORM), Monte Carlo</span><span lang="ko">실험계획법, 베이지안 최적화, 가우시안 프로세스 회귀, 신뢰성 기반 설계(RBDO·FORM), 몬테카를로</span></p>
-        <p class="seen"><span lang="en">Seen in </span><span lang="ko">볼 수 있는 곳 </span><a href="#work" data-app="drone"><span lang="en">the drone intercept</span><span lang="ko">드론 요격</span></a>, seqopt</p></li>
+        <p class="seen"><span lang="en">Seen in </span><span lang="ko">볼 수 있는 곳 </span><a href="#lab" data-scene="seq"><span lang="en">measuring in a smarter order</span><span lang="ko">측정 순서 바꾸기</span></a>, <a href="#lab" data-scene="surrogate"><span lang="en">checking a surrogate</span><span lang="ko">대리모델 검증</span></a>, <a href="#lab" data-scene="range"><span lang="en">drone range</span><span lang="ko">드론 안전 거리</span></a></p></li>
       <li><h3><span lang="en">Simulation</span><span lang="ko">시뮬레이션</span></h3>
         <p><span lang="en">First-principles calculation (DFT, Quantum ESPRESSO), molecular dynamics, finite element analysis, electromechanical models</span><span lang="ko">제일원리 계산(DFT, Quantum ESPRESSO), 분자동역학, 유한요소해석, 전기기계 모델</span></p>
-        <p class="seen"><span lang="en">Seen in </span><span lang="ko">볼 수 있는 곳 </span><a href="#work" data-app="acoustic"><span lang="en">the noise harvester</span><span lang="ko">소음 하베스터</span></a><span lang="en">, lab research</span><span lang="ko">, 연구실 연구</span></p></li>
+        <p class="seen"><span lang="en">Seen in </span><span lang="ko">볼 수 있는 곳 </span><a href="#lab" data-scene="dft"><span lang="en">water on graphene</span><span lang="ko">그래핀 위의 물</span></a>, <a href="#work" data-app="acoustic"><span lang="en">the noise harvester</span><span lang="ko">소음 하베스터</span></a></p></li>
       <li><h3><span lang="en">Engineering software</span><span lang="ko">상용 해석·최적화 도구</span></h3>
         <p>Altair HyperStudy, HyperMesh, Ansys optiSLang, PIDOTECH PIAnO</p>
         <p class="seen"><span lang="en">Used at the internship</span><span lang="ko">인턴 업무에서 사용</span></p></li>
@@ -296,17 +339,17 @@ var APPS=[
  {g:0,id:"news",url:"../news-literacy-lab/",img:"news_literacy_lab",name:["News Literacy Lab","뉴스 읽기 훈련소"],kind:["Web app","웹앱"],
   d:["Shows who has a stake in a news article, who is quoted, and who is left out.","기사 속 이해관계자, 인용된 사람, 빠진 사람을 짚어 줍니다."]},
  {g:0,id:"emotion",url:"../emotion-quadrant/",img:"emotion_quadrant",name:["Emotion Quadrant","감정의 사분면"],kind:["Korean only","웹앱"],
-  d:["Narrows Korean emotion words in three steps until one fits what you feel.","한국어 감정 단어를 세 단계로 좁혀, 지금 감정에 맞는 이름을 찾습니다."]},
+  d:["Narrows Korean emotion words in three steps, layer by layer, until one fits what you feel.","한국어 감정 단어를 세 단계로 한 겹씩 좁혀, 지금 감정에 맞는 이름을 찾습니다."]},
  {g:0,id:"footnotes",url:"../global-footnotes/",img:"global_footnotes",name:["Global Footnotes","Global Footnotes"],kind:["Example data","예시 데이터"],
   d:["Interviews with people in their twenties around the world, on a globe. Interviews have not started, so the people shown are placeholders.","세계 20대의 고민을 인터뷰해 지구본 위에 기록합니다. 아직 인터뷰 전이라 지금 보이는 사람은 모두 예시입니다."]},
  {g:0,id:"turtle",url:"https://badaturtle.pages.dev/",img:"turtle_soup",name:["Bada Turtle Soup","바다거북 스프"],kind:["Game","게임"],
   d:["A lateral-thinking mystery. Ask yes-or-no questions until you work out how the story ended.","예/아니오 질문으로 이야기의 진짜 결말을 맞히는 추리 게임입니다."]},
  {g:0,id:"stick",url:"../stick-breaker-game/",img:"stick_breaker_game",name:["357 Stick Breaker","357 막대기 게임"],kind:["Game","게임"],
-  d:["A Nim-style game with rows of three, five and seven sticks.","3·5·7개 막대 줄로 하는 님 계열 게임입니다."]},
+  d:["A Nim-style game on a 3D table: break sticks from rows of three, five and seven, and avoid taking the last one.","3D 탁자 위에서 3·5·7개 줄의 막대를 부수는 님 계열 게임입니다. 마지막 하나를 부수면 집니다."]},
  {g:1,id:"drone",url:"../divert-sim/",img:"missile_sim_web",name:["Intercept a dodging drone","회피하는 드론 요격"],kind:["Project","프로젝트"],
   d:["Fly a side-thruster interceptor yourself, then compare optimization methods on the same problem.","측면 추력기 요격기를 직접 조종하고, 같은 문제에서 최적화 기법들을 비교합니다."]},
- {g:1,id:"acoustic",url:"../acoustic-harvester/",img:"acoustic_web",name:["Tune a noise harvester","소음 하베스터 튜닝"],kind:["Project","프로젝트"],
-  d:["Place resonant wires on a noise spectrum and see whether the array holds up in different places.","소음 스펙트럼 위에 공진 와이어를 놓고, 여러 환경에서 버티는지 확인합니다."]},
+ {g:1,id:"acoustic",url:"../acoustic-harvester/",img:"acoustic_web",name:["Harvest power from noise","소음으로 전기 거두기"],kind:["Project","프로젝트"],
+  d:["Long wires answer low sounds and short wires high ones. Set the lengths and see how much each of eleven real places gives.","긴 와이어는 낮은 소리에, 짧은 와이어는 높은 소리에 반응합니다. 길이를 맞춰 실측 장소 11곳에서 얼마나 거두는지 봅니다."]},
  {g:1,id:"vpp",url:"../vpp-trade-guard/",img:"vpp_trade_guard",name:["VPP Trade-Guard","VPP Trade-Guard"],kind:["Case study","케이스 스터디"],
   d:["The hackathon project as a case study, with a slider that runs the real objective function.","해커톤 프로젝트 케이스 스터디입니다. 실제 목적함수로 조건을 바꿔 볼 수 있습니다."]}
 ];
@@ -352,27 +395,67 @@ var showApp=function(){};
     } else { show(i); }
   };
 })();
-/* tabs: one view at a time; #work #path #skills open a view directly */
+/* research tab: three.js and the scene files load the first time the tab opens; one scene is mounted at a time */
+var LAB=(function(){
+  var ORDER=["range","seq","dft","surrogate","vpp"], V="1", LIB="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ var dev=new URLSearchParams(location.search).get("scenes"); if(dev&&/^[a-z_,]+$/.test(dev)) ORDER=dev.split(","); }
+  var MSG={load:["Loading the 3D scene.","3D 장면을 불러오는 중입니다."],slow:["Still loading. It is taking longer than usual; no need to reload.","아직 불러오는 중입니다. 평소보다 오래 걸리고 있으니 새로 고치지 않아도 됩니다."],
+    fail:["The 3D scene could not be loaded. Check your connection and try again.","3D 장면을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요."],nogl:["This device or browser cannot draw 3D here. The description above still applies.","이 기기나 브라우저에서는 3D를 그릴 수 없습니다. 위 설명은 그대로 읽으실 수 있습니다."]};
+  var state=0, ids=[], cur=null, live=null, want=null;
+  function $(id){return document.getElementById(id)}
+  function lang(){return document.documentElement.lang==="ko"?"ko":"en"}
+  function load(src){ return new Promise(function(ok,no){ var s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=function(){no(new Error(src))}; document.head.appendChild(s); }); }
+  function note(k){ if(live){ try{live.dispose()}catch(e){} live=null; }
+    $("lab-host").innerHTML='<div class="sc-view lab-ph"><p>'+bi(MSG[k])+'</p>'+(k==="fail"?'<button class="sc-btn" type="button" id="lab-retry">'+bi(["Try again","다시 시도"])+'</button>':'')+'</div>';
+    var r=$("lab-retry"); if(r) r.onclick=function(){ state=0; open(); }; }
+  function open(id){ if(id) want=id; if(state===2){ if(id) show(id); return; } if(state===1) return;
+    state=1; note("load"); var slow=setTimeout(function(){ if(state===1) note("slow") },4000);
+    (window.THREE?Promise.resolve():load(LIB)).then(function(){ return window.WS_KIT?null:load("scenes/kit.js?v="+V) })
+      .then(function(){ return Promise.all(ORDER.map(function(id){ return (window.WS_SCENES&&WS_SCENES[id])?null:load("scenes/"+id+".js?v="+V) })) })
+      .then(function(){ clearTimeout(slow); state=2; ids=ORDER.filter(function(id){return WS_SCENES[id]});
+        $("lab-idx").innerHTML=ids.map(function(id){ var s=WS_SCENES[id]; return '<li><button type="button" data-id="'+id+'"><span class="nm">'+bi(s.name)+'</span><span class="kind">'+bi(s.kind)+'</span></button></li>' }).join("");
+        show(ids.indexOf(want)>=0?want:ids[0]); })
+      .catch(function(e){ clearTimeout(slow); state=3; console.warn("scene load failed",e); note("fail"); });
+  }
+  function show(id){ if(state!==2||ids.indexOf(id)<0||(id===cur&&live)) return; cur=id; var s=WS_SCENES[id], k=ids.indexOf(id);
+    if(live){ try{live.dispose()}catch(e){ console.warn(e) } live=null; }
+    $("lab-kind").innerHTML=bi(s.kind); $("lab-name").innerHTML=bi(s.name); $("lab-line").innerHTML=bi(s.line); $("lab-count").innerHTML=(k+1)+" / "+ids.length+" · "+bi(["drag to turn","끌면 돌아갑니다"]);
+    [].forEach.call($("lab-idx").querySelectorAll("button"),function(b){ b.setAttribute("aria-current",b.dataset.id===id) });
+    $("lab-host").textContent="";
+    try{ live=s.mount($("lab-host"),{lang:lang(),reduced:matchMedia("(prefers-reduced-motion:reduce)").matches}); }
+    catch(e){ console.warn("scene mount failed",e); note("nogl"); }
+    if(window.__pv) window.__pv(location.pathname+"#lab/"+id);
+  }
+  function step(d){ if(state===2&&ids.length) show(ids[(ids.indexOf(cur)+d+ids.length)%ids.length]); }
+  $("lab-idx").addEventListener("click",function(e){ var b=e.target.closest("button[data-id]"); if(b) show(b.dataset.id); });
+  $("lab-prev").onclick=function(){step(-1)}; $("lab-next").onclick=function(){step(1)};
+  new MutationObserver(function(){ if(live&&live.setLang){ try{live.setLang(lang())}catch(e){ console.warn(e) } } }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  return {open:open};
+})();
+/* tabs: one view at a time; #work #lab #path #skills open a view directly */
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll(".tab")), bar=document.querySelector(".tabs"), line=document.querySelector(".tabline");
+  var VIEWS=["work","lab","path","skills"], tabs=[].slice.call(document.querySelectorAll(".tab")), bar=document.querySelector(".tabs"), line=document.querySelector(".tabline");
   function place(){ var t=document.querySelector('.tab[aria-selected="true"]'); line.style.width=t.offsetWidth+"px"; line.style.transform="translateX("+t.offsetLeft+"px)"; }
   function open(name,keep){
     tabs.forEach(function(t){ var on=t.dataset.t===name; t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1; document.getElementById(t.dataset.t).hidden=!on; });
     place();
-    if(!keep){ var top=bar.getBoundingClientRect().top+window.scrollY-1; if(window.scrollY>top) window.scrollTo(0,top); }
+    /* the research stage is tall: bring the tab line to the top so the scene and its controls fit one screen */
+    if(!keep){ var top=bar.getBoundingClientRect().top+window.scrollY-1; if(window.scrollY>top||name==="lab") window.scrollTo(0,top); }
     if(window.__pv) window.__pv(location.pathname+"#"+name);
+    if(name==="lab") LAB.open();
   }
   tabs.forEach(function(t,k){
     t.addEventListener("click",function(){ open(t.dataset.t); try{history.replaceState(null,"","#"+t.dataset.t)}catch(e){} });
     t.addEventListener("keydown",function(e){ var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d) return; var n=tabs[(k+d+tabs.length)%tabs.length]; n.focus(); n.click(); });
   });
+  document.addEventListener("click",function(e){ var sc=e.target.closest("a[data-scene]"); if(!sc) return; e.preventDefault(); open("lab"); LAB.open(sc.dataset.scene); try{history.replaceState(null,"","#lab")}catch(e){} });
   document.addEventListener("click",function(e){ var a=e.target.closest("a[data-app]"); if(!a) return; e.preventDefault(); open("work"); try{history.replaceState(null,"","#work")}catch(e){} setTimeout(function(){showApp(a.dataset.app)},30); });
-  var h=location.hash.slice(1); open(["work","path","skills"].indexOf(h)>=0?h:"work",true);
+  var h=location.hash.slice(1); open(VIEWS.indexOf(h)>=0?h:"work",true);
   /* tab widths change with web fonts and language; re-measure whenever any tab resizes */
   if(window.ResizeObserver){ var ro=new ResizeObserver(place); tabs.forEach(function(t){ro.observe(t)}); }
   window.addEventListener("resize",place);
   /* a #path link opens that view but keeps the header in sight (no native jump to the panel) */
-  if(["work","path","skills"].indexOf(h)>=0) window.addEventListener("load",function(){ setTimeout(function(){ window.scrollTo(0,0); },0); });
+  if(VIEWS.indexOf(h)>=0) window.addEventListener("load",function(){ setTimeout(function(){ window.scrollTo(0,0); },0); });
 })();
 (function(){
   var root=document.documentElement, KEY="pf_lang";

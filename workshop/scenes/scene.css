@@ -1,0 +1,28 @@
+/* scene.css — one look for every Workshop 3D scene. Uses the page's paper/ink variables. */
+.sc-view{position:relative;aspect-ratio:16/10;background:var(--surf);border:1px solid var(--line);overflow:hidden}
+.sc-canvas{display:block;width:100%;height:100%;outline:none}
+.sc-tag{position:absolute;left:0;top:0;font-size:13.5px;line-height:1.3;color:var(--ink2);white-space:nowrap;pointer-events:none;will-change:transform}
+.sc-tag b{font-weight:600;color:var(--ink)}
+.sc-note{position:absolute;left:12px;bottom:10px;right:12px;margin:0;font-size:13px;line-height:1.4;color:var(--ink3);pointer-events:none}
+.sc-ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}
+.sc-ctl:empty{display:none}
+.sc-seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--ink3);max-width:100%}
+.sc-seg button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:none;border:0;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.sc-seg button+button{border-left:1px solid var(--ink3)}
+.sc-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sc-btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;background:none;border:1px solid var(--ink);color:var(--ink);cursor:pointer;white-space:nowrap}
+.sc-btn:hover{background:var(--ink);color:var(--bg)}
+.sc-seg button:focus-visible,.sc-btn:focus-visible,.sc-range input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sc-range{display:grid;grid-template-columns:auto minmax(110px,1fr) auto;gap:12px;align-items:center;flex:1 1 280px;min-height:44px;font-size:15px;color:var(--ink2)}
+.sc-range span{white-space:nowrap}
+.sc-range input{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.sc-range output{min-width:4.2em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-say{margin:12px 0 0;min-height:3.4em;color:var(--ink);font-size:16px;line-height:1.65;max-width:44rem}
+html[lang="ko"] .sc-say{line-height:1.75}
+@media (max-width:640px){
+  .sc-view{aspect-ratio:1/1}
+  .sc-seg{display:grid;width:100%}
+  .sc-seg button{padding:0 6px;font-size:14.5px}
+  .sc-tag{font-size:12.5px}
+  .sc-say{min-height:5.2em}
+}
