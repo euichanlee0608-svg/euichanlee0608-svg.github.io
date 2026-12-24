@@ -298,7 +298,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <div>
           <div class="top"><h3><span lang="en">Can water dipoles explain an rGO humidity sensor's voltage? (DFT)</span><span lang="ko">rGO 습도 센서의 전압, 물 쌍극자로 설명되는가 (DFT)</span></h3><span class="when"><span lang="en">Sep - Dec 2026</span><span lang="ko">2026.09 – 12</span></span></div>
           <p class="where"><span lang="en">Materials Innovation Lab (Prof. Byungseok Seo), Korea University</span><span lang="ko">고려대학교 Materials Innovation Lab (서병석 교수)</span></p>
-          <p class="gist"><span lang="en">In a simplified model the effect is large enough. Whether it follows humidity as measured could not be decided, and I state which measurement would decide it.</span><span lang="ko">단순화한 모형에서 신호의 크기는 설명됩니다. 습도에 따른 변화까지 맞는지는 판정하지 못했고, 무엇을 재면 가릴 수 있는지 정리했습니다.</span></p>
+          <p class="gist"><span lang="en">Calculated 12 water-covered surface states with DFT and molecular dynamics. In the model, the potential shift from water dipoles is large enough to account for the measured signal.</span><span lang="ko">물이 붙은 표면 상태 12개를 DFT와 분자동역학으로 계산해, 물 쌍극자가 만드는 전위 변화가 측정 신호를 낼 만큼 크다는 것을 모형에서 확인했습니다.</span></p>
           <p class="uses"><span lang="en">Quantum ESPRESSO (PBE+D3) · molecular dynamics with a machine-learned potential (MACE) · site-occupancy model · sensitivity analysis</span><span lang="ko">Quantum ESPRESSO (PBE+D3) · 기계학습 퍼텐셜(MACE) 분자동역학 · 자리 점유 모형 · 민감도 분석</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
@@ -336,26 +336,26 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <div>
           <div class="top"><h3><span lang="en">Should the lab adopt sequential (Bayesian) optimization?</span><span lang="ko">순차 최적화(베이지안 최적화) 도입 검토</span></h3><span class="when"><span lang="en">Aug 2026</span><span lang="ko">2026.08</span></span></div>
           <p class="where"><span lang="en">Independent study, 21-page report to the Materials Innovation Lab</span><span lang="ko">개인 수행, Materials Innovation Lab 보고서(21쪽)</span></p>
-          <p class="gist"><span lang="en">On public data it reached the same result in 22 runs instead of 40. The lab's own data did not meet its conditions, so I recommended repeat measurements first.</span><span lang="ko">공개 데이터에서는 40회 걸리던 결과를 22회 만에 얻었습니다. 연구실 데이터는 도입 요건에 못 미쳐 반복 측정부터 하자고 권고했습니다.</span></p>
+          <p class="gist"><span lang="en">On three public datasets, reached in 20 to 34 runs what random sampling needed 40 runs to reach, then turned the results into four entry conditions for using the method.</span><span lang="ko">공개 데이터 3종에서 무작위로 40회 재야 얻는 결과에 20~34회 만에 도달했고, 이를 바탕으로 도입 요건 4가지를 만들었습니다.</span></p>
           <p class="uses"><span lang="en">Gaussian process regression · Bayesian optimization (EI) · leak-free benchmark design · response-surface diagnostics</span><span lang="ko">가우시안 프로세스 회귀 · 베이지안 최적화(EI) · 정답 누출 없는 벤치마크 설계 · 응답면 진단</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Designed a sealed replay of three public datasets</li><li>Compared four measurement orders over 120 seeds</li><li>Derived four entry conditions from where it won and lost</li><li>Applied them to five lab datasets and wrote a falsifiable recommendation</li></ul><ul lang="ko"><li>공개 데이터 3종을 봉인된 실험실로 재현하는 실험 설계</li><li>측정 순서 4가지를 120회씩 비교</li><li>이기고 진 조건에서 도입 요건 4가지 도출</li><li>연구실 데이터 5종에 적용하고, 반증 조건을 단 권고 작성</li></ul></div>
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Designed a sealed replay of three public datasets</li><li>Compared four measurement orders over 120 seeds</li><li>Derived four entry conditions from where it won and lost</li><li>Applied them to five lab datasets and planned the follow-up measurements</li></ul><ul lang="ko"><li>공개 데이터 3종을 봉인된 실험실로 재현하는 실험 설계</li><li>측정 순서 4가지를 120회씩 비교</li><li>이기고 진 조건에서 도입 요건 4가지 도출</li><li>연구실 데이터 5종에 적용하고 후속 측정 계획 수립</li></ul></div>
         <p lang="en">Sequential optimization changes only the order of measurements: measure a few points, fit a surrogate, choose the next condition from it. To test whether this saves runs, I replayed three published datasets (CNT composite films, perovskites, silver nanoparticles) as a sealed lab. The algorithm saw a value only after "measuring" it, and its final pick was the best measured value, not the true best. Four orderings got the same 40-run budget, each repeated with 120 seeds.</p>
         <p lang="ko">순차 최적화는 측정 순서만 바꾸는 방법입니다. 몇 점을 먼저 재고, 대리모델로 응답면을 추정한 뒤, 그 결과로 다음 조건을 고릅니다. 측정 횟수가 실제로 줄어드는지 보려고 공개 논문 데이터 3종(CNT 복합 박막, 페로브스카이트, 은 나노입자)을 '봉인된 실험실'로 다시 돌렸습니다. 알고리즘은 측정한 조건의 값만 볼 수 있고, 최종 선택도 실제 최적이 아니라 측정값이 가장 좋았던 조건으로 했습니다. 네 가지 순서에 같은 예산(40회)을 주고 각각 120번 반복했습니다.</p>
         <ul lang="en">
           <li>Random sampling needed 40 runs to reach a level that sequential runs reached in 22, 20 and 34. With 30 runs or fewer, two of the three datasets favored random, and the report says so.</li>
           <li>The lab's usual grid scan depended on which end it started from (top 97.2% one way, 51.1% the other). Sequential runs ended above 97% on both datasets.</li>
           <li>It won when a few points were enough to predict the response surface and lost when they were not. From that I set four entry conditions: more candidates than budget, a learnable surface, condition effects larger than noise, and repeat measurements.</li>
-          <li>The lab's own data failed them. Four published studies had only 3 or 4 candidate conditions; the ongoing nanofilm study had a discriminability of 1.03 with 95% of its variance being noise. I recommended 30 repeat measurements before deciding and wrote down the result that would overturn the recommendation.</li>
+          <li>The lab's own data failed them. Four published studies had only 3 or 4 candidate conditions; the ongoing nanofilm study had a discriminability of 1.03 with 95% of its variance being noise. I planned 30 repeat measurements that would settle whether to adopt it, with the deciding criterion written down in advance.</li>
         </ul>
         <ul lang="ko">
           <li>무작위로 40회 재야 닿는 수준에 순차 최적화는 22회·20회·34회 만에 도달했습니다. 다만 예산이 30회 이하일 때는 3종 중 2종에서 무작위가 더 나았고, 이 결과도 그대로 보고했습니다.</li>
           <li>연구실에서 쓰는 격자 스캔은 어느 쪽 끝에서 시작하느냐에 따라 상위 97.2%와 51.1%로 결과가 갈렸습니다. 순차 최적화는 두 데이터 모두 97% 이상에서 끝났습니다.</li>
           <li>몇 점만으로 응답면이 예측되는 데이터에서는 이겼고, 그렇지 않은 데이터에서는 졌습니다. 이를 바탕으로 도입 요건 4가지(후보 수 > 예산, 학습 가능한 응답면, 잡음보다 큰 조건 효과, 반복 측정)를 정했습니다.</li>
-          <li>연구실 데이터는 요건을 통과하지 못했습니다. 논문 4편은 후보 조건이 3~4개뿐이었고, 진행 중인 나노필름 과제는 판별력 1.03, 분산의 95%가 잡음이었습니다. 그래서 바로 도입하지 말고 반복 측정 30회로 먼저 판단하자고 권고했고, 이 권고를 뒤집을 결과가 무엇인지도 함께 적었습니다.</li>
+          <li>연구실 데이터는 요건을 통과하지 못했습니다. 논문 4편은 후보 조건이 3~4개뿐이었고, 진행 중인 나노필름 과제는 판별력 1.03, 분산의 95%가 잡음이었습니다. 그래서 도입 여부를 가릴 반복 측정 30회를 설계하고, 판단 기준도 미리 정해 두었습니다.</li>
         </ul>
         <p class="limit" lang="en"><b>Limits</b>Only already-measured conditions could be chosen. The public data was itself collected by optimization, which makes random sampling look better than it would in a new study.</p>
         <p class="limit" lang="ko"><b>한계</b>이미 측정된 조건 중에서만 고를 수 있었습니다. 공개 데이터 자체가 최적화로 모은 것이라, 새 연구에서보다 무작위가 유리하게 보이는 편향이 있습니다.</p>
@@ -364,21 +364,21 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
 
     <details class="entry has-thumb">
       <summary>
-        <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><path class="g" d="M16 100H144"/><path class="d" d="M26 53.3L74 76.7L122 100"/><path class="k" d="M26 100L74 53.3L122 30"/><circle cx="26" cy="100" r="4"/><circle cx="74" cy="53.3" r="4"/><circle cx="122" cy="30" r="4"/><circle class="o" cx="26" cy="53.3" r="4"/><circle class="o" cx="74" cy="76.7" r="4"/><circle class="o" cx="122" cy="100" r="4"/><text x="129" y="34">30%</text><text class="m" x="129" y="95">0%</text></svg>
+        <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><path class="g" d="M16 100H144"/><path class="d" d="M26 88.3L74 44.5L122 37.4"/><path class="k" d="M26 88.3L74 30H122"/><circle cx="26" cy="88.3" r="4"/><circle cx="74" cy="30" r="4"/><circle cx="122" cy="30" r="4"/><circle class="o" cx="74" cy="44.5" r="4"/><circle class="o" cx="122" cy="37.4" r="4"/><text x="74" y="20" text-anchor="middle">100%</text><text class="m" x="80" y="61">92%</text><text class="m" x="35" y="95">67%</text></svg>
         <div>
           <div class="top"><h3><span lang="en">Can a small local LLM learn an engineer's judgment?</span><span lang="ko">엔지니어의 판단을 로컬 소형 LLM이 배울 수 있는가</span></h3><span class="when">2026</span></div>
           <p class="where"><span lang="en">Poster, KU AI Forum 2026 (supported by HUSS and the National Research Foundation of Korea)</span><span lang="ko">2026 KU AI 포럼 포스터 발표 (인문사회디지털융합인재양성사업단·한국연구재단 지원)</span></p>
-          <p class="gist"><span lang="en">An instruction alone got a 7.8B local model to follow the form of a decision, but not to make the choices I actually made.</span><span lang="ko">지시만 줘도 7.8B 로컬 모델이 판단의 형식은 따라왔지만, 제가 실제로 내린 선택까지는 재현하지 못했습니다.</span></p>
+          <p class="gist"><span lang="en">Built a web app to collect my own engineering decisions and compared two models on them. One instruction raised how often a local 7.8B model committed to a single dominant variable from 67% to 92%.</span><span lang="ko">제 공학 판단을 모으는 웹앱을 만들어 두 모델을 비교했습니다. 지시 하나로 로컬 7.8B 모델이 지배 변수 하나를 정하는 비율이 67%에서 92%로 올랐습니다.</span></p>
           <p class="uses"><span lang="en">LLM evaluation design · in-context learning · blind pairwise judging · small-sample statistics</span><span lang="ko">LLM 평가 설계 · In-Context Learning · 블라인드 쌍대 비교 · 소표본 통계</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Built the web app that collected the data</li><li>Ran 3 conditions × 2 models with generation and grading separated</li><li>Split the outcome into form and content</li><li>Reported the non-significant result as non-significant</li></ul><ul lang="ko"><li>데이터를 모은 웹앱 직접 구축</li><li>3조건 × 2모델 비교, 생성과 채점 분리</li><li>결과를 형식과 내용 두 축으로 분리</li><li>유의하지 않은 결과를 그대로 보고</li></ul></div>
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Built the web app that collected the data</li><li>Ran 3 conditions × 2 models with generation and grading separated</li><li>Split the outcome into form and content</li><li>Compared answers in blind pairs</li></ul><ul lang="ko"><li>데이터를 모은 웹앱 직접 구축</li><li>3조건 × 2모델 비교, 생성과 채점 분리</li><li>결과를 형식과 내용 두 축으로 분리</li><li>조건을 가린 쌍대 비교로 답변 평가</li></ul></div>
         <p lang="en">Engineering judgment often depends on information that cannot leave the company, which makes small local models the practical option. I built a web app (Engineering Brain) that poses open-ended engineering dilemmas, collected ten of my own written decisions, and compared Gemini 3.5 Flash with a locally run EXAONE 3.5 7.8B under three conditions: no guidance, a stated reasoning structure, and my records as examples. Generation and grading ran as separate calls, and the grader did not know the condition.</p>
         <p lang="ko">공학 판단에는 외부로 내보낼 수 없는 정보가 얽힌 경우가 많아, 현실적인 선택지는 로컬 소형 모델입니다. 답이 없는 공학 딜레마를 내는 웹앱(Engineering Brain)을 만들어 제 판단 기록 10건을 모으고, Gemini 3.5 Flash와 로컬 EXAONE 3.5 7.8B를 세 조건(지시 없음 / 사고 구조 지시 / 제 기록을 예시로 제공)에서 비교했습니다. 답 생성과 채점은 서로 다른 호출로 나눴고, 채점 모델에는 조건을 가렸습니다.</p>
-        <p lang="en">Committing to one dominant variable came from the instruction alone: 66.7% to 100% on the large model and 66.7% to 95.8% on the small one. Agreement with my actual choice rose only on the large model, from 0% to 30%. In blind comparison, the instruction-only answers were preferred 16 to 8.</p>
-        <p lang="ko">지배 변수 하나를 정하는 형식은 지시만으로 대형 모델 66.7→100%, 소형 모델 66.7→95.8%까지 올라갔습니다. 반면 제 실제 선택과의 일치는 대형 모델에서만 0→30%로 올랐습니다. 조건을 가린 비교에서는 지시만 준 답이 16 대 8로 더 많이 선택됐습니다.</p>
+        <p lang="en">Committing to one dominant variable came from the instruction alone: 66.7% to 100% on the large model and 66.7% to 91.7% on the small one (95.8% with my records added). Agreement with my actual choice rose only on the large model, from 0% to 30%. In blind comparison, the instruction-only answers were preferred 16 to 8.</p>
+        <p lang="ko">지배 변수 하나를 정하는 형식은 지시만으로 대형 모델 66.7→100%, 소형 모델 66.7→91.7%까지 올라갔습니다(제 기록을 예시로 더하면 95.8%). 반면 제 실제 선택과의 일치는 대형 모델에서만 0→30%로 올랐습니다. 조건을 가린 비교에서는 지시만 준 답이 16 대 8로 더 많이 선택됐습니다.</p>
         <figure>
           <picture><source media="(max-width:640px)" srcset="assets/figures/tacit_transfer_m.png" width="935" height="1510"><img src="assets/figures/tacit_transfer.png" alt="Decision format rises on both models with instruction; agreement with my choice rises only on the cloud model." width="1870" height="765" loading="lazy"></picture>
           <figcaption><span lang="en"><b>Fig. 2.</b> Form and content separate. Form rises with the instruction on both models (first graph); agreement with my choice rises only on the cloud model (second graph).</span><span lang="ko"><b>그림 2.</b> 형식과 내용이 갈립니다. 형식은 지시만으로 두 모델 모두 오르고(첫 번째 그래프), 제 선택과의 일치는 클라우드 모델에서만 오릅니다(두 번째 그래프).</span></figcaption>
@@ -413,19 +413,16 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
       <summary>
         <div>
           <div class="top"><h3><span lang="en">Design optimization intern, NumeReal</span><span lang="ko">NumeReal 설계최적화 인턴</span></h3><span class="when"><span lang="en">Aug 2026 - Jan 2027 (expected)</span><span lang="ko">2026.08 – 2027.01 (예정)</span></span></div>
-          <p class="gist"><span lang="en">Benchmarking commercial optimization tools. In a study of my own, only 7 of 32 surrogate-based optima met the constraint on the real solver.</span><span lang="ko">상용 최적화 도구를 벤치마킹하고 있습니다. 따로 진행한 실험에서는 대리모델이 찾은 최적해 32개 중 7개만 실제 solver에서 제약을 만족했습니다.</span></p>
+          <p class="gist"><span lang="en">Benchmarking four commercial optimization and CAE tools.</span><span lang="ko">상용 최적화·CAE 도구 4종을 벤치마킹하고 있습니다.</span></p>
           <p class="uses"><span lang="en">HyperStudy · optiSLang · PIAnO · HyperMesh PhysicsAI · Python API automation · RBDO</span><span lang="ko">HyperStudy · optiSLang · PIAnO · HyperMesh PhysicsAI · Python API 자동화 · RBDO</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Benchmark four commercial optimization and CAE tools</li><li>Ran the real solver about 3,600 times on tutorial problems</li><li>Re-evaluated every reported optimum on the solver</li></ul><ul lang="ko"><li>상용 최적화·CAE 도구 4종 벤치마킹</li><li>튜토리얼 문제에서 실제 solver 약 3,600회 실행</li><li>보고된 최적해를 모두 solver로 재평가</li></ul></div>
         <p lang="en">At work I benchmark commercial optimization and CAE tools: Altair HyperStudy, Ansys optiSLang, PIDOTECH PIAnO and Altair HyperMesh PhysicsAI.</p>
         <p lang="ko">업무로는 상용 최적화·CAE 도구(Altair HyperStudy, Ansys optiSLang, 피도텍 PIAnO, Altair HyperMesh PhysicsAI)를 벤치마킹하고 있습니다.</p>
-        <p lang="en">Separately, on my own time, I tested when surrogate-based optimization can be trusted, using public HyperStudy tutorial problems. Every reported optimum was re-evaluated on the solver and against a 1,000-point validation set. Only 7 of 32 surrogate-based optima met the constraint, against 8 of 8 found directly with the solver, and a design reported at 95.3% reliability measured 1.3% over 300 solver runs.</p>
-        <p lang="ko">이와 별도로 개인 시간에, 대리모델 기반 최적화의 결과를 언제 믿을 수 있는지 HyperStudy 공개 튜토리얼 문제로 확인했습니다. 보고된 최적해는 모두 solver와 1,000점 검증 세트로 다시 평가했습니다. 대리모델로 얻은 최적해 32개 중 제약을 만족한 것은 7개였고, solver로 직접 구한 8개는 모두 만족했습니다. 신뢰도 95.3%로 보고된 설계는 solver 300회에서 1.3%였습니다.</p>
-        <p lang="en">I also tested ways to screen out bad optima. Requiring four surrogates to agree rejected all 34 violating designs but also 4 of 6 valid ones, and staged sampling cut the worst-case bias 11.6 times. My recommendation: check a surrogate's optimum on the solver, never on the same surrogate.</p>
-        <p lang="ko">잘못된 해를 걸러내는 방법도 시험했습니다. 대리모델 4종이 모두 동의해야 통과시키면 위반 설계 34개를 전부 걸렀지만 가능한 설계 6개 중 4개도 탈락했고, 단계적 표본 추출은 최악의 편향을 11.6배 줄였습니다. 결론은 대리모델이 찾은 해를 같은 대리모델이 아니라 실제 solver로 확인해야 한다는 것입니다.</p>
+        <p lang="en">My own study of surrogate-based optimization, done outside of work, is under <a href="#projects" data-go="projects">Projects</a>.</p>
+        <p lang="ko">개인 시간에 따로 한 대리모델 최적화 검증은 <a href="#projects" data-go="projects">프로젝트</a> 탭에 있습니다.</p>
       </div>
     </details>
 
@@ -464,7 +461,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
 
   <section id="projects" class="pane">
     <h2><span lang="en">Projects</span><span lang="ko">프로젝트</span></h2>
-    <p class="pane-note"><span lang="en">Two team projects and one of my own.</span><span lang="ko">팀 프로젝트 둘과 개인 프로젝트 하나입니다.</span></p>
+    <p class="pane-note"><span lang="en">Two team projects and two of my own.</span><span lang="ko">팀 프로젝트 둘과 개인 프로젝트 둘입니다.</span></p>
 
     <details class="entry has-thumb">
       <summary>
@@ -472,7 +469,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <div>
           <div class="top"><h3><span lang="en">VPP Trade-Guard, a bidding system that prices in equipment failure</span><span lang="ko">VPP Trade-Guard, 설비 고장 위험을 반영한 전력 입찰 시스템</span></h3><span class="when"><span lang="en">Jul 2026</span><span lang="ko">2026.07</span></span></div>
           <p class="where"><span lang="en">Team lead (3), Gold Prize at the Korea University × Upstage Energy AI Hackathon, 1st of 23 teams</span><span lang="ko">3인 팀 팀장, 고려대학교 × Upstage 에너지 AI 해커톤 금상(23팀 중 1위)</span></p>
-          <p class="gist"><span lang="en">The LLM only proposes. Code does the math and the checks, and a person approves.</span><span lang="ko">LLM은 제안만 하고, 계산과 검증은 코드가, 승인은 사람이 합니다.</span></p>
+          <p class="gist"><span lang="en">Put failure risk into the objective function and designed the bidding flow: the LLM proposes, code computes and checks, and a person approves.</span><span lang="ko">고장 위험을 목적함수에 넣고, LLM이 제안하면 코드가 계산·검증하고 사람이 승인하는 입찰 흐름을 설계했습니다.</span></p>
           <p class="uses"><span lang="en">Objective-function design · LLM verification loop · n8n · team lead</span><span lang="ko">목적함수 설계 · LLM 검증 루프 · n8n · 팀장</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
@@ -494,7 +491,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <div>
           <div class="top"><h3><span lang="en">How far can a delivery drone safely fly in each weather?</span><span lang="ko">날씨마다 배송 드론은 어디까지 안전하게 날 수 있는가</span></h3><span class="when"><span lang="en">Oct 2026 - Feb 2027</span><span lang="ko">2026.10 – 2027.02</span></span></div>
           <p class="where"><span lang="en">PRAXIS program, team of four, Excellent Research Team (Dec 2026)</span><span lang="ko">PRAXIS 차세대 공학자 양성사업, 4인 팀, 우수연구팀 선정(2026.12)</span></p>
-          <p class="gist"><span lang="en">Plans built on average values ran out of battery in 28 to 51% of flights at the range limit. Mine stayed at or below 0.1% in every weather condition. In progress.</span><span lang="ko">평균값으로 세운 계획은 한계 거리에서 28~51%가 배터리를 다 썼지만, 확률 기준 계획은 모든 날씨에서 0.1% 이하를 지켰습니다(진행 중).</span></p>
+          <p class="gist"><span lang="en">Found safe flight ranges that cut the chance of running out of battery from 28 - 51% under average-based plans to 0.1% or less in every weather condition. In progress.</span><span lang="ko">평균값 계획에서 28~51%였던 배터리 소진 확률을 모든 날씨에서 0.1% 이하로 낮추는 안전 거리를 구했습니다(진행 중).</span></p>
           <p class="uses"><span lang="en">Energy model calibration · FORM reliability analysis · Monte Carlo simulation</span><span lang="ko">에너지 모형 보정 · FORM 신뢰성 해석 · 몬테카를로 시뮬레이션</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
@@ -503,10 +500,32 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Calibrated a drone energy model on 197 public flights (2.1% error)</li><li>Set a safe range for each weather condition</li><li>Compared mean-value and probability-based plans</li></ul><ul lang="ko"><li>공개 비행 197회로 드론 에너지 모형 보정(예측 오차 2.1%)</li><li>날씨 조건별 안전 거리 산정</li><li>평균값 계획과 확률 기준 계획 비교</li></ul></div>
         <p lang="en">Team of four, project "Optimizing a ground, subway and air logistics system". Parcels ride the subway between districts, then drones and trucks cover the last stretch from one hub station per district. My part is how far a drone can safely fly in each kind of weather: the range at which the chance of running out of battery stays at or below 0.1%.</p>
         <p lang="ko">4인 팀, 과제명 「지상–지하–공중 기반 미래 물류 시스템 최적화」입니다. 자치구 사이는 지하철로 옮기고, 구마다 정한 허브역 한 곳에서 드론과 트럭이 나눠 배송하는 문제입니다. 저는 날씨에 따라 드론이 어디까지 안전하게 날 수 있는지를 맡았습니다. 기준은 배터리가 소진될 확률 0.1% 이하입니다.</p>
-        <p lang="en">I calibrated the energy model on public flight records, then found the safe range for each weather condition with reliability analysis (FORM) and checked it by Monte Carlo. The team uses these ranges as a constraint when choosing the hub stations.</p>
-        <p lang="ko">공개 비행 기록으로 에너지 모형을 보정한 뒤, 신뢰성 해석(FORM)으로 날씨 조건별 안전 거리를 구하고 몬테카를로로 확인했습니다. 팀은 이 거리를 허브역을 고를 때 제약으로 씁니다.</p>
+        <p lang="en">I calibrated the energy model on public flight records, then found the safe range for each weather condition with reliability analysis (FORM) and checked it by Monte Carlo. At the range limit, plans built on average values ran out of battery in 28 to 51% of simulated flights; the probability-based plans stayed at or below 0.1%. The team uses these ranges as a constraint when choosing the hub stations.</p>
+        <p lang="ko">공개 비행 기록으로 에너지 모형을 보정한 뒤, 신뢰성 해석(FORM)으로 날씨 조건별 안전 거리를 구하고 몬테카를로로 확인했습니다. 한계 거리에서 평균값 계획은 모의 비행의 28~51%가 배터리를 다 썼고, 확률 기준 계획은 0.1% 이하였습니다. 팀은 이 거리를 허브역을 고를 때 제약으로 씁니다.</p>
         <p class="limit" lang="en"><b>Limits</b>These are first results from simulation. Calibration against our own drone measurements is still ahead.</p>
         <p class="limit" lang="ko"><b>한계</b>시뮬레이션으로 얻은 1차 결과이며, 직접 측정한 드론 데이터로 보정하는 일이 남아 있습니다.</p>
+      </div>
+    </details>
+
+    <details class="entry has-thumb">
+      <summary>
+        <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><circle cx="24" cy="36" r="5"/><circle cx="40" cy="36" r="5"/><circle cx="56" cy="36" r="5"/><circle cx="72" cy="36" r="5"/><circle cx="88" cy="36" r="5"/><circle cx="104" cy="36" r="5"/><circle cx="120" cy="36" r="5"/><circle class="o" cx="136" cy="36" r="2.5"/><circle class="o" cx="24" cy="52" r="2.5"/><circle class="o" cx="40" cy="52" r="2.5"/><circle class="o" cx="56" cy="52" r="2.5"/><circle class="o" cx="72" cy="52" r="2.5"/><circle class="o" cx="88" cy="52" r="2.5"/><circle class="o" cx="104" cy="52" r="2.5"/><circle class="o" cx="120" cy="52" r="2.5"/><circle class="o" cx="136" cy="52" r="2.5"/><circle class="o" cx="24" cy="68" r="2.5"/><circle class="o" cx="40" cy="68" r="2.5"/><circle class="o" cx="56" cy="68" r="2.5"/><circle class="o" cx="72" cy="68" r="2.5"/><circle class="o" cx="88" cy="68" r="2.5"/><circle class="o" cx="104" cy="68" r="2.5"/><circle class="o" cx="120" cy="68" r="2.5"/><circle class="o" cx="136" cy="68" r="2.5"/><circle class="o" cx="24" cy="84" r="2.5"/><circle class="o" cx="40" cy="84" r="2.5"/><circle class="o" cx="56" cy="84" r="2.5"/><circle class="o" cx="72" cy="84" r="2.5"/><circle class="o" cx="88" cy="84" r="2.5"/><circle class="o" cx="104" cy="84" r="2.5"/><circle class="o" cx="120" cy="84" r="2.5"/><circle class="o" cx="136" cy="84" r="2.5"/></svg>
+        <div>
+          <div class="top"><h3><span lang="en">When can you trust a surrogate model's optimum?</span><span lang="ko">대리모델이 찾은 최적해, 언제 믿을 수 있는가</span></h3><span class="when">2026</span></div>
+          <p class="where"><span lang="en">Independent study on public tutorial problems</span><span lang="ko">개인 연구, 공개 튜토리얼 문제 사용</span></p>
+          <p class="gist"><span lang="en">Ran the real solver about 3,600 times to check every reported optimum, and cut the worst-case bias 11.6 times with staged sampling.</span><span lang="ko">실제 solver를 약 3,600회 돌려 보고된 최적해를 모두 검증했고, 단계적 표본 추출로 최악의 편향을 11.6배 줄였습니다.</span></p>
+          <p class="uses"><span lang="en">Surrogate modeling · RBDO · Altair HyperStudy · solver validation</span><span lang="ko">대리모델 · RBDO · Altair HyperStudy · solver 검증</span></p>
+        </div>
+        <span class="mark" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Ran the real solver about 3,600 times</li><li>Re-evaluated every reported optimum on the solver and a 1,000-point validation set</li><li>Tested two ways to screen out bad optima</li></ul><ul lang="ko"><li>실제 solver 약 3,600회 실행</li><li>보고된 최적해를 모두 solver와 1,000점 검증 세트로 재평가</li><li>잘못된 해를 거르는 방법 2가지 시험</li></ul></div>
+        <p lang="en">A surrogate stands in for an expensive solver, so an optimum it reports is only a prediction. During my internship at NumeReal, on my own time, I tested when such an optimum can be trusted, using public HyperStudy tutorial problems. Every reported optimum was re-evaluated on the solver and against a 1,000-point validation set. Only 7 of 32 surrogate-based optima met the constraint, against 8 of 8 found directly with the solver, and a design reported at 95.3% reliability measured 1.3% over 300 solver runs.</p>
+        <p lang="ko">대리모델은 비싼 solver를 대신하는 근사 모델이라, 여기서 찾은 최적해는 아직 예측값입니다. NumeReal 인턴 기간 중 개인 시간에, 이 최적해를 언제 믿을 수 있는지 HyperStudy 공개 튜토리얼 문제로 확인했습니다. 보고된 최적해는 모두 solver와 1,000점 검증 세트로 다시 평가했습니다. 대리모델로 얻은 최적해 32개 중 제약을 만족한 것은 7개였고, solver로 직접 구한 8개는 모두 만족했습니다. 신뢰도 95.3%로 보고된 설계는 solver 300회에서 1.3%였습니다.</p>
+        <p lang="en">I also tested ways to screen out bad optima. Requiring four surrogates to agree rejected all 34 violating designs but also 4 of 6 valid ones, and staged sampling cut the worst-case bias 11.6 times. The takeaway: check a surrogate's optimum on the solver, never on the same surrogate.</p>
+        <p lang="ko">잘못된 해를 걸러내는 방법도 시험했습니다. 대리모델 4종이 모두 동의해야 통과시키면 위반 설계 34개를 전부 걸렀지만 가능한 설계 6개 중 4개도 탈락했고, 단계적 표본 추출은 최악의 편향을 11.6배 줄였습니다. 결론은 대리모델이 찾은 해를 같은 대리모델이 아니라 실제 solver로 확인해야 한다는 것입니다.</p>
+        <p class="limit" lang="en"><b>Limits</b>All of this was tested on tutorial problems, so the numbers may differ on other problems.</p>
+        <p class="limit" lang="ko"><b>한계</b>튜토리얼 문제에서 얻은 결과이므로 다른 문제에서는 수치가 달라질 수 있습니다.</p>
       </div>
     </details>
 
@@ -515,7 +534,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <img class="thumb" src="assets/figures/thumb_seqopt.jpg" alt="" width="480" height="360">
         <div>
           <div class="top"><h3><span lang="en">seqopt, a desktop app for sequential experiments</span><span lang="ko">seqopt, 실험용 순차 최적화 데스크톱 앱</span></h3><span class="when">2026</span></div>
-          <p class="gist"><span lang="en">Suggests the next experiment only when the data meets the entry conditions; otherwise it says why not.</span><span lang="ko">데이터가 도입 요건을 갖췄을 때만 다음 실험 조건을 추천하고, 아니면 그 이유를 보여 줍니다.</span></p>
+          <p class="gist"><span lang="en">Built and shipped, alone, a desktop app that checks the data and suggests the next experiment to run.</span><span lang="ko">측정 데이터를 점검하고 다음 실험 조건을 추천하는 데스크톱 앱을 혼자 만들어 배포했습니다.</span></p>
           <p class="uses"><span lang="en">Python · PySide6 · scikit-learn · GitHub Actions CI · Windows packaging</span><span lang="ko">Python · PySide6 · scikit-learn · GitHub Actions CI · 윈도우 배포</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
@@ -589,8 +608,7 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <h2><span lang="en">Education and skills</span><span lang="ko">학력·기술</span></h2>
     <p class="pane-note"><span lang="en">Korea University, Seoul.</span><span lang="ko">고려대학교, 서울.</span></p>
     <ul class="plain">
-      <li><span lang="en">Since 2022</span><span lang="ko">2022 –</span><span><span lang="en">B.S. Mechanical Engineering. Secondary major in Applied AI since 2026. GPA 3.86/4.5, and 3.98/4.5 over the last three semesters. 24 credits of major courses taught in English.</span><span lang="ko">기계공학부 재학. 2026년부터 인공지능응용 융합전공. 평점 3.86/4.5, 최근 세 학기 3.98/4.5. 영강 전공 24학점 이수.</span></span></li>
-      <li><span lang="en">Summer 2025</span><span lang="ko">2025 여름</span><span><span lang="en">One-week camp on building a question-answering system with retrieval-augmented generation (RAG), Korea University SW-centered University Project.</span><span lang="ko">SW·AI 코딩 캠프 「검색증강생성을 이용한 질의응답 시스템 개발」 수료, 고려대학교 SW중심대학사업단 (1주).</span></span></li>
+      <li><span lang="en">Since 2022</span><span lang="ko">2022 –</span><span><span lang="en">B.S. Mechanical Engineering. Secondary major in Applied AI since 2026.</span><span lang="ko">기계공학부 재학. 2026년부터 인공지능응용 융합전공.</span></span></li>
       <li><span lang="en">2022 - 2024</span><span lang="ko">2022 – 2024</span><span><span lang="en">Republic of Korea Army, service completed.</span><span lang="ko">대한민국 육군 만기 전역.</span></span></li>
     </ul>
   </section>
@@ -645,7 +663,6 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <div class="cv-r"><b><span lang="en">Korea University</span><span lang="ko">고려대학교</span></b><span><span lang="en">Seoul, Korea</span><span lang="ko">서울</span></span></div>
     <div class="cv-r"><i><span lang="en">B.S. in Mechanical Engineering; secondary major in Applied AI (since Mar 2026)</span><span lang="ko">기계공학부 학사과정, 인공지능응용 융합전공(2026.03–)</span></i><span><span lang="en">Mar 2022 - present</span><span lang="ko">2022.03 – 현재</span></span></div>
     <ul>
-      <li><span lang="en">GPA 3.86/4.5 (3.98/4.5 over the last three semesters). 24 credits of major courses taught in English.</span><span lang="ko">평점 3.86/4.5 (최근 세 학기 3.98/4.5). 영강 전공 24학점 이수.</span></li>
       <li><span lang="en">Leave of absence Fall 2022 - Fall 2024 for military service, Republic of Korea Army (Nov 2022 - May 2024).</span><span lang="ko">대한민국 육군 복무(2022.11 – 2024.05)로 2022년 2학기 – 2024년 2학기 휴학.</span></li>
     </ul>
   </div>
@@ -656,21 +673,21 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <div class="cv-r"><i><span lang="en">Advisor: Prof. Byungseok Seo</span><span lang="ko">지도교수: 서병석 교수</span></i><span></span></div>
     <ul>
       <li><span lang="en">Tested with DFT (Quantum ESPRESSO, PBE+D3) whether the water-dipole explanation of the lab's rGO humidity sensor agrees with its measured signal size, humidity dependence and response time (Sep - Dec 2026).</span><span lang="ko">연구실 rGO 습도 센서의 전압을 물 쌍극자로 보는 설명이 신호 크기·습도 의존성·응답 시간 측정값과 맞는지 DFT(Quantum ESPRESSO, PBE+D3)로 검사(2026.09 – 12).</span></li>
-      <li><span lang="en">Modeled 12 surface states with room-temperature averaging (MACE molecular dynamics, 120 ps, snapshots recomputed with DFT). In this simplified model the size is explained, the humidity dependence stays undecided, and the response time is narrowed to two candidates.</span><span lang="ko">표면 상태 12개를 상온 평균으로 계산(MACE 분자동역학 120 ps, 장면별 DFT 재계산). 단순화한 모형에서 크기는 설명되고, 습도 의존성은 판정 보류, 응답 시간은 후보 둘로 좁힘.</span></li>
+      <li><span lang="en">Modeled 12 surface states with room-temperature averaging (MACE molecular dynamics, 120 ps, snapshots recomputed with DFT). In this simplified model, the water-dipole shift is large enough for the measured signal, and the response time is narrowed to two candidates.</span><span lang="ko">표면 상태 12개를 상온 평균으로 계산(MACE 분자동역학 120 ps, 장면별 DFT 재계산). 단순화한 모형에서 물 쌍극자의 전위 변화가 측정 신호를 낼 만큼 큼을 확인하고, 응답 시간의 원인을 후보 둘로 좁힘.</span></li>
     </ul>
   </div>
   <div class="cv-e">
     <div class="cv-r"><b><span lang="en">Independent Study: Sequential Optimization for Device Experiments</span><span lang="ko">개인 연구: 소자 실험의 순차 최적화 도입 검토</span></b><span><span lang="en">Aug 2026</span><span lang="ko">2026.08</span></span></div>
     <div class="cv-r"><i><span lang="en">21-page report to the Materials Innovation Lab</span><span lang="ko">Materials Innovation Lab 보고서(21쪽)</span></i><span></span></div>
     <ul>
-      <li><span lang="en">Replayed three published datasets with unmeasured values sealed off; sequential runs matched the 40-run random baseline in 22, 20 and 34 runs, but lost to random under budgets of 30 or fewer on two datasets.</span><span lang="ko">공개 논문 데이터 3종을 정답이 가려진 상태로 재현. 무작위 40회 수준에 22·20·34회 만에 도달했으나, 예산 30회 이하에서는 2종에서 무작위보다 불리.</span></li>
-      <li><span lang="en">Derived four entry conditions; the lab's own data failed them (discriminability 1.03, 95% noise share), so recommended 30 repeat measurements before adoption, with a stated rejection criterion.</span><span lang="ko">도입 요건 4가지 도출. 연구실 데이터는 미달(판별력 1.03, 잡음 비중 95%)이라 반복 측정 30회를 선행 조건으로 권고하고 기각 조건 명시.</span></li>
+      <li><span lang="en">Replayed three published datasets with unmeasured values sealed off; under a 40-run budget, sequential runs matched the random baseline in 22, 20 and 34 runs.</span><span lang="ko">공개 논문 데이터 3종을 정답이 가려진 상태로 재현. 예산 40회 조건에서 무작위 40회 수준에 22·20·34회 만에 도달.</span></li>
+      <li><span lang="en">Derived four entry conditions, applied them to five lab datasets, and planned 30 repeat measurements with a preset criterion for adoption.</span><span lang="ko">도입 요건 4가지를 도출해 연구실 데이터 5종에 적용하고, 도입 여부를 가릴 반복 측정 30회와 판단 기준 설계.</span></li>
     </ul>
   </div>
   <div class="cv-e">
     <div class="cv-r"><b><span lang="en">Independent Study: Transferring Engineering Judgment to a Local LLM</span><span lang="ko">개인 연구: 엔지니어의 판단을 로컬 LLM에 이식할 수 있는가</span></b><span>2026</span></div>
     <ul>
-      <li><span lang="en">Compared Gemini 3.5 Flash and a local EXAONE 3.5 7.8B on ten of my own decision records with generation and grading separated. Instruction alone raised decision format to 100% / 95.8%; agreement with my actual choices rose only on the large model (0% to 30%, n = 10, not significant).</span><span lang="ko">제 판단 기록 10건으로 Gemini 3.5 Flash와 로컬 EXAONE 3.5 7.8B를 비교(생성·채점 분리). 판단 형식은 지시만으로 100%/95.8%, 실제 선택과의 일치는 대형 모델에서만 0→30%(n=10, 유의하지 않음).</span></li>
+      <li><span lang="en">Compared Gemini 3.5 Flash and a local EXAONE 3.5 7.8B on ten of my own decision records with generation and grading separated. Instruction alone raised the rate of committing to one dominant variable from 66.7% to 100% (large) and 91.7% (local).</span><span lang="ko">제 판단 기록 10건으로 Gemini 3.5 Flash와 로컬 EXAONE 3.5 7.8B를 비교(생성·채점 분리). 지배 변수 하나를 정하는 비율이 지시만으로 66.7%에서 대형 100%, 로컬 91.7%로 상승.</span></li>
     </ul>
   </div>
 
@@ -710,14 +727,11 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
     <div class="cv-r"><b><span lang="en">TeX-Corps (Korea's I-Corps), Ministry of Science and ICT</span><span lang="ko">2026 공공기술기반 시장연계 창업탐색 지원사업(TeX-Corps), 과학기술정보통신부</span></b><span><span lang="en">Completed Nov 2026</span><span lang="ko">2026.11 수료</span></span></div>
     <ul><li><span lang="en">On-site training at UC Berkeley; 70 customer interviews; led the business model canvas and pitch deck.</span><span lang="ko">UC Berkeley 현지 교육 포함. 고객 인터뷰 70건, 비즈니스 모델 캔버스·피치덱 총괄.</span></li></ul>
   </div>
-  <div class="cv-e">
-    <div class="cv-r"><b><span lang="en">RAG Question-Answering System Camp, Korea University SW-centered University Project</span><span lang="ko">SW·AI 코딩 캠프(RAG 질의응답 시스템 개발) 수료, 고려대학교 SW중심대학사업단</span></b><span><span lang="en">Jul - Aug 2025</span><span lang="ko">2025.07 – 08</span></span></div>
-  </div>
 
   <h2 class="cv-h"><span lang="en">Selected Projects</span><span lang="ko">주요 프로젝트</span></h2>
   <ul class="cv-list">
     <li><span lang="en"><b>VPP Trade-Guard</b> (2026, team of 3, lead). Bidding system for Jeju's virtual power plant market that weighs failure risk against revenue; two LLM reviewers and a rule-based recalculation must agree before an operator approves.</span><span lang="ko"><b>VPP Trade-Guard</b> (2026, 3인 팀 팀장). 고장 리스크와 판매 수익을 함께 따지는 제주 VPP 입찰 시스템. LLM 검토자 둘과 규칙 기반 재계산이 일치해야 운영자 승인 단계로 넘어감.</span></li>
-    <li><span lang="en"><b>seqopt</b> (2026). Open-source desktop app for sequential experiment design that withholds suggestions when data fails the entry conditions. Python, PySide6, scikit-learn, CI.</span><span lang="ko"><b>seqopt</b> (2026). 데이터가 도입 요건을 못 갖추면 추천을 막는 순차 실험설계 데스크톱 앱(공개). Python, PySide6, scikit-learn, CI.</span></li>
+    <li><span lang="en"><b>seqopt</b> (2026). Open-source desktop app for sequential experiment design that checks the data and suggests the next condition. Python, PySide6, scikit-learn, CI.</span><span lang="ko"><b>seqopt</b> (2026). 데이터를 점검하고 다음 실험 조건을 추천하는 순차 실험설계 데스크톱 앱(공개). Python, PySide6, scikit-learn, CI.</span></li>
   </ul>
 
   <h2 class="cv-h"><span lang="en">Skills</span><span lang="ko">기술</span></h2>
