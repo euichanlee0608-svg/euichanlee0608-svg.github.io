@@ -121,6 +121,11 @@ svg.thumb path{fill:none;stroke-width:1.6}
 svg.thumb .g{stroke:var(--line)} svg.thumb .k{stroke:var(--ink)} svg.thumb .d{stroke:var(--ink3);stroke-dasharray:4 3}
 svg.thumb .m,svg.thumb .o{fill:var(--ink3)}
 
+.plot{display:block;width:100%;max-width:520px;height:auto;fill:var(--ink);font:500 13px "IBM Plex Sans","IBM Plex Sans KR",sans-serif}
+.plot path{fill:none;stroke-width:2}
+.plot .g{stroke:var(--line);stroke-width:1} .plot .z{stroke:var(--ink3);stroke-width:1} .plot .k{stroke:var(--ink)} .plot .d{stroke:var(--ink3);stroke-dasharray:6 4}
+.plot .m,.plot .o{fill:var(--ink3)}
+
 /* opened body: tied to its title by a rule on the left, a little smaller, fades in */
 .more{margin:0 0 26px;padding:2px 0 2px 22px;border-left:2px solid var(--ink);max-width:44rem;font-size:15.5px}
 @keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -428,20 +433,14 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
       <summary>
         <div>
           <div class="top"><h3><span lang="en">Next-Generation Engineer program (PRAXIS)</span><span lang="ko">2026 차세대 공학자 양성사업 (PRAXIS 사업단)</span></h3><span class="when"><span lang="en">Oct 2026 - Feb 2027</span><span lang="ko">2026.10 – 2027.02</span></span></div>
-          <p class="where"><span lang="en">Selected as an Excellent Research Team, Dec 2026</span><span lang="ko">우수연구팀 선정 (2026.12)</span></p>
-          <p class="gist"><span lang="en">I own the drone safety limits in a project that picks subway hub stations for parcel delivery in Seoul. In progress.</span><span lang="ko">서울 자치구별 지하철 택배 허브역을 고르는 과제에서 드론 안전 제약을 맡고 있습니다(진행 중).</span></p>
-          <p class="uses"><span lang="en">Energy model calibration · FORM reliability analysis · Monte Carlo simulation</span><span lang="ko">에너지 모형 보정 · FORM 신뢰성 해석 · 몬테카를로 시뮬레이션</span></p>
+          <p class="where"><span lang="en">Team member, team of four</span><span lang="ko">팀원 (4인 팀)</span></p>
+          <p class="gist"><span lang="en">Funded student research on parcel delivery by subway and drone. I own the drone safety limits.</span><span lang="ko">지하철과 드론을 잇는 택배 물류를 연구하는 지원 사업에서 드론 안전 제약을 맡고 있습니다.</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Calibrated a drone energy model on 197 public flights (2.1% error)</li><li>Set a safe range for each weather condition</li><li>Compared mean-value and probability-based plans</li></ul><ul lang="ko"><li>공개 비행 197회로 드론 에너지 모형 보정(예측 오차 2.1%)</li><li>날씨 조건별 안전 거리 산정</li><li>평균값 계획과 확률 기준 계획 비교</li></ul></div>
-        <p lang="en">Team of four, project "Optimizing a ground, subway and air logistics system". Parcels ride the subway between districts, then drones and trucks cover the last stretch from one hub station per district. My part is how far a drone can safely fly in each kind of weather: the range at which the chance of running out of battery stays at or below 0.1%.</p>
-        <p lang="ko">4인 팀, 과제명 「지상–지하–공중 기반 미래 물류 시스템 최적화」입니다. 자치구 사이는 지하철로 옮기고, 구마다 정한 허브역 한 곳에서 드론과 트럭이 나눠 배송하는 문제입니다. 저는 날씨에 따라 드론이 어디까지 안전하게 날 수 있는지를 맡았습니다. 기준은 배터리가 소진될 확률 0.1% 이하입니다.</p>
-        <p lang="en">Plans built on average values ran out of battery in 28 to 51% of flights at their range limit. Probability-based plans stayed at or below 0.1% in every weather condition.</p>
-        <p lang="ko">평균값으로 세운 계획은 한계 거리에서 비행의 28~51%가 배터리를 다 썼습니다. 확률 기준으로 세운 계획은 모든 날씨 조건에서 0.1% 이하를 지켰습니다.</p>
-        <p class="limit" lang="en"><b>Limits</b>These are first results from simulation. Calibration against our own drone measurements is still ahead.</p>
-        <p class="limit" lang="ko"><b>한계</b>시뮬레이션으로 얻은 1차 결과이며, 직접 측정한 드론 데이터로 보정하는 일이 남아 있습니다.</p>
+        <p lang="en">Method, results and limits are under <a href="#projects" data-go="projects">Projects</a>.</p>
+        <p lang="ko">방법과 결과, 한계는 <a href="#projects" data-go="projects">프로젝트</a> 탭에 있습니다.</p>
       </div>
     </details>
 
@@ -465,7 +464,51 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
 
   <section id="projects" class="pane">
     <h2><span lang="en">Projects</span><span lang="ko">프로젝트</span></h2>
-    <p class="pane-note"><span lang="en">Personal projects, with figures inside.</span><span lang="ko">개인 프로젝트입니다. 열면 그림이 있습니다.</span></p>
+    <p class="pane-note"><span lang="en">Two team projects and one of my own.</span><span lang="ko">팀 프로젝트 둘과 개인 프로젝트 하나입니다.</span></p>
+
+    <details class="entry has-thumb">
+      <summary>
+        <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><path class="g" d="M14 74.0H146"/><path class="k" d="M14.0 60.4L20.6 57.7L27.2 55.0L33.8 52.3L40.4 49.6L47.0 47.0L53.6 44.3L60.2 41.7L66.8 39.1L73.4 36.6L80.0 34.1L86.6 31.7L93.2 29.4L99.8 27.3L106.4 25.3L113.0 23.7L119.6 22.4L126.2 21.6L132.8 21.5L139.4 22.2L146.0 24.2"/><path class="d" d="M14.0 60.6L20.6 58.0L27.2 55.4L33.8 52.8L40.4 50.3L47.0 47.8L53.6 45.5L60.2 43.2L66.8 41.2L73.4 39.4L80.0 37.8L86.6 36.7L93.2 36.2L99.8 36.4L106.4 37.6L113.0 40.1L119.6 44.4L126.2 51.1L132.8 61.0L139.4 75.2L146.0 95.2"/><circle cx="131.1" cy="21.4" r="4"/><circle class="o" cx="94.9" cy="36.2" r="4"/></svg>
+        <div>
+          <div class="top"><h3><span lang="en">VPP Trade-Guard, a bidding system that prices in equipment failure</span><span lang="ko">VPP Trade-Guard, 설비 고장 위험을 반영한 전력 입찰 시스템</span></h3><span class="when"><span lang="en">Jul 2026</span><span lang="ko">2026.07</span></span></div>
+          <p class="where"><span lang="en">Team lead (3), Gold Prize at the Korea University × Upstage Energy AI Hackathon, 1st of 23 teams</span><span lang="ko">3인 팀 팀장, 고려대학교 × Upstage 에너지 AI 해커톤 금상(23팀 중 1위)</span></p>
+          <p class="gist"><span lang="en">The LLM only proposes. Code does the math and the checks, and a person approves.</span><span lang="ko">LLM은 제안만 하고, 계산과 검증은 코드가, 승인은 사람이 합니다.</span></p>
+          <p class="uses"><span lang="en">Objective-function design · LLM verification loop · n8n · team lead</span><span lang="ko">목적함수 설계 · LLM 검증 루프 · n8n · 팀장</span></p>
+        </div>
+        <span class="mark" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Picked the topic and wrote the objective function</li><li>Designed the check loop: LLM proposes, code computes, rules re-check</li><li>Presented as team lead</li></ul><ul lang="ko"><li>주제 선정과 목적함수 설계</li><li>LLM 제안 → 코드 계산 → 규칙 재검증 흐름 설계</li><li>팀장으로 발표</li></ul></div>
+        <p lang="en">Trading logic in Jeju's virtual power plant market assumes the equipment never fails. I set the objective as sales revenue minus failure probability times risk cost, and designed the loop around it: the LLM proposes output ratios only, code computes every number, two LLM reviewers and a rule-based recalculation must agree, and an operator approves in Slack. Teammates built the n8n nodes and the data pipeline. <a href="https://euichanlee0608-svg.github.io/vpp-trade-guard/" target="_blank" rel="noopener">Case study</a></p>
+        <p lang="ko">제주 가상발전소(VPP) 시장의 기존 거래 로직은 설비가 고장 나지 않는다고 가정합니다. 저는 목적함수를 '판매 수익 − 고장확률 × 리스크 비용'으로 잡고, 그에 맞춰 검증 흐름을 설계했습니다. LLM은 출력 비율만 제안하고, 모든 수치는 코드가 계산하며, LLM 검토자 둘과 규칙 기반 재계산이 일치해야 하고, 최종 승인은 운영자가 Slack에서 합니다. n8n 노드 구현과 데이터 수집은 팀원이 맡았습니다. <a href="https://euichanlee0608-svg.github.io/vpp-trade-guard/" target="_blank" rel="noopener">케이스 스터디</a></p>
+        <figure>
+          <svg class="plot" viewBox="0 0 420 290" role="img" aria-label="Net profit against output ratio at two failure probabilities."><path class="g" d="M52 236.0H392"/><text class="m" x="44" y="240.5" text-anchor="end">−0.2</text><path class="z" d="M52 177.1H392"/><text class="m" x="44" y="181.6" text-anchor="end">0.0</text><path class="g" d="M52 118.3H392"/><text class="m" x="44" y="122.8" text-anchor="end">0.2</text><path class="g" d="M52 59.4H392"/><text class="m" x="44" y="63.9" text-anchor="end">0.4</text><text class="m" x="52.0" y="256" text-anchor="middle">20%</text><text class="m" x="137.0" y="256" text-anchor="middle">40%</text><text class="m" x="222.0" y="256" text-anchor="middle">60%</text><text class="m" x="307.0" y="256" text-anchor="middle">80%</text><text class="m" x="392.0" y="256" text-anchor="middle">100%</text><text class="m" lang="en" x="222" y="280" text-anchor="middle">Output ratio</text><text class="m" lang="ko" x="222" y="280" text-anchor="middle">출력 비율</text><text class="m" lang="en" x="8" y="14" text-anchor="start">Net profit per day (million KRW)</text><text class="m" lang="ko" x="8" y="14" text-anchor="start">하루 순이익 (백만 원)</text><path class="k" d="M52.0 143.8L60.5 140.5L69.0 137.2L77.5 133.9L86.0 130.6L94.5 127.3L103.0 124.0L111.5 120.7L120.0 117.4L128.5 114.1L137.0 110.8L145.5 107.6L154.0 104.3L162.5 101.1L171.0 97.9L179.5 94.7L188.0 91.5L196.5 88.4L205.0 85.3L213.5 82.3L222.0 79.2L230.5 76.3L239.0 73.4L247.5 70.5L256.0 67.8L264.5 65.1L273.0 62.5L281.5 60.1L290.0 57.8L298.5 55.7L307.0 53.8L315.5 52.1L324.0 50.6L332.5 49.5L341.0 48.7L349.5 48.3L358.0 48.3L366.5 48.9L375.0 50.2L383.5 52.1L392.0 54.9"/><circle cx="353.8" cy="48.2" r="4.5"/><path class="d" d="M52.0 144.3L60.5 141.1L69.0 137.9L77.5 134.6L86.0 131.5L94.5 128.3L103.0 125.1L111.5 122.0L120.0 119.0L128.5 115.9L137.0 113.0L145.5 110.0L154.0 107.2L162.5 104.4L171.0 101.7L179.5 99.1L188.0 96.7L196.5 94.4L205.0 92.2L213.5 90.2L222.0 88.5L230.5 87.0L239.0 85.8L247.5 84.9L256.0 84.4L264.5 84.4L273.0 84.9L281.5 86.0L290.0 87.8L298.5 90.4L307.0 93.9L315.5 98.6L324.0 104.5L332.5 111.8L341.0 120.9L349.5 131.9L358.0 145.2L366.5 161.1L375.0 180.1L383.5 202.6L392.0 229.2"/><circle class="o" cx="260.2" cy="84.3" r="4.5"/><text lang="en" x="208" y="55.0" text-anchor="middle">4.1% failure probability</text><text lang="ko" x="208" y="55.0" text-anchor="middle">고장 확률 4.1%</text><text class="m" lang="en" x="200" y="141.8" text-anchor="middle">20% failure probability</text><text class="m" lang="ko" x="200" y="141.8" text-anchor="middle">고장 확률 20%</text></svg>
+          <figcaption><span lang="en"><b>Fig. 3.</b> Net profit from the project's own formula, at 31.4 °C and 142 KRW/kWh with assumed repair and penalty costs. As the failure probability rises from 4.1% to 20%, the best output drops from about 90% to about 70%, and running at full output loses money.</span><span lang="ko"><b>그림 3.</b> 프로젝트의 계산식으로 구한 순이익입니다(외기온 31.4 ℃, 142원/kWh, 수리비와 위약금은 가정값). 고장 확률이 4.1%에서 20%로 오르면 가장 이익이 큰 출력이 약 90%에서 약 70%로 내려가고, 최대 출력으로 돌리면 손해가 납니다.</span></figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="entry has-thumb">
+      <summary>
+        <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><path class="g" d="M16 96H144"/><path class="d" d="M75.7 42H124.8"/><circle class="o" cx="75.7" cy="42" r="4"/><circle class="o" cx="124.8" cy="42" r="4"/><circle cx="18" cy="74" r="4"/><text class="m" x="100.3" y="30" text-anchor="middle">28 – 51%</text><text x="28" y="78">≤ 0.1%</text></svg>
+        <div>
+          <div class="top"><h3><span lang="en">How far can a delivery drone safely fly in each weather?</span><span lang="ko">날씨마다 배송 드론은 어디까지 안전하게 날 수 있는가</span></h3><span class="when"><span lang="en">Oct 2026 - Feb 2027</span><span lang="ko">2026.10 – 2027.02</span></span></div>
+          <p class="where"><span lang="en">PRAXIS program, team of four, Excellent Research Team (Dec 2026)</span><span lang="ko">PRAXIS 차세대 공학자 양성사업, 4인 팀, 우수연구팀 선정(2026.12)</span></p>
+          <p class="gist"><span lang="en">Plans built on average values ran out of battery in 28 to 51% of flights at the range limit. Mine stayed at or below 0.1% in every weather condition. In progress.</span><span lang="ko">평균값으로 세운 계획은 한계 거리에서 28~51%가 배터리를 다 썼지만, 확률 기준 계획은 모든 날씨에서 0.1% 이하를 지켰습니다(진행 중).</span></p>
+          <p class="uses"><span lang="en">Energy model calibration · FORM reliability analysis · Monte Carlo simulation</span><span lang="ko">에너지 모형 보정 · FORM 신뢰성 해석 · 몬테카를로 시뮬레이션</span></p>
+        </div>
+        <span class="mark" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Calibrated a drone energy model on 197 public flights (2.1% error)</li><li>Set a safe range for each weather condition</li><li>Compared mean-value and probability-based plans</li></ul><ul lang="ko"><li>공개 비행 197회로 드론 에너지 모형 보정(예측 오차 2.1%)</li><li>날씨 조건별 안전 거리 산정</li><li>평균값 계획과 확률 기준 계획 비교</li></ul></div>
+        <p lang="en">Team of four, project "Optimizing a ground, subway and air logistics system". Parcels ride the subway between districts, then drones and trucks cover the last stretch from one hub station per district. My part is how far a drone can safely fly in each kind of weather: the range at which the chance of running out of battery stays at or below 0.1%.</p>
+        <p lang="ko">4인 팀, 과제명 「지상–지하–공중 기반 미래 물류 시스템 최적화」입니다. 자치구 사이는 지하철로 옮기고, 구마다 정한 허브역 한 곳에서 드론과 트럭이 나눠 배송하는 문제입니다. 저는 날씨에 따라 드론이 어디까지 안전하게 날 수 있는지를 맡았습니다. 기준은 배터리가 소진될 확률 0.1% 이하입니다.</p>
+        <p lang="en">I calibrated the energy model on public flight records, then found the safe range for each weather condition with reliability analysis (FORM) and checked it by Monte Carlo. The team uses these ranges as a constraint when choosing the hub stations.</p>
+        <p lang="ko">공개 비행 기록으로 에너지 모형을 보정한 뒤, 신뢰성 해석(FORM)으로 날씨 조건별 안전 거리를 구하고 몬테카를로로 확인했습니다. 팀은 이 거리를 허브역을 고를 때 제약으로 씁니다.</p>
+        <p class="limit" lang="en"><b>Limits</b>These are first results from simulation. Calibration against our own drone measurements is still ahead.</p>
+        <p class="limit" lang="ko"><b>한계</b>시뮬레이션으로 얻은 1차 결과이며, 직접 측정한 드론 데이터로 보정하는 일이 남아 있습니다.</p>
+      </div>
+    </details>
 
     <details class="entry has-thumb">
       <summary>
@@ -483,35 +526,11 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <p lang="ko">가우시안 프로세스로 다음 조건을 추천하되, 데이터가 순차 최적화 도입 검토(연구 탭)에서 정한 요건 4가지를 통과하지 못하면 추천하지 않습니다. CI로 윈도우 실행파일을 만듭니다. 공개 레포이며, 연구실에서 실제로 쓰이고 있지는 않습니다. <a class="needs-github" hidden href="https://github.com/euichanlee0608-svg/seqopt" target="_blank" rel="noopener">레포</a></p>
         <figure>
           <picture><source media="(max-width:640px)" srcset="assets/figures/seqopt_locked_m.png" width="760" height="340"><img src="assets/figures/seqopt_locked.png" alt="seqopt screen: the requirements were not met, so no recommendation is given." width="1280" height="693" loading="lazy"></picture>
-          <figcaption><span lang="en"><b>Fig. 3.</b> With demo data that fails the entry conditions, the app lists the reasons and gives no suggestion.</span><span lang="ko"><b>그림 3.</b> 도입 요건을 통과하지 못한 예시 데이터에서는 이유를 보여 주고 추천하지 않습니다.</span></figcaption>
+          <figcaption><span lang="en"><b>Fig. 4.</b> With demo data that fails the entry conditions, the app lists the reasons and gives no suggestion.</span><span lang="ko"><b>그림 4.</b> 도입 요건을 통과하지 못한 예시 데이터에서는 이유를 보여 주고 추천하지 않습니다.</span></figcaption>
         </figure>
       </div>
     </details>
 
-
-    <details class="entry has-thumb">
-      <summary>
-        <img class="thumb" src="assets/figures/thumb_acoustic.jpg" alt="" width="480" height="360">
-        <div>
-          <div class="top"><h3><span lang="en">Broadband acoustic energy harvesting</span><span lang="ko">광대역 음향 에너지 하베스팅</span></h3><span class="when">2026</span></div>
-          <p class="where"><span lang="en">Individual, simulation</span><span lang="ko">개인, 시뮬레이션</span></p>
-          <p class="gist"><span lang="en">Same mean power as a narrowband design, but less variation across 11 measured noise environments.</span><span lang="ko">협대역 설계와 평균 출력은 같지만, 실측 소음 환경 11종에서 출력 편차가 더 작습니다.</span></p>
-          <p class="uses"><span lang="en">Electromechanical modeling · bootstrap confidence intervals · parameter sweeps · Monte Carlo</span><span lang="ko">전기기계 모델링 · 부트스트랩 신뢰구간 · 파라미터 스윕 · 몬테카를로</span></p>
-        </div>
-        <span class="mark" aria-hidden="true"></span>
-      </summary>
-      <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Modeled a length-graded piezo wire array</li><li>Evaluated it on 11 measured noise environments</li><li>Tested sensitivity to fabrication tolerance and Q</li></ul><ul lang="ko"><li>길이 분포 압전 와이어 배열 모델링</li><li>실측 소음 환경 11종에서 평가</li><li>제작 공차·Q에 대한 민감도 분석</li></ul></div>
-        <p lang="en">A harvester tuned to one resonance misses most of real noise, which spreads over a wide band. I evaluated a piezoelectric wire array with distributed lengths across 11 measured noise environments, using a single-degree-of-freedom electromechanical model, bootstrap 95% intervals and sweeps over fabrication tolerance. Mean power matched a narrowband design (99 vs 108 fW), the coefficient of variation across environments was lower (21% vs 29%), and the gap grew with resonator Q (1.07 to 1.19×). <a href="https://euichanlee0608-svg.github.io/acoustic-harvester/" target="_blank" rel="noopener">Interactive version</a></p>
-        <p lang="ko">공진 하나에 맞춘 하베스터는 넓은 대역에 퍼진 실제 소음의 대부분을 놓칩니다. 길이를 분포시킨 압전 와이어 배열을 실측 소음 환경 11종에서 평가했고, 1자유도 전기기계 모델, 부트스트랩 95% 신뢰구간, 제작 공차 분석을 썼습니다. 평균 출력은 협대역 설계와 비슷했고(99 대 108 fW), 환경 간 변동계수는 21% 대 29%로 낮았으며, 공진 Q가 클수록 차이가 커졌습니다(1.07→1.19배). <a href="https://euichanlee0608-svg.github.io/acoustic-harvester/" target="_blank" rel="noopener">웹 버전</a></p>
-        <figure>
-          <img src="assets/figures/acoustic_heatmap.png" alt="Heatmap of harvester designs against eleven noise environments." width="2223" height="1681" loading="lazy">
-          <figcaption><span lang="en"><b>Fig. 4.</b> Rows are designs, columns are measured noise environments, color is power relative to the best design in that environment. The broadband design (top row) ranges from 32 to 90%, without the very low values some narrowband designs show.</span><span lang="ko"><b>그림 4.</b> 행은 설계, 열은 실측 소음 환경, 색은 해당 환경 최고 설계 대비 출력입니다. 광대역 설계(맨 위)는 32~90%로, 일부 협대역 설계처럼 크게 떨어지는 환경이 없습니다.</span></figcaption>
-        </figure>
-        <p class="limit" lang="en"><b>Limits</b>Absolute output is in femtowatts at 70 dB. The claim is about robustness, not usable power.</p>
-        <p class="limit" lang="ko"><b>한계</b>70 dB에서 절대 출력이 fW 수준입니다. 주장은 쓸 만한 전력이 아니라 강건성에 한정됩니다.</p>
-      </div>
-    </details>
 
   </section>
 
@@ -529,8 +548,8 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <p lang="en">The project and my part are described under <a href="#experience" data-go="experience">Experience</a>.</p>
-        <p lang="ko">과제 내용과 맡은 일은 <a href="#experience" data-go="experience">경력</a> 탭에 있습니다.</p>
+        <p lang="en">Method, results and limits are under <a href="#projects" data-go="projects">Projects</a>.</p>
+        <p lang="ko">방법과 결과, 한계는 <a href="#projects" data-go="projects">프로젝트</a> 탭에 있습니다.</p>
       </div>
     </details>
 
@@ -553,15 +572,14 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
       <summary>
         <div>
           <div class="top"><h3><span lang="en">Gold Prize, Korea University × Upstage Energy AI Hackathon</span><span lang="ko">고려대학교 × Upstage 에너지 AI 해커톤 금상</span></h3><span class="when"><span lang="en">Jul 2026</span><span lang="ko">2026.07</span></span></div>
-          <p class="gist"><span lang="en">1st of 23 teams as team lead, with a bidding system where the LLM only proposes and code does the math and the checks.</span><span lang="ko">LLM은 제안만 하고 계산과 검증은 코드가 맡는 입찰 시스템으로, 팀장을 맡아 23팀 중 1위를 했습니다.</span></p>
-          <p class="uses"><span lang="en">Objective-function design · LLM verification loop · n8n · team lead</span><span lang="ko">목적함수 설계 · LLM 검증 루프 · n8n · 팀장</span></p>
+          <p class="where"><span lang="en">1st of 23 teams, team lead (3)</span><span lang="ko">23팀 중 1위, 3인 팀 팀장</span></p>
+          <p class="gist"><span lang="en">For VPP Trade-Guard, a bidding system that prices in equipment failure.</span><span lang="ko">설비 고장 위험까지 따지는 입찰 시스템 VPP Trade-Guard로 받았습니다.</span></p>
         </div>
         <span class="mark" aria-hidden="true"></span>
       </summary>
       <div class="more">
-        <div class="did"><b lang="en">What I did</b><b lang="ko">한 일</b><ul lang="en"><li>Picked the topic and wrote the objective function</li><li>Designed the check loop: LLM proposes, code computes, rules re-check</li><li>Presented as team lead</li></ul><ul lang="ko"><li>주제 선정과 목적함수 설계</li><li>LLM 제안 → 코드 계산 → 규칙 재검증 흐름 설계</li><li>팀장으로 발표</li></ul></div>
-        <p lang="en">Trading logic in Jeju's virtual power plant market assumes the equipment never fails. I set the objective as sales revenue minus failure probability times risk cost, and designed the loop around it: the LLM proposes output ratios only, code computes every number, two LLM reviewers and a rule-based recalculation must agree, and an operator approves in Slack. Teammates built the n8n nodes and the data pipeline. <a href="https://euichanlee0608-svg.github.io/vpp-trade-guard/" target="_blank" rel="noopener">Case study</a></p>
-        <p lang="ko">제주 가상발전소(VPP) 시장의 기존 거래 로직은 설비가 고장 나지 않는다고 가정합니다. 저는 목적함수를 '판매 수익 − 고장확률 × 리스크 비용'으로 잡고, 그에 맞춰 검증 흐름을 설계했습니다. LLM은 출력 비율만 제안하고, 모든 수치는 코드가 계산하며, LLM 검토자 둘과 규칙 기반 재계산이 일치해야 하고, 최종 승인은 운영자가 Slack에서 합니다. n8n 노드 구현과 데이터 수집은 팀원이 맡았습니다. <a href="https://euichanlee0608-svg.github.io/vpp-trade-guard/" target="_blank" rel="noopener">케이스 스터디</a></p>
+        <p lang="en">Method, results and limits are under <a href="#projects" data-go="projects">Projects</a>.</p>
+        <p lang="ko">방법과 결과, 한계는 <a href="#projects" data-go="projects">프로젝트</a> 탭에 있습니다.</p>
       </div>
     </details>
 
@@ -583,9 +601,9 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
       <li class="sk-head"><span lang="en">Skill</span><span lang="ko">기술</span><span><span lang="en">Where I used it</span><span lang="ko">쓴 곳</span></span></li>
       <li><span><span lang="en">Bayesian optimization, GP regression</span><span lang="ko">베이지안 최적화, GP 회귀</span></span><span><span lang="en">Sequential optimization review, seqopt</span><span lang="ko">순차 최적화 도입 검토, seqopt</span></span></li>
       <li><span><span lang="en">Reliability and RBDO (FORM)</span><span lang="ko">신뢰성·RBDO (FORM)</span></span><span><span lang="en">NumeReal surrogate study, PRAXIS safe flight range</span><span lang="ko">NumeReal 대리모델 실험, PRAXIS 안전 거리</span></span></li>
-      <li><span><span lang="en">Monte Carlo simulation</span><span lang="ko">몬테카를로 시뮬레이션</span></span><span><span lang="en">PRAXIS battery-depletion risk, acoustic harvester</span><span lang="ko">PRAXIS 배터리 소진확률, 음향 하베스터</span></span></li>
+      <li><span><span lang="en">Monte Carlo simulation</span><span lang="ko">몬테카를로 시뮬레이션</span></span><span><span lang="en">PRAXIS battery-depletion risk</span><span lang="ko">PRAXIS 배터리 소진확률</span></span></li>
       <li><span><span lang="en">DFT (Quantum ESPRESSO) and molecular dynamics (MACE)</span><span lang="ko">DFT (Quantum ESPRESSO), 분자동역학 (MACE)</span></span><span><span lang="en">rGO humidity sensor study</span><span lang="ko">rGO 습도 센서 연구</span></span></li>
-      <li><span><span lang="en">LLM evaluation and verification</span><span lang="ko">LLM 평가·검증</span></span><span><span lang="en">KU AI Forum poster, hackathon check loop</span><span lang="ko">KU AI 포럼 포스터, 해커톤 검증 루프</span></span></li>
+      <li><span><span lang="en">LLM evaluation and verification</span><span lang="ko">LLM 평가·검증</span></span><span><span lang="en">KU AI Forum poster, VPP Trade-Guard</span><span lang="ko">KU AI 포럼 포스터, VPP Trade-Guard</span></span></li>
       <li><span><span lang="en">Commercial CAE and optimization tools</span><span lang="ko">상용 CAE·최적화 도구</span></span><span><span lang="en">HyperStudy, optiSLang, PIAnO, HyperMesh PhysicsAI (NumeReal)</span><span lang="ko">HyperStudy, optiSLang, PIAnO, HyperMesh PhysicsAI (NumeReal)</span></span></li>
       <li><span><span lang="en">Programming</span><span lang="ko">프로그래밍</span></span><span><span lang="en">Python (scikit-learn, PySide6, NumPy), JavaScript, Git and CI</span><span lang="ko">Python (scikit-learn, PySide6, NumPy), JavaScript, Git·CI</span></span></li>
     </ul>
@@ -698,8 +716,8 @@ footer{color:var(--ink3);font-size:14px;margin-top:36px}
 
   <h2 class="cv-h"><span lang="en">Selected Projects</span><span lang="ko">주요 프로젝트</span></h2>
   <ul class="cv-list">
+    <li><span lang="en"><b>VPP Trade-Guard</b> (2026, team of 3, lead). Bidding system for Jeju's virtual power plant market that weighs failure risk against revenue; two LLM reviewers and a rule-based recalculation must agree before an operator approves.</span><span lang="ko"><b>VPP Trade-Guard</b> (2026, 3인 팀 팀장). 고장 리스크와 판매 수익을 함께 따지는 제주 VPP 입찰 시스템. LLM 검토자 둘과 규칙 기반 재계산이 일치해야 운영자 승인 단계로 넘어감.</span></li>
     <li><span lang="en"><b>seqopt</b> (2026). Open-source desktop app for sequential experiment design that withholds suggestions when data fails the entry conditions. Python, PySide6, scikit-learn, CI.</span><span lang="ko"><b>seqopt</b> (2026). 데이터가 도입 요건을 못 갖추면 추천을 막는 순차 실험설계 데스크톱 앱(공개). Python, PySide6, scikit-learn, CI.</span></li>
-    <li><span lang="en"><b>Broadband acoustic energy harvesting</b> (2026, simulation). Length-graded piezoelectric wire array; lower power variation across 11 measured noise environments than a narrowband design (CoV 21% vs 29%).</span><span lang="ko"><b>광대역 음향 에너지 하베스팅</b> (2026, 시뮬레이션). 길이 분포 압전 와이어 배열, 실측 소음 환경 11종에서 협대역 설계보다 출력 편차 감소(변동계수 21% 대 29%).</span></li>
   </ul>
 
   <h2 class="cv-h"><span lang="en">Skills</span><span lang="ko">기술</span></h2>
