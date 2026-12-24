@@ -7,10 +7,12 @@
     "공개 비행 197회로 배터리 소모 모형을 맞추고, 배터리가 떨어질 확률이 0.1% 이하인 비행 거리를 날씨별로 구했습니다. 4인 팀 과제이며 2026년 12월 우수연구팀에 선정됐습니다."],
   mount: function (host, ctx) {
     var K = WS_KIT, T = THREE, f = K.frame(host), ui = K.ui(f.ctl, ctx.lang), c = K.colors(), PI = Math.PI;
-    var N = 20, LOST = 8, CRUISE = 1.5, FLIGHT = 5, FALL = 0.55;      /* seconds */
+    var N = 20, LOST = 8, CRUISE = 1.5, FLIGHT = 5, FALL = 0.55, HOVER = 0.25;      /* seconds */
     var R = { calm: { avg: 5.5, prob: 4.0 }, wind: { avg: 4.4, prob: 3.1 } };   /* schematic radii, no unit */
     var plan = "avg", weather = "calm", phase = "idle", clock = 0, home = N;
     var cur = { avg: R.calm.avg, prob: R.calm.prob }, from = null, ringT = 1;
+    var talk = null, speed = 1, lead = 0, bare = false;              /* set by the tour: its sentence, flight pace, seconds already hovered, rings not drawn yet */
+    var base = { dist: 27, y: 0 }, cam = { t: 1, from: null, to: { z: 1, yaw: 0.5, pitch: 0.86 } }, zoom = 1;
 
     function col(hex) { return new T.Color(hex).convertSRGBToLinear(); }
     function mix(a, b, k) { return "#" + new T.Color(a).lerp(new T.Color(b), k).getHexString(); }
@@ -95,7 +97,7 @@
 
     /* who runs out this time, and where on the way home (always over a street, never on a roof) */
     function draw() {
-      var order = drones.slice().sort(function () { return Math.random() - 0.5; }), left = plan === "avg" ? LOST : 0, r = cur[plan];
+      var order = drones.slice().sort(function () { return Math.random() - 0.5; }), left = plan === "avg" ? LOST : 0, r = R[weather][plan];
       drones.forEach(function (d) { d.fall = 0; });
       order.forEach(function (d) {
         if (!left) return;
@@ -111,7 +113,7 @@
     function pose() {
       var r = cur[plan]; home = 0;
       drones.forEach(function (d) {
-        var t = phase === "idle" ? 0 : clock - d.delay, u = K.clamp(t / FLIGHT, 0, 1), down = d.fall ? K.clamp((t - d.fall * FLIGHT) / FALL, 0, 1) : 0;
+        var t = phase === "idle" ? 0 : phase === "hover" ? HOVER * K.ease(clock / 0.8) : Math.max(0, clock - d.delay) + lead, u = K.clamp(t / FLIGHT, 0, 1), down = d.fall ? K.clamp((t - d.fall * FLIGHT) / FALL, 0, 1) : 0;
         if (down) u = d.fall;
         var ex = Math.cos(d.a) * r, ez = Math.sin(d.a) * r, k = reach(u), y = 0.06 + lift(u), out = u < 0.5;
         d.body.position.set(d.sx + (ex - d.sx) * k, down ? y + (0.13 - y) * down * down : y, d.sz + (ez - d.sz) * k);
@@ -126,32 +128,36 @@
     /* labels */
     var tHub = st.pin("", new T.Vector3(0, 2.1, 0), { dy: -11 }), tAvg = st.pin("", new T.Vector3()), tProb = st.pin("", new T.Vector3());
     [tHub, tAvg, tProb].forEach(function (p) { p.el.style.textShadow = "0 0 3px S,0 0 3px S,0 0 5px S,0 0 7px S".replace(/S/g, c.surf); });
-    var note = document.createElement("p"); note.className = "sc-note"; f.view.appendChild(note);
+    var note = document.createElement("p"); note.className = "sc-note"; note.style.textShadow = tHub.el.style.textShadow; f.view.appendChild(note);
     st.beforeRender = function () {
       function at(p, r, a, dy) { a += st.yaw; p.at.set(Math.sin(a) * r, 0, Math.cos(a) * r); p.dy = dy; }
       at(tAvg, cur.avg, 0, 14); at(tProb, cur.prob, 0, 13);
     };
     function tags() {
-      var ko = ui.lang === "ko", n = phase === "idle" ? (ko ? "허브역" : "Hub station") : (ko ? home + "대 돌아옴" : home + " back");
+      var ko = ui.lang === "ko", n = phase === "idle" || phase === "hover" ? (ko ? "지하철역" : "Subway station") : (ko ? home + "대 돌아옴" : home + " back");
       tHub.el.innerHTML = "<b>" + n + "</b>";
-      var a = ko ? "평균값 계획" : "Average-based", p = ko ? "확률 기준 계획" : "Probability-based";
+      var a = ko ? "평균으로 정한 거리" : "Limit by average", p = ko ? "확률로 정한 거리" : "Limit by probability"; tAvg.hidden = tProb.hidden = bare;
       tAvg.el.innerHTML = plan === "avg" ? "<b>" + a + "</b>" : a; tProb.el.innerHTML = plan === "prob" ? "<b>" + p + "</b>" : p;
     }
     function say() {
       var ko = ui.lang === "ko", s;
-      note.textContent = ko ? "도시와 거리는 개략도이고, 비율은 시뮬레이션 1차 결과입니다(진행 중)." : "City and ring sizes are schematic. Rates are first simulation results (in progress).";
-      if (phase === "fly") s = ko ? "드론 " + N + "대가 한계 거리까지 갔다가 돌아오는 중입니다." : N + " drones are flying to the limit and back.";
+      note.textContent = bare ? (ko ? "도시는 개략도입니다." : "The city is schematic.") : ko ? "도시와 거리는 개략도이고, 비율은 시뮬레이션 1차 결과입니다(진행 중)." : "City and ring sizes are schematic. Rates are first simulation results (in progress).";
+      if (talk) s = K.pick(talk, ui.lang);
+      else if (phase === "fly") s = ko ? "드론 " + N + "대가 정해진 거리까지 갔다가 돌아오는 중입니다." : N + " drones are flying to the limit and back.";
       else if (phase === "done") s = plan === "avg"
-        ? (ko ? N + "대 가운데 " + LOST + "대가 배터리가 떨어져 돌아오지 못했습니다. 연구의 모의 비행에서는 날씨에 따라 28~51%가 그랬습니다."
-              : LOST + " of " + N + " ran out of battery before getting home. In the study's simulated flights it was 28 to 51%, depending on the weather.")
+        ? (ko ? N + "대 가운데 " + LOST + "대가 배터리가 떨어져 돌아오지 못했습니다. 시뮬레이션에서는 날씨에 따라 28~51%가 그랬습니다."
+              : LOST + " of " + N + " ran out of battery before getting home. In the simulations it was 28 to 51%, depending on the weather.")
         : (ko ? N + "대가 모두 돌아왔습니다. 배터리가 떨어질 확률이 0.1% 이하라서 " + N + "대 정도로는 한 대도 잃지 않는 것이 보통입니다."
               : "All " + N + " came home. The chance of running out is 0.1% or less, so a batch of " + N + " would normally lose none.");
-      else s = (weather === "wind" ? (ko ? "바람이 불면 두 한계 거리가 모두 줄어듭니다. " : "Wind shrinks both limits. ") : "") + (plan === "avg"
-        ? (ko ? "평균적인 배터리 소모만 보고 정한 한계 거리입니다. 이 선까지 드론을 보내 보십시오." : "This limit assumes every flight uses an average amount of battery. Send the drones out to it.")
-        : (ko ? "배터리가 떨어질 확률이 0.1% 이하가 되도록 더 가까이 잡은 한계 거리입니다." : "This limit is set closer in, so the chance of running out of battery stays at 0.1% or less."));
-      f.say.textContent = s; tags();
+      else s = (weather === "wind" ? (ko ? "바람이 불면 두 거리가 모두 줄어듭니다. " : "Wind shrinks both limits. ") : "") + (plan === "avg"
+        ? (ko ? "평균적인 배터리 소모만 보고 정한 거리입니다. 이 선까지 드론을 보내 보십시오." : "This limit assumes every flight uses an average amount of battery. Send the drones out to it.")
+        : (ko ? "배터리가 떨어질 확률이 0.1% 이하가 되도록 더 가깝게 정한 거리입니다." : "This limit is set closer in, so the chance of running out of battery stays at 0.1% or less."));
+      if (f.say.textContent !== s) f.say.textContent = s; tags();
     }
-    function drawRings() { rings.avg.set(cur.avg, plan === "avg"); rings.prob.set(cur.prob, plan === "prob"); }
+    function drawRings() { rings.avg.set(cur.avg, plan === "avg"); rings.prob.set(cur.prob, plan === "prob");
+      ["avg", "prob"].forEach(function (k) { var g = rings[k]; g.solid.visible = g.ghost.visible = !bare; g.disc.visible = !bare && plan === k; }); }
+    function aim() { zoom = cam.to.z; if (cam.t < 1) { var k = K.ease(cam.t), a = cam.from, b = cam.to; zoom = K.tween(a.z, b.z, k); st.yaw = K.tween(a.yaw, b.yaw, k); st.pitch = K.tween(a.pitch, b.pitch, k); } st.dist = base.dist * zoom; st.target.y = base.y * zoom * zoom * zoom; }
+    function look(z, yaw, pitch) { cam.from = { z: zoom, yaw: st.yaw, pitch: st.pitch }; cam.to = { z: z, yaw: yaw, pitch: pitch }; cam.t = ctx.reduced ? 1 : 0; if (ctx.reduced) { st.yaw = yaw; st.pitch = pitch; } aim(); }
     function busy(on) { go.el.disabled = on; go.el.style.opacity = on ? 0.55 : 1; go.label(on ? ["In flight", "비행 중"] : ["Send flights", "비행 보내기"]); }
 
     function change() {                        /* a new plan or weather: drones back on the apron, rings slide to size */
@@ -159,28 +165,70 @@
       if (ctx.reduced) { cur.avg = R[weather].avg; cur.prob = R[weather].prob; ringT = 1; }
       drawRings(); pose(); say(); st.invalidate();
     }
-    ui.seg([{ v: "avg", label: ["Average-based", "평균값 계획"] }, { v: "prob", label: ["Probability-based", "확률 기준 계획"] }], plan, function (v) { plan = v; change(); }, ["Plan", "계획"]);
-    var wx = ui.seg([{ v: "calm", label: ["Calm", "잔잔함"] }, { v: "wind", label: ["Windy", "바람"] }], weather, function (v) { weather = v; change(); }, ["Weather", "날씨"]);
-    var go = ui.button(["Send flights", "비행 보내기"], function () {
-      if (phase === "fly") return;
-      cur.avg = R[weather].avg; cur.prob = R[weather].prob; ringT = 1; drawRings(); draw();
+    function launch(grow) {                   /* grow: the rings open out first (the tour), then the flights leave */
+      ringT = grow ? 0 : 1; if (grow) { from = { avg: 2, prob: 2 }; cur.avg = cur.prob = 2; } else { cur.avg = R[weather].avg; cur.prob = R[weather].prob; }
+      drawRings(); draw();
       if (ctx.reduced) { phase = "done"; clock = 99; } else { phase = "fly"; clock = 0; busy(true); }
       pose(); say(); st.invalidate();
-    });
+    }
+    function mine() { talk = null; speed = 1; lead = 0; look(1, st.yaw, bare ? 0.86 : st.pitch); bare = false; }      /* the visitor took over */
+    var seg = ui.seg([{ v: "avg", label: ["By average", "평균으로 계획"] }, { v: "prob", label: ["By probability", "확률로 계획"] }], plan, function (v) { mine(); plan = v; change(); }, ["Plan", "계획"]);
+    var wx = ui.seg([{ v: "calm", label: ["Calm", "잔잔함"] }, { v: "wind", label: ["Windy", "바람"] }], weather, function (v) { mine(); weather = v; change(); }, ["Weather", "날씨"]);
+    var go = ui.button(["Send flights", "비행 보내기"], function () { if (phase !== "fly") { mine(); launch(); } });
     wx.el.style.width = "auto"; wx.el.style.flex = go.el.style.flex = "0 1 auto"; go.el.style.minWidth = "7.6em";       /* weather and the button share one row on a phone */
-    st.onResize(function (w, h) { var narrow = w / h < 1.3; st.dist = narrow ? 30.5 : 26.5; st.target.y = narrow ? -2 : -1.4; wx.el.style.flex = go.el.style.flex = w < 560 ? "1 1 0" : "0 1 auto"; });
+    st.onResize(function (w, h) { var narrow = w / h < 1.3; base.dist = narrow ? 30.5 : 26.5; base.y = narrow ? -2 : -1.4; aim(); wx.el.style.flex = go.el.style.flex = w < 560 ? "1 1 0" : "0 1 auto"; });
     st.orbit({ pitch: [0.4, 1.3] });
+    st.onOrbit = function () { if (cam.t < 1) { cam.from.yaw = cam.to.yaw = st.yaw; cam.from.pitch = cam.to.pitch = st.pitch; } };
     st.loop(function (dt) {
+      var moving = false;
+      if (cam.t < 1) { cam.t = Math.min(1, cam.t + dt / 0.9); aim(); if (cam.t === 1) { st.yaw = cam.to.yaw; st.pitch = cam.to.pitch; } moving = true; }
       if (ringT < 1) {
         ringT = Math.min(1, ringT + dt / 0.6); var k = K.ease(ringT);
         cur.avg = K.tween(from.avg, R[weather].avg, k); cur.prob = K.tween(from.prob, R[weather].prob, k); drawRings(); return true;
       }
-      if (phase !== "fly") return false;
-      clock += dt; pose(); tags();
-      if (clock > FLIGHT + 0.85) { phase = "done"; busy(false); pose(); say(); }
+      if (phase === "hover" && clock < 0.8) { clock += dt; pose(); return true; }
+      if (phase !== "fly") return moving;
+      clock += dt * speed; pose(); tags();
+      if (clock > FLIGHT + 0.85) { phase = "done"; busy(false); if (talk === TALK.out) talk = TALK.lost; pose(); say(); }
       return true;
     });
-    drawRings(); pose(); say();
-    return { setLang: function (l) { ui.setLang(l); say(); st.invalidate(); }, dispose: function () { st.dispose(); okMat.concat(lostMat).forEach(function (m) { m.dispose(); }); host.textContent = ""; } };
+
+    /* the story it tells on its own */
+    var TALK = {
+      ask: ["Parcels arrive by subway, and drones carry them the last stretch. How far can a drone go and still get home?",
+        "지하철로 온 택배를 드론이 마지막 구간만 배달합니다. 얼마나 멀리 보내도 무사히 돌아오는지 알아야 합니다."],
+      out: ["This limit assumes every flight uses an average amount of battery. " + N + " drones fly out to it and turn back.",
+        "평균적인 배터리 소모만 보고 정한 거리입니다. 이 선까지 드론 " + N + "대를 보냅니다."],
+      lost: [LOST + " of the " + N + " ran out of battery before getting home. In the simulations it was 28 to 51%, depending on the weather.",
+        N + "대 가운데 " + LOST + "대가 배터리가 떨어져 돌아오지 못했습니다. 시뮬레이션에서는 날씨에 따라 28~51%가 그랬습니다."],
+      safe: ["This limit is where the chance of running out is 0.1% or less. It is closer in, and all " + N + " come home.",
+        "이번에는 배터리가 떨어질 확률이 0.1% 이하인 거리까지만 보냅니다. 더 가깝지만 " + N + "대가 모두 돌아옵니다."],
+      wind: ["Wind pulls both limits inward, so the safe distance has to be worked out for each kind of weather.",
+        "바람이 불면 두 거리가 모두 줄어듭니다. 그래서 안전한 거리를 날씨마다 따로 구했습니다."],
+      did: ["I fitted a battery model to 197 public flights (2.1% prediction error) and found, for each kind of weather, how far a drone can fly with a 0.1% or lower chance of running out.",
+        "공개 비행 197회로 배터리 소모 모형을 맞추고(예측 오차 2.1%), 배터리가 떨어질 확률이 0.1% 이하인 거리를 날씨별로 구했습니다."]
+    };
+    function roomFor() {                       /* keep the sentence area as tall as the longest tour sentence, so the page below never jumps */
+      var p = f.say.cloneNode(false), h = 0; p.removeAttribute("aria-live"); p.style.cssText = "position:absolute;visibility:hidden;min-height:0;width:" + f.say.clientWidth + "px"; host.appendChild(p);
+      for (var k in TALK) { p.textContent = K.pick(TALK[k], ui.lang); h = Math.max(h, p.offsetHeight); } host.removeChild(p); f.say.style.minHeight = h + "px";
+    }
+    function scene(words, p, w, z, pitch) {     /* the whole state for one step, drones on the apron */
+      talk = words; plan = p; weather = w; seg.set(p); wx.set(w); speed = 1.4; lead = 0; bare = false; look(z, 0.5, pitch); roomFor(); change();
+    }
+    var tour = K.tour(f, ctx, [
+      { hold: 4000, run: function () { scene(TALK.ask, "avg", "calm", ctx.reduced ? 1 : 0.5, ctx.reduced ? 0.86 : 0.56); bare = !ctx.reduced; ringT = 1; cur.avg = R.calm.avg; cur.prob = R.calm.prob; phase = "hover"; clock = ctx.reduced ? 99 : 0; drawRings(); pose(); say(); } },
+      { hold: 5000, run: function () { var up = phase === "hover"; scene(TALK.out, "avg", "calm", 1, 0.86); lead = up ? HOVER : 0; launch(true); } },
+      { hold: 4000, run: function () {
+        if (!(plan === "avg" && weather === "calm" && (phase === "fly" || phase === "done"))) { scene(TALK.lost, "avg", "calm", 1, 0.86); draw(); }
+        talk = TALK.lost; look(1, 0.5, 0.86); cur.avg = R.calm.avg; cur.prob = R.calm.prob; ringT = 1; phase = "done"; clock = 99; busy(false); drawRings(); pose(); say(); st.invalidate();
+      } },
+      { hold: 4800, run: function () { scene(TALK.safe, "prob", "calm", 1, 0.86); launch(); } },
+      { hold: 3400, run: function () { scene(TALK.wind, "prob", "wind", 1, 0.86); } },
+      { hold: 4000, run: function () { scene(TALK.did, "prob", "calm", 1, 0.86); } }
+    ]);
+    return {
+      setLang: function (l) { ui.setLang(l); tour.setLang(l); roomFor(); say(); st.invalidate(); },
+      dispose: function () { tour.stop(); st.dispose(); okMat.concat(lostMat).forEach(function (m) { m.dispose(); }); host.textContent = ""; }
+    };
   }
 };

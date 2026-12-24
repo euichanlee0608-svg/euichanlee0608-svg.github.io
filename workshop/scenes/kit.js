@@ -15,11 +15,12 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   K.clamp = clamp;
 
-  /* host → three parts: the 3D view, a row of controls, one live sentence */
+  /* host → three parts: the 3D view, one live sentence, a row of controls */
   K.frame = function (host) {
     host.textContent = "";
     function mk(tag, cls) { var d = document.createElement(tag); d.className = cls; host.appendChild(d); return d; }
-    var f = { view: mk("div", "sc-view"), ctl: mk("div", "sc-ctl"), say: mk("p", "sc-say") };
+    /* the sentence sits right under the picture (it narrates the tour); the controls come after it */
+    var f = { view: mk("div", "sc-view"), say: mk("p", "sc-say"), ctl: mk("div", "sc-ctl") };
     f.say.setAttribute("aria-live", "polite");
     return f;
   };
@@ -144,6 +145,40 @@
       r.dispose(); try { r.forceContextLoss(); } catch (_) {} if (cv.parentNode) cv.parentNode.removeChild(cv);
     };
     size(); return st;
+  };
+
+  /* a scene that explains itself. K.tour(f, ctx, steps) plays the steps in a loop:
+       steps = [{ run: function () { set the whole state and the sentence }, hold: 3200 }, ...]
+     Every step must set every control it depends on, because the visitor may have changed things in between.
+     It pauses the moment the visitor touches the view or a control and picks up again after 12 s of quiet;
+     the corner button pauses for good (and starts it again). With ctx.reduced only the first step runs and nothing plays.
+     After a full pass nobody interrupted, ctx.onLoop() is called (the Workshop moves on to the next scene).
+     Returns { stop(), setLang(lang) }; call stop() from dispose(). */
+  K.tour = function (f, ctx, steps, o) {
+    o = o || {}; var host = f.view.parentNode, i = -1, timer = 0, quiet = 0, off = false, held = false, shown = true, dead = false, clean = true, IDLE = o.idle || 12000;
+    function step(k) { i = (k + steps.length) % steps.length; steps[i].run(); }
+    if (ctx.reduced) { step(0); return { stop: function () {}, setLang: function () {} }; }
+    var bar = document.createElement("i"); bar.className = "sc-prog"; f.view.appendChild(bar);
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "sc-play"; f.view.appendChild(btn);
+    function label(l) { btn.setAttribute("aria-label", off ? K.pick(["Play", "자동 재생"], l) : K.pick(["Pause", "일시정지"], l)); btn.setAttribute("aria-pressed", String(!off)); }
+    function progress(ms) { bar.style.transition = "none"; bar.style.width = "0"; if (ms) { void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; } }
+    function running() { return !off && !held && shown && !document.hidden && !dead; }
+    function next() {
+      clearTimeout(timer); if (!running()) { progress(0); return; }
+      if (i === steps.length - 1 && i >= 0) { var wasClean = clean; clean = true; if (wasClean && ctx.onLoop) { ctx.onLoop(); if (dead) return; } }
+      step(i + 1); var ms = steps[i].hold || 3200; progress(ms); timer = setTimeout(next, ms);
+    }
+    function touch(e) { if (e.target === btn || dead) return; held = true; clean = false; clearTimeout(timer); progress(0); clearTimeout(quiet); quiet = setTimeout(function () { held = false; next(); }, IDLE); }
+    ["pointerdown", "keydown", "input"].forEach(function (t) { host.addEventListener(t, touch, true); });
+    btn.addEventListener("click", function () { off = !off; clean = false; label(ctx.lang); clearTimeout(quiet); held = false; if (off) { clearTimeout(timer); progress(0); } else next(); });
+    var io = new IntersectionObserver(function (es) { var was = shown; shown = es[0].isIntersecting; if (shown && !was) next(); else if (!shown) { clearTimeout(timer); progress(0); } }); io.observe(f.view);
+    function vis() { if (document.hidden) { clearTimeout(timer); progress(0); } else next(); } document.addEventListener("visibilitychange", vis);
+    label(ctx.lang); next();
+    return {
+      stop: function () { dead = true; clearTimeout(timer); clearTimeout(quiet); io.disconnect(); document.removeEventListener("visibilitychange", vis);
+        ["pointerdown", "keydown", "input"].forEach(function (t) { host.removeEventListener(t, touch, true); }); },
+      setLang: function (l) { ctx.lang = l; label(l); }
+    };
   };
 
   /* small helpers scenes keep rewriting */

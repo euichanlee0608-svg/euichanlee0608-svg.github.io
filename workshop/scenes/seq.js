@@ -16,6 +16,7 @@
     function X(k) { return (k % N) / (N - 1); } function Y(k) { return Math.floor(k / N) / (N - 1); }
     var F = [], k0; for (k0 = 0; k0 < N * N; k0++) F.push(land(X(k0), Y(k0)));
     var lo = Math.min.apply(0, F), hi = Math.max.apply(0, F); F = F.map(function (v) { return (v - lo) / (hi - lo); });
+    var TOP = F.indexOf(1);
 
     /* ---- Gaussian process ---- */
     function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -113,25 +114,32 @@
 
     /* ---- state ---- */
     var mode = "seq", n = 0, seen = 0, target = 0, clock = 0, learned = -1;
+    var talk = null, pace = 0, whole = false, since = 0;      /* set by the tour: its sentence, seconds per pin, the whole landscape on show, seconds since the last redraw */
+    var cam = { t: 1, from: null, to: { yaw: 0.5, pitch: 0.62 } };
+    function look(yaw, pitch) { cam.from = { yaw: st.yaw, pitch: st.pitch }; cam.to = { yaw: yaw, pitch: pitch }; cam.t = 0; }
+    st.onOrbit = function () { cam.t = 1; };
     function P(p) { return K.pick(p, ui.lang); }
     function dress() {
       var b = seen ? bestAt(mode, seen) : null;
       pins.forEach(function (p, i) { var on = b && i === b.i; p.g.children[0].material = p.g.children[1].material = on ? accM : inkM; p.g.scale.setScalar(on ? 1.55 : 1); });
-      tagBest.hidden = !b; if (b) { var k = order[mode][b.i]; tagBest.at.copy(V(X(k), F[k], Y(k))); tagBest.at.y += 0.78; tagBest.el.innerHTML = "<b>" + P(["best so far ", "가장 좋은 값 "]) + Math.round(b.v * 100) + "%</b>"; }
+      tagBest.hidden = !b && !whole;
+      if (whole) { tagBest.at.copy(V(X(TOP), 1, Y(TOP))); tagBest.at.y += 0.12; tagBest.el.innerHTML = "<b>" + P(["the best settings", "가장 좋은 조건"]) + "</b>"; }
+      else if (b) { var k = order[mode][b.i]; tagBest.at.copy(V(X(k), F[k], Y(k))); tagBest.at.y += 0.78; tagBest.el.innerHTML = "<b>" + P(["best so far ", "가장 좋은 값 "]) + Math.round(b.v * 100) + "%</b>"; }
     }
     function say() {
       var other = mode === "seq" ? "rand" : "seq", p = seen ? pct(mode, seen) : 0, o = seen ? pct(other, seen) : 0, t;
-      if (!seen) t = ["Nothing has been measured yet.", "아직 잰 곳이 없습니다."];
-      else if (seen <= START) t = [seen + (seen === 1 ? " measurement so far" : " measurements so far") + ", and the best one is at " + p + "% of this example's peak. The first " + START + " points are shared; after that the sequential order picks each point from what it has measured.",
-        seen + "번 쟀고, 가장 좋은 값은 이 예시 지형 정상의 " + p + "%\u2060입니다. 처음 " + START + "번은 두 순서가 같고, 그 뒤로 순차는 지금까지 잰 값을 보고 다음 자리를 고릅니다."];
+      if (talk) t = talk;
+      else if (!seen) t = ["Nothing has been measured yet.", "아직 잰 곳이 없습니다."];
+      else if (seen <= START) t = [seen + (seen === 1 ? " measurement so far" : " measurements so far") + ", and the best one is at " + p + "% of this example's peak. The first " + START + " points are shared. After that, the sequential order looks at the results so far and picks the next point from them.",
+        seen + "번 쟀고, 가장 좋은 값은 이 예시 지형 꼭대기의 " + p + "%\u2060입니다. 처음 " + START + "번은 똑같이 재고, 그 뒤로 순차는 앞서 잰 결과를 보고 다음에 잴 곳을 고릅니다."];
       else if (seen < BUDGET) t = [seen + " measurements so far, and the best one is at " + p + "% of this example's peak. " + (mode === "seq" ? "A random order is at " : "The sequential order is at ") + o + "% after the same number.",
-        seen + "번 쟀고, 가장 좋은 값은 이 예시 지형 정상의 " + p + "%\u2060입니다. 같은 횟수에서 " + (mode === "seq" ? "무작위는 " : "순차는 ") + o + "%\u2060입니다."];
+        seen + "번 쟀고, 가장 좋은 값은 이 예시 지형 꼭대기의 " + p + "%\u2060입니다. 같은 횟수에서 " + (mode === "seq" ? "무작위는 " : "순차는 ") + o + "%\u2060입니다."];
       else {
         var s = firstOver("seq", 0.95), r = firstOver("rand", 0.95);
         t = ["All " + BUDGET + " measurements are used. On this example the sequential order passed 95% of the peak at measurement " + s + ", and the random order " + (r ? "did at measurement " + r + "." : "ended at " + pct("rand", BUDGET) + "%."),
-          BUDGET + "번을 다 쟀습니다. 이 예시에서 순차는 " + s + "번째에 정상의 95%를 넘었고, 무작위는 " + (r ? r + "번째에 넘었습니다." : BUDGET + "번을 재도 " + pct("rand", BUDGET) + "%\u2060입니다.")];
+          BUDGET + "번을 다 쟀습니다. 이 예시에서 순차는 " + s + "번째에 꼭대기의 95%를 넘었고, 무작위는 " + (r ? r + "번째에 넘었습니다." : BUDGET + "번을 재도 " + pct("rand", BUDGET) + "%\u2060입니다.")];
       }
-      f.say.setAttribute("aria-live", target > seen ? "off" : "polite"); f.say.textContent = P(t);
+      f.say.setAttribute("aria-live", target > seen ? "off" : "polite"); if (f.say.textContent !== P(t)) f.say.textContent = P(t);
     }
     function words() {
       axA.el.textContent = P(["setting A", "실험 조건 A"]); axB.el.textContent = P(["setting B", "실험 조건 B"]);
@@ -145,23 +153,31 @@
     }
     function drop(i, wait) { var k = order[mode][i], p = pins[i]; p.g.position.copy(V(X(k), F[k], Y(k))); p.y = p.g.position.y; p.t = ctx.reduced ? 1 : 0; p.wait = wait || 0; p.g.visible = ctx.reduced; }
     function snap() { cur.set(goal); curC.set(goalC); pushSheet(); }
+    function reveal() {                    /* the whole example landscape at once, which nobody running real experiments gets to see */
+      for (var b = 0, i = 0; b < M; b++) for (var a = 0; a < M; a++, i++) { goal[i] = (land(a / (M - 1), b / (M - 1)) - lo) / (hi - lo); goalC[i] = 1; }
+      if (ctx.reduced) snap();
+    }
     function show(m, count) {              /* jump to a state: another order at the same count, or back to the start */
-      mode = m; n = count; target = count; clock = 0;
+      mode = m; n = count; target = count; clock = 0; whole = false;
       pins.forEach(function (p, i) { if (i < n) drop(i, i * 0.012); else p.g.visible = false; });
       learn(mode, n); learned = n; seen = n; if (ctx.reduced) snap();
       dress(); say(); buttons(); st.invalidate();
     }
-    function go(to) { target = Math.min(BUDGET, to); clock = 1; if (ctx.reduced) { show(mode, target); return; } buttons(); st.invalidate(); }
+    function go(to) { whole = false; target = Math.min(BUDGET, to); clock = 1; if (ctx.reduced) { show(mode, target); return; } buttons(); st.invalidate(); }
 
-    var seg = ui.seg([{ v: "rand", label: ["Random", "무작위"] }, { v: "seq", label: ["Sequential", "순차"] }], mode, function (v) { show(v, Math.max(n, START)); }, ["Measurement order", "측정 순서"]);
-    var one = ui.button(["Measure one", "한 점 재기"], function () { if (n >= BUDGET) { show(mode, 0); go(START); } else go(Math.max(n, target === BUDGET ? n : target) + 1); });
-    var all = ui.button(["Run to the end", "끝까지 재기"], function () { if (target === BUDGET && n < BUDGET) { target = n; buttons(); } else go(BUDGET); });
+    function mine() { talk = null; pace = 0; if (whole) show(mode, 0); }      /* the visitor took over */
+    var seg = ui.seg([{ v: "rand", label: ["Random", "무작위"] }, { v: "seq", label: ["Sequential", "순차"] }], mode, function (v) { mine(); show(v, Math.max(n, START)); }, ["Measurement order", "측정 순서"]);
+    var one = ui.button(["Measure one", "한 점 재기"], function () { mine(); if (n >= BUDGET) { show(mode, 0); go(START); } else go(Math.max(n, target === BUDGET ? n : target) + 1); });
+    var all = ui.button(["Run to the end", "끝까지 재기"], function () { mine(); if (target === BUDGET && n < BUDGET) { target = n; buttons(); } else go(BUDGET); });
 
     st.loop(function (dt) {
       var busy = false, i;
+      if (cam.t < 1) { cam.t = Math.min(1, cam.t + dt / 0.9); var e0 = K.ease(cam.t); st.yaw = K.tween(cam.from.yaw, cam.to.yaw, e0); st.pitch = K.tween(cam.from.pitch, cam.to.pitch, e0); busy = true; }
       if (n < target) {
         busy = true; clock += dt;
-        if (clock > (n < START ? 0.42 : 0.3)) { clock = 0; drop(n); n++; if (n === target) buttons(); }
+        var gap = pace || (n < START ? 0.42 : 0.3), some = false;
+        while (clock > gap && n < target) { clock = pace ? clock - gap : 0; drop(n); n++; some = true; }
+        if (some && n === target) buttons();
       }
       var landed = n;
       for (i = 0; i < n; i++) {
@@ -169,14 +185,45 @@
         if (p.wait > 0) { p.wait -= dt; landed = Math.min(landed, i); continue; }
         p.g.visible = true; p.t = Math.min(1, p.t + dt / 0.36); p.g.position.y = p.y + (1 - K.ease(p.t)) * 1.5; if (p.t < 0.75) landed = Math.min(landed, i);
       }
-      if (landed > learned) { learned = seen = landed; learn(mode, landed); dress(); say(); }
+      since += dt; if (landed > learned && (!pace || landed === target || since > 0.2)) { since = 0; learned = seen = landed; learn(mode, landed); dress(); say(); }
       var e = 0, a = 1 - Math.exp(-dt * 7);
       for (i = 0; i < M * M; i++) { var d = goal[i] - cur[i], dc = goalC[i] - curC[i]; if (d || dc) { cur[i] += d * a; curC[i] += dc * a; e = Math.max(e, Math.abs(d), Math.abs(dc)); } }
       if (e > 0.002) { pushSheet(); busy = true; } else if (e > 0) snap();
       return busy;
     });
     st.orbit({ yaw: [0.36, 1.1], pitch: [0.42, 0.74] });
-    words(); go(START);
-    return { setLang: function (l) { ui.setLang(l); words(); st.invalidate(); }, dispose: function () { st.dispose(); host.textContent = ""; } };
+
+    /* the story it tells on its own */
+    var HIT = firstOver("seq", 0.95), TALK = {
+      land: ["A loaf depends on oven heat and baking time, and an experiment on its settings in the same way. The highest point is the best combination.",
+        "빵 맛이 굽는 온도와 시간에 달렸듯 실험 결과도 조건에 따라 달라집니다. 가장 높은 곳이 가장 좋은 조건입니다."],
+      blind: ["But you cannot see this landscape until you measure it, and every experiment costs time and money.",
+        "그런데 이 지형은 재 보기 전에는 보이지 않습니다. 실험은 한 번 할 때마다 시간과 돈이 듭니다."],
+      rand: ["First, " + BUDGET + " measurements at random. The best one reaches " + pct("rand", BUDGET) + "% of this example's peak.",
+        "먼저 아무 곳이나 무작위로 " + BUDGET + "번 잽니다. 가장 좋은 값이 이 예시 지형 꼭대기의 " + pct("rand", BUDGET) + "%\u2060입니다."],
+      seq: ["The sequential way looks at the results so far to choose where to measure next. It reaches " + pct("seq", HIT) + "% here in " + HIT + " measurements.",
+        "순차 방식은 앞서 잰 결과를 보고 다음에 잴 곳을 고릅니다. 같은 예시에서 " + HIT + "번 만에 " + pct("seq", HIT) + "%\u2060에 닿습니다."],
+      found: ["On three public datasets, the sequential way took 22, 20 and 34 runs to reach the level that random sampling needed 40 runs to reach.",
+        "공개 데이터 3종으로 확인했습니다. 무작위로 40번 재야 닿는 수준에 순차 방식은 22번, 20번, 34번 만에 닿았습니다."]
+    };
+    function roomFor() {                       /* keep the sentence area as tall as the longest tour sentence, so the page below never jumps */
+      var p = f.say.cloneNode(false), h = 0; p.removeAttribute("aria-live"); p.style.cssText = "position:absolute;visibility:hidden;min-height:0;width:" + f.say.clientWidth + "px"; host.appendChild(p);
+      for (var k in TALK) { p.textContent = P(TALK[k]); h = Math.max(h, p.offsetHeight); } host.removeChild(p); f.say.style.minHeight = h + "px";
+    }
+    function scene(words, m, count, yaw, pitch) {      /* the whole state for one step, with count pins already standing */
+      talk = words; pace = 0; seg.set(m); look(yaw, pitch); roomFor(); show(m, count);
+    }
+    var tour = K.tour(f, ctx, [
+      { hold: 4600, run: function () { scene(TALK.land, "rand", 0, 0.5, 0.62); whole = true; reveal(); dress(); st.invalidate(); } },
+      { hold: 3400, run: function () { scene(TALK.blind, "rand", 0, 0.5, 0.62); } },
+      { hold: 5000, run: function () { scene(TALK.rand, "rand", 0, 0.62, 0.66); go(BUDGET); pace = 0.075; } },
+      { hold: 5000, run: function () { scene(TALK.seq, "seq", 0, 0.42, 0.56); go(HIT); pace = 0.17; } },
+      { hold: 4600, run: function () { if (mode === "seq" && n === HIT && target === HIT) { talk = TALK.found; pace = 0; seg.set("seq"); look(0.5, 0.62); roomFor(); say(); st.invalidate(); } else scene(TALK.found, "seq", HIT, 0.5, 0.62); } }
+    ]);
+    words();
+    return {
+      setLang: function (l) { ui.setLang(l); tour.setLang(l); roomFor(); words(); st.invalidate(); },
+      dispose: function () { tour.stop(); st.dispose(); host.textContent = ""; }
+    };
   }
 };

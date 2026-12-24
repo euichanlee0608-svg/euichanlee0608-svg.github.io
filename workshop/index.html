@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="scenes/scene.css?v=1">
+<link rel="stylesheet" href="scenes/scene.css?v=2">
 <style>
 /* same paper and ink as the main page.
    the page is one header (who, at a glance) and four views behind a sticky tab line:
@@ -179,7 +179,7 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
   .lab-step span{text-align:center;color:var(--ink3);font-size:14.5px}
   #lab > .pnote{display:none}
   .lab-line{font-size:15px;line-height:1.6;margin:4px 0 10px}
-  .lab-stage .sc-ctl{margin-top:10px;gap:8px 12px}
+  .lab-stage .sc-ctl{margin-top:8px;gap:8px 12px}
   .lab-stage .sc-say{margin-top:8px;font-size:15.5px;line-height:1.6}
   .lab-stage .meta{display:none}
   .year{grid-template-columns:minmax(0,1fr);gap:0}
@@ -238,7 +238,7 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
   </section>
 
   <section class="panel" id="lab" role="tabpanel" aria-labelledby="t-lab" hidden>
-    <p class="pnote"><span lang="en">Research and project work, rebuilt as scenes you can turn and try. Drag a scene to turn it.</span><span lang="ko">연구와 프로젝트를 직접 돌려 보고 만져 볼 수 있는 장면으로 옮겼습니다. 장면을 끌면 돌아갑니다.</span></p>
+    <p class="pnote"><span lang="en">Research and project work as 3D scenes that explain themselves. Touch a scene to stop it, then drag to turn it or try the controls.</span><span lang="ko">연구와 프로젝트를 스스로 설명하는 3D 장면으로 옮겼습니다. 장면을 만지면 멈추고, 끌어서 돌리거나 직접 조작해 볼 수 있습니다.</span></p>
     <div class="lab">
       <ul class="lab-idx" id="lab-idx"></ul>
       <div class="lab-stage">
@@ -256,7 +256,7 @@ html[lang="ko"] #ct-form h2{font:600 20px/1.3 "IBM Plex Sans KR",sans-serif}
       <ol class="ent">
         <li><h3><span lang="en">Encouragement prize, MAKERTHON 2026</span><span lang="ko">메이커톤 「박물관이 살아있다」 장려상</span></h3><span class="when"><span lang="en">Dec</span><span lang="ko">12월</span></span>
           <p class="role"><span lang="en">Korea University Makerspace</span><span lang="ko">고려대학교 메이커스페이스</span></p>
-          <p class="d"><span lang="en">A physical prototype made for a children's museum.</span><span lang="ko">어린이박물관에서 쓸 제품을 실물 프로토타입으로 만들었습니다.</span></p></li>
+          <p class="d"><span lang="en">A physical prototype made for a children's museum: a ten-story stone pagoda as a block-pulling game. <a class="go" href="#work" data-app="pagoda">Try the web version</a></span><span lang="ko">어린이박물관에서 쓸 제품을 실물 프로토타입으로 만들었습니다. 경천사 십층석탑을 젠가로 옮긴 작품입니다. <a class="go" href="#work" data-app="pagoda">웹 버전 해 보기</a></span></p></li>
         <li class="now"><h3><span lang="en">Next-Generation Engineer Program</span><span lang="ko">차세대 공학자 양성사업</span></h3><span class="when"><span lang="en">Oct – now</span><span lang="ko">10월 – 진행 중</span></span>
           <p class="role"><span lang="en">Team member</span><span lang="ko">팀원</span></p>
           <p class="d"><span lang="en">A team project choosing subway stations as parcel hubs for drones and trucks in Seoul. I am responsible for the drone safety limits. Selected as an Excellent Research Team in December 2026. <a class="go" href="#lab" data-scene="range"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span><span lang="ko">서울의 지하철역을 드론·트럭 택배 허브로 고르는 팀 과제에서 드론 안전 제약을 맡고 있습니다. 2026년 12월 우수연구팀으로 선정됐습니다. <a class="go" href="#lab" data-scene="range"><span lang="en">See it in 3D</span><span lang="ko">3D로 보기</span></a></span></p></li>
@@ -344,6 +344,8 @@ var APPS=[
   d:["Interviews with people in their twenties around the world, on a globe. Interviews have not started, so the people shown are placeholders.","세계 20대의 고민을 인터뷰해 지구본 위에 기록합니다. 아직 인터뷰 전이라 지금 보이는 사람은 모두 예시입니다."]},
  {g:0,id:"turtle",url:"https://badaturtle.pages.dev/",img:"turtle_soup",name:["Bada Turtle Soup","바다거북 스프"],kind:["Game","게임"],
   d:["A lateral-thinking mystery. Ask yes-or-no questions until you work out how the story ended.","예/아니오 질문으로 이야기의 진짜 결말을 맞히는 추리 게임입니다."]},
+ {g:0,id:"pagoda",url:"../pagoda-jenga/",img:"pagoda_jenga",name:["Pagoda Jenga","경천사 십층석탑 젠가"],kind:["Korean only","웹앱"],
+  d:["The web version of a make-a-thon piece: watch the story of a ten-story stone pagoda, then pull blocks out of it in 3D until it falls.","메이커톤 작품의 웹 버전입니다. 경천사 십층석탑 이야기를 보고, 3D 석탑에서 막대를 하나씩 빼 봅니다."]},
  {g:0,id:"stick",url:"../stick-breaker-game/",img:"stick_breaker_game",name:["357 Stick Breaker","357 막대기 게임"],kind:["Game","게임"],
   d:["A Nim-style game on a 3D table: break sticks from rows of three, five and seven, and avoid taking the last one.","3D 탁자 위에서 3·5·7개 줄의 막대를 부수는 님 계열 게임입니다. 마지막 하나를 부수면 집니다."]},
  {g:1,id:"drone",url:"../divert-sim/",img:"missile_sim_web",name:["Intercept a dodging drone","회피하는 드론 요격"],kind:["Project","프로젝트"],
@@ -397,7 +399,7 @@ var showApp=function(){};
 })();
 /* research tab: three.js and the scene files load the first time the tab opens; one scene is mounted at a time */
 var LAB=(function(){
-  var ORDER=["range","seq","dft","surrogate","vpp"], V="1", LIB="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  var ORDER=["range","seq","dft","surrogate","vpp"], V="2", LIB="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
   if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ var dev=new URLSearchParams(location.search).get("scenes"); if(dev&&/^[a-z_,]+$/.test(dev)) ORDER=dev.split(","); }
   var MSG={load:["Loading the 3D scene.","3D 장면을 불러오는 중입니다."],slow:["Still loading. It is taking longer than usual; no need to reload.","아직 불러오는 중입니다. 평소보다 오래 걸리고 있으니 새로 고치지 않아도 됩니다."],
     fail:["The 3D scene could not be loaded. Check your connection and try again.","3D 장면을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요."],nogl:["This device or browser cannot draw 3D here. The description above still applies.","이 기기나 브라우저에서는 3D를 그릴 수 없습니다. 위 설명은 그대로 읽으실 수 있습니다."]};
@@ -419,10 +421,11 @@ var LAB=(function(){
   }
   function show(id){ if(state!==2||ids.indexOf(id)<0||(id===cur&&live)) return; cur=id; var s=WS_SCENES[id], k=ids.indexOf(id);
     if(live){ try{live.dispose()}catch(e){ console.warn(e) } live=null; }
-    $("lab-kind").innerHTML=bi(s.kind); $("lab-name").innerHTML=bi(s.name); $("lab-line").innerHTML=bi(s.line); $("lab-count").innerHTML=(k+1)+" / "+ids.length+" · "+bi(["drag to turn","끌면 돌아갑니다"]);
+    $("lab-kind").innerHTML=bi(s.kind); $("lab-name").innerHTML=bi(s.name); $("lab-line").innerHTML=bi(s.line); $("lab-count").innerHTML=(k+1)+" / "+ids.length+" · "+bi(["plays by itself","자동 재생"]);
     [].forEach.call($("lab-idx").querySelectorAll("button"),function(b){ b.setAttribute("aria-current",b.dataset.id===id) });
     $("lab-host").textContent="";
-    try{ live=s.mount($("lab-host"),{lang:lang(),reduced:matchMedia("(prefers-reduced-motion:reduce)").matches}); }
+    /* a scene plays itself; after one untouched pass the next scene comes up */
+    try{ live=s.mount($("lab-host"),{lang:lang(),reduced:matchMedia("(prefers-reduced-motion:reduce)").matches,onLoop:function(){ if(cur===id&&!$("lab").hidden) step(1); }}); }
     catch(e){ console.warn("scene mount failed",e); note("nogl"); }
     if(window.__pv) window.__pv(location.pathname+"#lab/"+id);
   }

@@ -28,3 +28,5 @@ Rules a scene must keep
 - Works from 288px to 700px wide (square on phones, 16:10 on desktop). Labels never overlap each other or leave the view.
 - With `ctx.reduced`, nothing moves on its own; controls still change the state instantly.
 - A drawing that is not measured or computed data says so in one short line inside the view (`.sc-note`).
+- It plays itself: `WS_KIT.tour(f, ctx, steps)` walks through the story (3 to 6 steps, 2.5 to 5 s each), each step setting the whole state and the sentence. The controls stay usable; touching anything pauses the tour. Call `tour.stop()` in `dispose()` and `tour.setLang()` in `setLang()`.
+

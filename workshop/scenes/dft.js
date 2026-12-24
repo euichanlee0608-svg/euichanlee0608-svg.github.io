@@ -1,4 +1,5 @@
-/* dft.js: "water on the graphene sheet": the 12 surface states of the DFT study, atom by atom.
+/* dft.js: "why does damp air make a voltage": a short self-playing story. The film, the damp air and the meter are a drawing;
+   the atoms are the 12 surface states of the DFT study.
    DATA holds positions only (no energies, no results). For each state: the relaxed structure, then the 14 or 15
    room-temperature snapshots that were recomputed with DFT. Two characters per coordinate. Positions are rounded to 0.1 angstrom on purpose: enough to draw, not research data
    (the study is unpublished).
@@ -21,12 +22,12 @@
   var AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_", CELL = [[7.38, 0], [3.69, 6.391]];
   var COUNTS = { pristine: [1, 2, 4], epoxy: [1, 2], hydroxyl: [1, 2, 3, 4], carboxyl: [1, 2, 4] };
   var WHERE = {
-    pristine: ["bare graphene", "탄소뿐인 맨 그래핀 위"],
-    epoxy: ["an epoxy site, one oxygen bridging two carbons", "산소 하나가 탄소 둘에 걸친 에폭시 자리"],
-    hydroxyl: ["a hydroxyl site, one oxygen and one hydrogen", "산소와 수소가 하나씩 달린 하이드록시 자리"],
-    carboxyl: ["a carboxyl site, a carbon holding two oxygens", "탄소 하나에 산소 둘이 달린 카복실 자리"]
+    pristine: ["a bare carbon sheet", "아무것도 붙지 않은 탄소 판"],
+    epoxy: ["a spot with oxygen (epoxy)", "산소가 붙은 자리(에폭시)"],
+    hydroxyl: ["a spot with oxygen and hydrogen (hydroxyl)", "산소와 수소가 붙은 자리(하이드록시)"],
+    carboxyl: ["a carbon and oxygen group (carboxyl)", "탄소·산소 묶음이 붙은 자리(카복실)"]
   };
-  var GROUP = { pristine: ["", ""], epoxy: ["epoxy", "에폭시"], hydroxyl: ["hydroxyl", "하이드록시"], carboxyl: ["carboxyl", "카복실"] };
+  var GROUP = { pristine: ["", ""], epoxy: ["oxygen spot", "산소 자리"], hydroxyl: ["OH spot", "OH 자리"], carboxyl: ["COOH spot", "COOH 자리"] };
   var YAW = { pristine: -2.18, epoxy: -0.49, hydroxyl: -1.83, carboxyl: -2.79 };   /* the side from which no molecule hides another */
   var NUM = ["", "one", "two", "three", "four"];
   var RAD = { C: 0.38, O: 0.46, H: 0.27 }, EDGE = 0.045, HOLD = 1100, MOVE = 0.85;
@@ -46,16 +47,35 @@
     return { sym: sym, n: n, nw: nw, w0: n - 3 * nw, frames: frames };
   }
 
+  /* the story, one idea per step: [en, ko] */
+  var TALE = [
+    ["When damp air reaches this thin film, a small voltage appears. That is how the humidity sensor works. But where does the voltage come from?",
+      "습한 공기가 닿으면 이 얇은 막에 작은 전압이 생깁니다. 습도 센서가 읽는 신호입니다. 이 전압은 어디서 올까요?"],
+    ["Zoom in until you can see atoms. The film is made of carbon sheets (graphene), and water settles where oxygen is attached.",
+      "원자가 보일 만큼 확대했습니다. 막은 탄소가 벌집처럼 이어진 판(그래핀)이고, 군데군데 산소가 붙은 자리에 물이 앉습니다."],
+    ["A water molecule lands. Like a bar magnet, it has two different ends: one side is plus, the other is minus. That is called a dipole.",
+      "물 분자 하나가 앉습니다. 막대자석의 양 끝이 다르듯, 물 분자도 한쪽은 +, 반대쪽은\u00a0−입니다. 이런 것을 쌍극자라고 합니다."],
+    ["At room temperature water never holds still, so one picture can mislead. I calculated many moments atom by atom (DFT) and averaged them.",
+      "상온에서는 물이 쉬지 않고 흔들려, 한 장면만 보면 틀릴 수 있습니다. 그래서 여러 순간을 원자 단위로 계산하고(DFT) 평균했습니다."],
+    ["Even while they wobble, if the plus sides lean the same way on average, the small pushes of many molecules add up to a voltage.",
+      "흔들리더라도 평균해서 +쪽이 같은 방향으로 기울면, 수많은 물 분자의 작은 힘이 더해져 전압이 됩니다."],
+    ["The result: in the model, the potential shift made by the water dipoles is large enough to account for the measured signal.",
+      "계산 결과, 모형 안에서 물 쌍극자가 만드는 전위 변화가 측정 신호를 낼 만큼 크다는 것을 확인했습니다."]
+  ];
+
   (window.WS_SCENES = window.WS_SCENES || {}).dft = {
-    name: ["Can water make voltage?", "물 분자가 센서 전압을 만드는가"], kind: ["Research", "연구"],
-    line: ["I used first-principles (DFT) calculation to check whether water stuck to a graphene-oxide humidity sensor can explain its voltage. In the model, the potential shift from water dipoles is large enough to account for the measured signal.",
-      "그래핀 습도 센서의 전압을 표면에 붙은 물로 설명할 수 있는지 제일원리(DFT)로 계산해, 모형 안에서 물 쌍극자가 만드는 전위 변화가 측정 신호를 낼 만큼 크다는 것을 확인했습니다."],
+    name: ["Voltage from damp air?", "습기가 닿으면 왜 전압이 생길까"], kind: ["Research", "연구"],
+    line: ["I calculated atom by atom (DFT) whether water landing on a humidity sensor can cause its voltage. In the model, the water's effect is large enough to account for the measured signal.",
+      "습도 센서의 전압이 표면에 앉은 물 분자에서 오는지 원자 단위로 계산(DFT)했습니다. 모형 안에서 물이 만드는 전위 변화는 측정 신호를 낼 만큼 컸습니다."],
     mount: function (host, ctx) {
       var T = THREE, K = WS_KIT, f = K.frame(host), c = K.colors(), ui = K.ui(f.ctl, ctx.lang);
-      var st = K.stage(f.view, { fov: 28, yaw: YAW.epoxy, pitch: 0.42, dist: 25, target: [0, 1.5, 0], shadows: true });
+      host.insertBefore(f.say, f.ctl);                  /* the story sits right under the picture; the controls come after it */
+      var FAR = { yaw: 0.3, pitch: 0.3, zoom: 1, x: 0.35, y: 1.75, z: 0 };
+      var st = K.stage(f.view, { fov: 28, yaw: FAR.yaw, pitch: FAR.pitch, dist: 27, target: [FAR.x, FAR.y, FAR.z], shadows: true });
       var key = K.lights(st.scene, { shadows: 9, ambient: 0.62, key: 0.5 }); key.position.set(1.6, 15, 3);
       function lin(hex) { return new T.Color(hex).convertSRGBToLinear(); }
       var COL = { C: lin("#8f949b"), O: lin("#a3122f"), H: lin("#ffffff") }, paper = new T.Color(c.surf);
+      var gAtom = new T.Group(), gFar = new T.Group(); st.scene.add(gAtom); st.scene.add(gFar);
 
       /* the computed 18-carbon piece is solid; its repeats fade into the paper */
       var fade = { uPaper: { value: paper } };
@@ -71,42 +91,122 @@
       }
       var ball = new T.SphereGeometry(1, 24, 16), rod = new T.CylinderGeometry(1, 1, 1, 10, 1, true);
       var edgeCol = "#2b2825", rodCol = lin("#5a5753");
-      function many(geo, mat, max, cast, tint) {
+      function many(geo, mat, max, cast, tint, group) {
         var m = new T.InstancedMesh(geo, mat, max); if (tint) m.setColorAt(0, new T.Color()); m.count = 0;   /* r128 sizes the colour buffer by count */
-        m.frustumCulled = false; m.castShadow = !!cast; m.receiveShadow = !!cast; st.scene.add(m); return m;
+        m.frustumCulled = false; m.castShadow = !!cast; m.receiveShadow = !!cast; (group || st.scene).add(m); return m;
       }
       var atoms = many(ball, K.mat(0xffffff, { roughness: 0.7 }), 40, true, true), rim = many(ball, new T.MeshBasicMaterial({ color: lin(edgeCol), side: T.BackSide }), 40);
       var bonds = many(rod, K.mat(rodCol), 60, true);
-      var farAtoms = many(ball, faded(K.mat(COL.C, { roughness: 0.7 })), 260), farRim = many(ball, faded(new T.MeshBasicMaterial({ color: lin(edgeCol), side: T.BackSide })), 260);
-      var farBonds = many(rod, faded(K.mat(rodCol)), 420);
-      var arrowMat = K.mat(lin(c.acc), { roughness: 0.6 }), shafts = many(rod, arrowMat, 4, true), tips = many(new T.ConeGeometry(1, 1, 18), arrowMat, 4, true);
+      var farAtoms = many(ball, faded(K.mat(COL.C, { roughness: 0.7 })), 260, false, false, gAtom), farRim = many(ball, faded(new T.MeshBasicMaterial({ color: lin(edgeCol), side: T.BackSide })), 260, false, false, gAtom);
+      var farBonds = many(rod, faded(K.mat(rodCol)), 420, false, false, gAtom);
+      var arrowMat = K.mat(lin(c.acc), { roughness: 0.6 }), shafts = many(rod, arrowMat, 12, true), tips = many(new T.ConeGeometry(1, 1, 18), arrowMat, 12, true);
       var ghostMat = new T.MeshBasicMaterial({ color: lin(c.acc), transparent: true, opacity: 0.34, depthWrite: false });
-      var ghostShafts = many(rod, ghostMat, 60), ghostTips = many(new T.ConeGeometry(1, 1, 12), ghostMat, 60);
+      var ghostShafts = many(rod, ghostMat, 60, false, false, gAtom), ghostTips = many(new T.ConeGeometry(1, 1, 12), ghostMat, 60, false, false, gAtom);
       var floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0.16 }));
       floor.rotation.x = -Math.PI / 2; floor.position.y = -0.75; floor.receiveShadow = true; st.scene.add(floor);
 
-      var a = new T.Vector3(), b = new T.Vector3(), d = new T.Vector3(), up = new T.Vector3(0, 1, 0), q = new T.Quaternion(), s3 = new T.Vector3(), M = new T.Matrix4(), NOQ = new T.Quaternion();
-      function putBall(mesh, i, p, r) { mesh.setMatrixAt(i, M.compose(p, NOQ, s3.set(r, r, r))); }
-      function putRod(mesh, i, p, p2, r) { d.subVectors(p2, p); var L = d.length(); q.setFromUnitVectors(up, d.divideScalar(L)); mesh.setMatrixAt(i, M.compose(d.addVectors(p, p2).multiplyScalar(0.5), q, s3.set(r, L, r))); }
-      function done(mesh, n) { mesh.count = n; mesh.instanceMatrix.needsUpdate = true; }
-      /* arrow of water k: from its oxygen, through the midpoint of its two hydrogens */
-      var o3 = new T.Vector3(), dir = new T.Vector3(), e3 = new T.Vector3();
-      function putArrow(sh, tp, i, P, o, r, len) {
-        o3.fromArray(P, 3 * o); dir.fromArray(P, 3 * o + 3).add(a.fromArray(P, 3 * o + 6)).multiplyScalar(0.5).sub(o3).normalize();
-        e3.copy(o3).addScaledVector(dir, len - 0.62); putRod(sh, i, o3, e3, r);
-        q.setFromUnitVectors(up, dir); tp.setMatrixAt(i, M.compose(e3.addScaledVector(dir, 0.31), q, s3.set(r * 2.9, 0.62, r * 2.9)));
+      /* + on each hydrogen, − on each water oxygen: flat bars that always face the viewer */
+      function bars(list) {
+        var p = [], ix = []; list.forEach(function (b, i) { var w = b[0], h = b[1], z = i * 0.001; p.push(-w, -h, z, w, -h, z, w, h, z, -w, h, z); ix.push(4 * i, 4 * i + 1, 4 * i + 2, 4 * i, 4 * i + 2, 4 * i + 3); });
+        var g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); return g;
+      }
+      var plus = many(bars([[0.6, 0.15], [0.15, 0.6]]), new T.MeshBasicMaterial({ color: lin(edgeCol) }), 24), minus = many(bars([[0.56, 0.13]]), new T.MeshBasicMaterial({ color: 0xffffff }), 12);
+      var signs = [];                                   /* [x, y, z, radius, +1 or -1] for every charged ball on screen */
+      function putSigns() {
+        var n = 0, m = 0, cam = st.camera;
+        signs.forEach(function (s) {
+          a.set(s[0], s[1], s[2]); d.subVectors(cam.position, a).normalize(); a.addScaledVector(d, s[3] + 0.03);
+          M.compose(a, cam.quaternion, s3.set(s[3], s[3], s[3])); if (s[4] > 0) plus.setMatrixAt(n++, M); else minus.setMatrixAt(m++, M);
+        });
+        done(plus, n); done(minus, m);
       }
 
-      var site = "epoxy", nw = 2, warm = false, S = null, cur = null, from = null, to = null, t = 1, dur = MOVE, idx = 0, timer = 0, sheetBonds = [], mid = new T.Vector3(), mid0 = new T.Vector3(), mid1 = new T.Vector3();
-      var yaw0 = YAW.epoxy, yaw1 = yaw0, turning = false, away = 0;
+      var a = new T.Vector3(), b = new T.Vector3(), d = new T.Vector3(), up = new T.Vector3(0, 1, 0), q = new T.Quaternion(), s3 = new T.Vector3(), M = new T.Matrix4(), NOQ = new T.Quaternion();
+      function putBall(mesh, i, p, r) { mesh.setMatrixAt(i, M.compose(p, NOQ, s3.set(r, r, r))); }
+      function putRod(mesh, i, p, p2, r) { d.subVectors(p2, p); var L = d.length() || 1e-6; q.setFromUnitVectors(up, d.divideScalar(L)); mesh.setMatrixAt(i, M.compose(d.addVectors(p, p2).multiplyScalar(0.5), q, s3.set(r, L, r))); }
+      function done(mesh, n) { mesh.count = n; mesh.instanceMatrix.needsUpdate = true; }
+      /* arrow of water k: from its oxygen (−), through the midpoint of its two hydrogens (+) */
+      var o3 = new T.Vector3(), dir = new T.Vector3(), e3 = new T.Vector3();
+      function arrow(sh, tp, i, r, len, k) {
+        e3.copy(o3).addScaledVector(dir, len - 0.62 * k); putRod(sh, i, o3, e3, r);
+        q.setFromUnitVectors(up, dir); tp.setMatrixAt(i, M.compose(e3.addScaledVector(dir, 0.31 * k), q, s3.set(r * 2.9, 0.62 * k, r * 2.9)));
+      }
+      function heading(P, o) { o3.fromArray(P, 3 * o); dir.fromArray(P, 3 * o + 3).add(a.fromArray(P, 3 * o + 6)).multiplyScalar(0.5).sub(o3).normalize(); }
+      function putArrow(sh, tp, i, P, o, r, len) { heading(P, o); arrow(sh, tp, i, r, len, 1); }
+
+      /* ---- the everyday view: a film, damp air, a meter (a drawing) ---- */
+      var TOP = 0.02, X0 = -2.1, dropCol = lin(c.acc).lerp(new T.Color(0xffffff), 0.22), inkMat = new T.MeshBasicMaterial({ color: lin(edgeCol) });
+      function block(w, h, dp, x, y, z, mat, parent) { var m = new T.Mesh(new T.BoxGeometry(w, h, dp), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; (parent || gFar).add(m); return m; }
+      var pale = K.mat(lin("#ded8cc")), metal = K.mat(lin("#b9b2a5"), { roughness: 0.55 }), film = K.mat(lin("#3d3c3b"), { roughness: 0.95 });
+      block(8, 0.42, 5, X0, -0.54, 0, pale);
+      for (var fi = 0; fi < 3; fi++) block(6.5 - fi * 0.16, 0.085, 4.1 - fi * 0.16, X0, -0.29 + fi * 0.115, 0, film);
+      block(0.55, 0.5, 4.3, X0 - 3.15, -0.14, 0, metal); block(0.55, 0.5, 4.3, X0 + 3.15, -0.14, 0, metal);
+      var meter = new T.Group(); meter.position.set(4.7, 0.62, 0.6); meter.rotation.y = FAR.yaw; gFar.add(meter);
+      block(3.5, 2.7, 0.5, 0, 0, 0, pale, meter);
+      var face = new T.Mesh(new T.PlaneGeometry(3.14, 2.34), new T.MeshBasicMaterial({ color: lin("#fbfaf6") })); face.position.z = 0.252; meter.add(face);
+      var frameLine = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(3.5, 2.7, 0.5)), new T.LineBasicMaterial({ color: lin(edgeCol) })); meter.add(frameLine);
+      var SWING = 0.95, HIT = 0.62, dial = new T.Group(); dial.position.set(0, -0.82, 0.27); meter.add(dial);
+      var arc = new T.Mesh(new T.RingGeometry(1.5, 1.55, 48, 1, Math.PI / 2 - SWING, 2 * SWING), inkMat); dial.add(arc);
+      function atAngle(k) { return SWING - k * 2 * SWING; }                       /* k 0..1 → tilt, left to right */
+      function tick(k, len, w, mat) { var g = new T.Group(), m = new T.Mesh(new T.PlaneGeometry(w, len), mat); m.position.y = 1.52 - len / 2 + 0.03; g.add(m); g.rotation.z = atAngle(k); dial.add(g); return m; }
+      for (fi = 0; fi <= 4; fi++) tick(fi / 4, 0.2, 0.045, inkMat);
+      var mark = tick(HIT, 0.42, 0.13, new T.MeshBasicMaterial({ color: lin(c.acc) })); mark.position.y = 1.72; mark.position.z = 0.004;
+      var needle = new T.Group(); needle.position.z = 0.03; dial.add(needle);
+      var stick = new T.Mesh(new T.PlaneGeometry(0.075, 1.42), inkMat); stick.position.y = 0.71; needle.add(stick);
+      var hub = new T.Mesh(new T.CircleGeometry(0.15, 24), inkMat); needle.add(hub);
+      var wire = new T.MeshBasicMaterial({ color: lin(c.ink2) });
+      [[[1.25, -0.12, 1.6], [1.85, -0.2, 1.75], [2.3, -0.6, 1.75], [2.75, -0.62, 1.45], [3.2, -0.45, 0.95]], [[X0 - 3.15, -0.2, 2.15], [X0 - 2.6, -0.68, 3.1], [0.5, -0.68, 3.3], [3.4, -0.68, 2.5], [4.0, -0.64, 1.05]]].forEach(function (p) {
+        var m = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(function (v) { return new T.Vector3().fromArray(v); })), 40, 0.045, 6), wire); gFar.add(m);
+      });
+      var drip = []; for (fi = 0; fi <= 12; fi++) { var u = fi / 12; drip.push(new T.Vector2(Math.sin(u * Math.PI) * (1 - 0.62 * u) * 1.25 + 0.0001, u * 2.7 - 1)); }
+      var N = 20, drops = many(new T.LatheGeometry(drip, 16), K.mat(dropCol, { roughness: 0.5 }), N, false, false, gFar), seeds = [];
+      for (fi = 0; fi < N; fi++) seeds.push({ x: X0 - 2.7 + 5.4 * ((fi * 0.618) % 1), z: -1.6 + 3.2 * ((fi * 0.381 + 0.2) % 1), y: (fi * 0.754 + 0.1) % 1, r: 0.17 + 0.05 * ((fi * 0.27) % 1) });
+
+      /* mode 0: damp air; 1: water dipoles gather and add up; 2: the same, looking at the meter */
+      var mode = 0, farT = 0, level = 0;
+      function drawFar() {
+        var i, n = 0, k, H = 5.5;
+        for (i = 0; i < N; i++) {
+          var s = seeds[i], y = H * (1 - (s.y + farT * 0.13) % 1), z = s.z + 0.16 * Math.sin(farT * 0.9 + i); if (mode) break;
+          k = Math.min(1, y / 0.7, (H - y) / 0.9); if (k <= 0.25) continue;
+          drops.setMatrixAt(n++, M.compose(a.set(s.x + 0.2 * Math.sin(farT * 0.8 + 2 * i), TOP + y, z), NOQ, s3.set(s.r * k, s.r * k, s.r * k)));
+        }
+        done(drops, n); signs = []; n = 0; k = 0; var m = 0;
+        if (mode) for (i = 0; i < 8; i++) {
+          var g = grown(i); if (g <= 0.02) continue;
+          var e = 0.95 * g, tx = 0.42 * Math.sin(farT * 1.5 + i * 2.3), tz = 0.3 * Math.sin(farT * 1.2 + i * 1.7), sp = 0.25 * i + 0.3 * Math.sin(farT * 0.8 + i);
+          o3.set(X0 - 2.4 + 1.6 * (i % 4), TOP + 0.5 * g + (1 - g) * 2.4, (i < 4 ? -1.05 : 0.95)); dir.set(tx, 1, tz).normalize();
+          b.set(Math.cos(sp), 0, Math.sin(sp)); b.addScaledVector(dir, -b.dot(dir)).normalize();
+          for (var h = 0; h < 3; h++) {
+            e3.copy(o3); if (h) e3.addScaledVector(dir, 0.59 * e).addScaledVector(b, (h === 1 ? 0.77 : -0.77) * e);
+            var r = (h ? RAD.H : RAD.O) * e; putBall(atoms, n, e3, r); atoms.setColorAt(n, h ? COL.H : COL.O); putBall(rim, n, e3, r + EDGE * 0.8); n++;
+            signs.push([e3.x, e3.y, e3.z, r, h ? 1 : -1]);
+            if (h) { a.copy(e3); putRod(bonds, k++, o3, a, 0.07 * e); }
+          }
+          arrow(shafts, tips, m++, 0.1 * g, 2.2 * g, 0.85 * g);
+        }
+        done(atoms, n); done(rim, n); atoms.instanceColor.needsUpdate = true; done(bonds, k); done(shafts, m); done(tips, m);
+        needle.rotation.z = atAngle(level); mark.visible = mode === 2;
+      }
+      function grown(i) { return ctx.reduced ? 1 : K.ease((farT - 0.1 - i * 0.16) / 0.7); }
+      function farStep(dt) {
+        farT += dt; var sum = 0, i, to; if (mode) { for (i = 0; i < 8; i++) sum += grown(i) / 8; to = 0.76 * sum; } else to = farT > 0.9 ? HIT : 0;
+        level += (to - level) * (1 - Math.exp(-dt * 3));
+      }
+
+      /* ---- the atom view: computed positions ---- */
+      var site = "epoxy", nw = 1, warm = false, dry = false, S = null, cur = null, from = null, to = null, t = 1, dur = MOVE, idx = 0, timer = 0, away = 0, story = 0;
+      var world = "", goal = "", swap = null;           /* which view is on screen, which one was asked for, and the zoom between them */
 
       function draw(P) {
-        var i, j, x, z, n = 0, m = 0, sym = S.sym;
-        for (i = 0; i < S.n; i++) {
+        var i, j, x, z, n = 0, m = 0, sym = S.sym, last = S.dry ? S.w0 : S.n; signs = [];
+        for (i = 0; i < last; i++) {
           a.fromArray(P, 3 * i); putBall(atoms, i, a, RAD[sym[i]]); atoms.setColorAt(i, COL[sym[i]]); putBall(rim, i, a, RAD[sym[i]] + EDGE);
+          if (i >= S.w0) signs.push([a.x, a.y, a.z, RAD[sym[i]], sym[i] === "H" ? 1 : -1]);
         }
-        done(atoms, S.n); atoms.instanceColor.needsUpdate = true; done(rim, S.n);
+        done(atoms, last); atoms.instanceColor.needsUpdate = true; done(rim, last);
         for (i = 0; i < S.links.length; i++) {
+          if (S.links[i][1] >= last) continue;
           a.fromArray(P, 3 * S.links[i][0]); b.fromArray(P, 3 * S.links[i][1]);
           if (a.distanceTo(b) < 2) { putRod(bonds, n++, a, b, 0.085); }
         }
@@ -120,10 +220,11 @@
           x = S.farLinks[i][0]; z = S.farLinks[i][1];
           putRod(farBonds, m++, a.set(P[3 * x[0]] + x[1], P[3 * x[0] + 1], P[3 * x[0] + 2] + x[2]), b.set(P[3 * z[0]] + z[1], P[3 * z[0] + 1], P[3 * z[0] + 2] + z[2]), 0.085);
         }
-        done(farBonds, m);
-        for (i = 0; i < S.nw; i++) putArrow(shafts, tips, i, P, S.w0 + 3 * i, 0.1, 2.5);
-        done(shafts, S.nw); done(tips, S.nw);
-        if (tag) { tag.hidden = site === "pristine"; tag.at.fromArray(P, 54); }
+        done(farBonds, m); m = S.dry ? 0 : S.nw;
+        for (i = 0; i < m; i++) putArrow(shafts, tips, i, P, S.w0 + 3 * i, 0.1, 2.5);
+        done(shafts, m); done(tips, m);
+        if (site !== "pristine") tagSite.at.fromArray(P, 54);
+        if (m === 1) { heading(P, S.w0); tagPlus.at.copy(o3).addScaledVector(dir, 2.5); tagMinus.at.copy(o3); }
       }
 
       /* bonds and the repeated sheet are worked out once per state, from the relaxed structure */
@@ -142,10 +243,11 @@
       }
       /* where the camera looks: near the group, a little toward the water. At room temperature, the middle of
          everywhere the water goes, so no scene leaves the view */
-      function look() {
-        var i, k, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], F = warm ? S.frames.slice(1) : S.frames.slice(0, 1), g = warm ? 0.5 : 0.2;
+      function look(close) {
+        var i, k, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], F = warm ? S.frames.slice(1) : S.frames.slice(0, 1), g = warm ? 0.5 : close ? 0.36 : 0.2;
+        if (S.dry) return { zoom: 0.88, pitch: 0.5, x: 0, y: 0.6, z: 0 };
         F.forEach(function (P) { for (i = S.w0; i < S.n; i += 3) for (k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[3 * i + k]); hi[k] = Math.max(hi[k], P[3 * i + k]); } });
-        mid1.set((lo[0] + hi[0]) * g, 1.1 + (warm ? 0.4 : 0.3) * Math.max(0, hi[1] - 3.5), (lo[2] + hi[2]) * g);
+        return { zoom: close ? 0.66 : 1, pitch: close ? 0.3 : 0.42, x: (lo[0] + hi[0]) * g, y: close ? 1.7 : 1.1 + (warm ? 0.4 : 0.3) * Math.max(0, hi[1] - 3.5), z: (lo[2] + hi[2]) * g };
       }
 
       /* between two frames: water keeps its shape and turns, everything else moves in a straight line */
@@ -172,95 +274,166 @@
 
       /* faint arrows: directions seen in other room-temperature scenes */
       function ghosts() {
-        var n = 0, list = [], i, k, N = S.frames.length - 1;
+        var n = 0, list = [], i, k, all = S.frames.length - 1;
         if (warm && ctx.reduced) list = nw > 2 ? [5, 9, 13] : [1, 4, 7, 10, 13]; else if (warm) for (i = 1; i <= (nw > 2 ? 1 : 3) && idx - i >= 1; i++) list.push(idx - i);
-        list.forEach(function (j) { if (j <= N && j !== idx) for (k = 0; k < S.nw; k++) putArrow(ghostShafts, ghostTips, n++, S.frames[j], S.w0 + 3 * k, 0.05, 2.2); });
+        list.forEach(function (j) { if (j <= all && j !== idx) for (k = 0; k < S.nw; k++) putArrow(ghostShafts, ghostTips, n++, S.frames[j], S.w0 + 3 * k, 0.05, 2.2); });
         done(ghostShafts, n); done(ghostTips, n);
       }
 
+      /* ---- camera: one tween for every move; between the two views it dives through the paper ---- */
+      var KEYS = ["yaw", "pitch", "zoom", "x", "y", "z"], cam = Object.assign({}, FAR), cam0 = null, cam1 = null, ct = 1, cdur = 1, base = 27, free = false;
+      var SPOT = { x: X0 + 0.6, y: 0, z: 0.6 };
+      function place(push, lean) {                       /* push: extra distance factor; lean 0..1: toward the spot on the film */
+        lean = lean || 0; st.yaw = cam.yaw; st.pitch = cam.pitch; st.dist = base * cam.zoom * (push || 1);
+        st.target.set(cam.x + (SPOT.x - cam.x) * lean, cam.y + (SPOT.y - cam.y) * lean, cam.z + (SPOT.z - cam.z) * lean);
+      }
+      function fly(g, sec) {
+        if (g.yaw != null) { while (g.yaw - cam.yaw > Math.PI) g.yaw -= 2 * Math.PI; while (g.yaw - cam.yaw < -Math.PI) g.yaw += 2 * Math.PI; }
+        cam0 = Object.assign({}, cam); cam1 = Object.assign({}, ct < 1 && !free ? cam1 : cam, g); free = false;   /* a second press mid-move keeps the first one's goal */ ct = 0; cdur = sec;
+        if (ctx.reduced || !sec) { cam = cam1; ct = 1; place(); }
+      }
+      function see(w, g, sec) {
+        goal = w; clearTimeout(timer);
+        if (!world || ctx.reduced || (world === w && !swap)) { world = w; swap = null; f.view.firstChild.style.opacity = ""; fly(g, world && sec); }
+        else if (world === w) { cam = Object.assign({}, cam, g); swap.to = w; swap.g = g; swap.k = Math.max(swap.k, 1 - swap.k); }   /* asked back in the middle of a zoom */
+        else swap = { k: 0, to: w, g: g };
+        gAtom.visible = world === "atom"; gFar.visible = world === "far"; tags(); st.invalidate();
+      }
+      function paint() { if (world === "atom") draw(cur); else drawFar(); }
+
       function go(target, sec) {
-        clearTimeout(timer); to = target; mid0.copy(mid); yaw0 = st.yaw;
-        if (ctx.reduced || !cur || !sec) { cur = Float32Array.from(target); t = 1; mid.copy(mid1); st.yaw = yaw1; aim(); draw(cur); } else { from = Float32Array.from(cur); t = 0; dur = sec; }
+        clearTimeout(timer); to = target;
+        if (ctx.reduced || !cur || !sec) { cur = Float32Array.from(target); t = 1; } else { from = Float32Array.from(cur); t = 0; dur = sec; }
         st.invalidate();
       }
-      function aim() { st.target.copy(mid); }
-      function next() { idx = idx % (S.frames.length - 1) + 1; go(S.frames[idx], MOVE); ghosts(); words(); }
-      function setState() {
-        var old = S, oldP = cur, same = old && old.key === site, i, P; build(); look(); S.key = site;
+      function next() { idx = idx % (S.frames.length - 1) + 1; go(S.frames[idx], MOVE); ghosts(); note(); }
+      /* o: told by the story (camera returns to its own place), dry: no water yet, close: near one molecule */
+      function setState(o) {
+        o = o || {}; dry = !!o.dry; near = !!o.close; var old = S, oldP = cur, same = old && old.key === site, i, P, was = world === "atom" && !swap; build(); S.key = site; S.dry = dry;
         idx = warm ? 1 : 0; P = S.frames[idx];
-        if (oldP && !ctx.reduced) {                     /* water already there slides over; new water comes down from above */
-          cur = Float32Array.from(P);
+        if (oldP && was && !ctx.reduced) {              /* water already there slides over; new water comes down from above */
+          cur = Float32Array.from(P); var had = old.dry ? 0 : old.nw;
           for (i = 0; i < S.n; i++) {
-            var w = i - S.w0, src = w < 0 ? (same ? i : -1) : (w < 3 * old.nw ? old.w0 + w : -1);
+            var w = i - S.w0, src = w < 0 ? (same ? i : -1) : (w < 3 * had ? old.w0 + w : -1);
             if (src >= 0) { cur[3 * i] = oldP[3 * src]; cur[3 * i + 1] = oldP[3 * src + 1]; cur[3 * i + 2] = oldP[3 * src + 2]; }
-            else if (w >= 0) cur[3 * i + 1] += 3.2;
+            else if (w >= 0) cur[3 * i + 1] += o.close ? 6 : 3.2;
           }
         } else cur = null;
-        if (!same) { turning = true; yaw1 = YAW[site]; while (yaw1 - st.yaw > Math.PI) yaw1 -= 2 * Math.PI; while (yaw1 - st.yaw < -Math.PI) yaw1 += 2 * Math.PI; }
-        go(P, same ? 0.7 : 0.9); ghosts(); say();
+        var g = look(o.close), sec = o.close ? 1.5 : same ? 0.7 : 0.9; if (!same || !was || o.told) g.yaw = YAW[site] + (o.close ? 0.25 : 0); else delete g.pitch;
+        ghosts(); see("atom", g, sec); go(P, sec); say();
       }
+      function setFar(m, g) {
+        if (!(m === 2 && mode === 1 && goal === "far")) { farT = m === 2 ? 9 : 0; level = m === 2 ? 0.76 : 0; }
+        if (ctx.reduced) { farT = 2.2; level = HIT; }
+        if (world === "far" || !world) mode = m; else swapMode = m;
+        see("far", Object.assign({}, FAR, g), 1.1); say();
+      }
+      var swapMode = 0, near = false;
 
-      var note = document.createElement("p"); note.className = "sc-note"; f.view.appendChild(note);
-      var tag = st.pin("", new T.Vector3(), { dx: 0, dy: 0 });
-      [note, tag.el].forEach(function (e) { e.style.textShadow = "0 0 3px S,0 0 3px S,0 0 4px S,0 0 6px S".replace(/S/g, c.surf); });
+      /* ---- words on the picture ---- */
+      var noteEl = document.createElement("p"); noteEl.className = "sc-note"; f.view.appendChild(noteEl);
+      noteEl.style.cssText = "left:0;right:0;bottom:0;padding:6px 12px 9px;background:var(--surf)";   /* a plain strip, so no atom runs under the words */
+      function pin(p, dx, dy) { var e = st.pin("", new T.Vector3().fromArray(p), { dx: dx || 0, dy: dy || 0 }); e.hidden = true; return e; }
+      var tagSite = pin([0, 0, 0]), tagPlus = pin([0, 0, 0]), tagMinus = pin([0, 0, 0]);
+      var tagAir = pin([X0, 6.35, 0]), tagFilm = pin([X0, 0.05, 0.4]), tagVolt = pin([4.7, 1.97, 0.7], 0, -13), tagLayer = pin([X0, 3.75, 0]), tagMark = pin([4.95, 1.97, 0.7], 0, -13); tagPlus.el.style.fontSize = tagMinus.el.style.fontSize = "15px";
+      [tagSite.el, tagPlus.el, tagMinus.el, tagAir.el, tagVolt.el, tagLayer.el, tagMark.el].forEach(function (e) { e.style.textShadow = "0 0 3px S,0 0 3px S,0 0 4px S,0 0 6px S".replace(/S/g, c.surf); });
+      var WORDS = [[tagPlus, "plus side", "+쪽"], [tagMinus, "minus side", "−쪽"], [tagAir, "damp air", "습한 공기"], [tagFilm, "thin sensor film", "얇은 센서 막"], [tagVolt, "voltage", "전압"], [tagLayer, "water dipoles", "물 쌍극자"], [tagMark, "measured signal", "측정 신호"]];
+      function tags() {
+        var A = world === "atom" && !swap, F = world === "far" && !swap;
+        tagSite.hidden = !A || site === "pristine" || near || (story != null && warm); tagPlus.hidden = tagMinus.hidden = !(A && S && !S.dry && S.nw === 1 && !warm);
+        tagAir.hidden = !F || mode !== 0; tagFilm.hidden = !F || mode !== 0; tagVolt.hidden = !F || mode === 2; tagLayer.hidden = !F || mode === 0; tagMark.hidden = !F || mode !== 2;
+      }
       /* the group's name sits on the side away from the water */
       st.beforeRender = function () {
-        if (tag.hidden || !cur) return;
+        putSigns();
+        if (!cur) return;
         var i, side = 0; a.setFromMatrixColumn(st.camera.matrixWorld, 0);
-        for (i = 0; i < S.nw; i++) side += b.fromArray(cur, 3 * (S.w0 + 3 * i)).sub(tag.at).dot(a) / S.nw;
-        away += ((side > 0 ? -1 : 1) - away) * (t < 1 && !ctx.reduced ? 0.12 : 1);
-        tag.dx = away * (tag.el.offsetWidth / 2 + (site === "carboxyl" ? 0.09 : 0.055) * st.h); tag.dy = 4;
+        if (!tagPlus.hidden) { heading(cur, S.w0); a.setFromMatrixColumn(st.camera.matrixWorld, 0); side = dir.dot(a) < 0 ? -1 : 1; tagPlus.dx = side * (tagPlus.el.offsetWidth / 2 + 5); tagMinus.dx = -side * (tagMinus.el.offsetWidth / 2 + 5 + 0.5 * st.h / (0.4987 * st.dist));   /* clear of the oxygen ball: 2 tan 14° */ side = 0; }
+        if (tagSite.hidden) return;
+        if (S.dry) { tagSite.dx = 0; tagSite.dy = -0.175 * st.h; return; }      /* nothing above it yet: the name stands clear of the sheet, on a thin line */
+        for (i = 0; i < S.nw; i++) side += b.fromArray(S.frames[0], 3 * (S.w0 + 3 * i)).sub(tagSite.at).dot(a) / S.nw;
+        away = side > 0 ? -1 : 1;
+        tagSite.dx = away * (tagSite.el.offsetWidth / 2 + (site === "carboxyl" ? 0.09 : 0.055) * st.h / cam.zoom); tagSite.dy = 4;
       };
-      function words() {
-        var L = ui.lang, total = S.frames.length - 1;
-        var atomsKey = K.pick(["Grey carbon, red oxygen, white hydrogen. ", "회색은 탄소, 빨간색은 산소, 흰색은 수소. "], L);
-        note.textContent = (warm && !ctx.reduced ? "" : atomsKey) + (!warm
-          ? K.pick(["Positions computed, pale sheet repeated.", "위치는 계산값, 옅은 판은 탄소 18개를 이어 그린 것."], L)
-          : ctx.reduced ? K.pick(["Faint arrows: other computed scenes.", "옅은 화살표는 다른 장면의 방향."], L)
-          : K.pick(["Scene " + idx + " of " + total + ", faint arrows from earlier ones. Motion between scenes is drawn in.", "장면 " + idx + "/" + total + ", 옅은 화살표는 앞선 장면. 장면 사이 움직임은 이어 그린 것."], L));
-        tag.el.innerHTML = "<b>" + K.pick(GROUP[site], L) + "</b>";
+      function note() {
+        var L = ui.lang, total = S ? S.frames.length - 1 : 0;
+        noteEl.textContent = goal === "far"
+          ? K.pick(["A drawing: shapes, sizes and the dial are not real values.", "이해를 돕는 그림이며 크기와 눈금은 실제 값이 아닙니다."], L)
+          : warm ? (ctx.reduced ? K.pick(["Faint arrows: other computed moments.", "옅은 화살표는 계산한 다른 순간의 방향입니다."], L)
+            : K.pick(["Computed moment " + idx + " of " + total + ", motion drawn in between.", "계산한 순간 " + idx + "/" + total + ". 사이 움직임은 이어 그렸습니다."], L))
+          : K.pick(["Grey carbon, red oxygen, white hydrogen, as computed.", "회색 탄소, 빨간색 산소, 흰색 수소. 위치는 계산값입니다."], L);
       }
       function say() {
-        var L = ui.lang, total = S.frames.length - 1;
-        f.say.textContent = !warm
-          ? K.pick([(nw === 1 ? "One water molecule" : NUM[nw][0].toUpperCase() + NUM[nw].slice(1) + " water molecules") + " at rest on " + WHERE[site][0] + ". Each blue arrow shows which way a molecule points, from its oxygen toward its hydrogens.",
-            WHERE[site][1] + "에 물 분자 " + nw + "개가 멈춰 있습니다. 파란 화살표는 물 분자가 향한 방향(산소에서 수소 쪽)입니다."], L)
-          : K.pick(["At room temperature the water keeps moving and the arrows turn. So instead of trusting one still picture, I averaged " + total + " scenes taken from 120\u00a0ps of simulated motion for this state.",
-            "상온에서는 물 분자가 계속 움직여 화살표 방향이 바뀝니다. 그래서 멈춘 그림 하나 대신, 이 상태를 120\u00a0ps 동안 움직이며 뽑은 " + total + "장면을 평균했습니다."], L);
-        words();
+        var L = ui.lang, total = S ? S.frames.length - 1 : 0;
+        f.say.textContent = story != null ? K.pick(TALE[story], L) + (ctx.reduced ? K.pick([" Use the buttons to see the water on its surface.", " 아래 버튼을 누르면 표면에 앉은 물을 볼 수 있습니다."], L) : "")
+          : !warm ? K.pick([(nw === 1 ? "One water molecule" : NUM[nw][0].toUpperCase() + NUM[nw].slice(1) + " water molecules") + " on " + WHERE[site][0] + ". Blue arrows point from the minus side to the plus side.",
+            WHERE[site][1] + "에 물 분자 " + nw + "개가 앉아 있습니다. 파란 화살표는 −쪽에서 +쪽을 가리킵니다."], L)
+          : K.pick(["At room temperature the water keeps moving and the arrows keep turning. So I averaged " + total + " computed moments instead of trusting one picture.",
+            "상온에서는 물이 계속 움직여 화살표 방향도 바뀝니다. 그래서 한 장면 대신 계산한 순간 " + total + "개를 평균했습니다."], L);
+        WORDS.forEach(function (w) { w[0].el.innerHTML = "<b>" + K.pick([w[1], w[2]], L) + "</b>"; }); tagMark.el.firstChild.style.color = c.acc; tagFilm.el.firstChild.style.color = "#fff"; tagSite.el.innerHTML = "<b>" + K.pick(GROUP[site], L) + (dry ? K.pick([" (epoxy)", "(에폭시)"], L) : "") + "</b>" + (dry ? '<i style="position:absolute;left:50%;top:100%;width:1px;height:' + Math.round(0.175 * st.h - 9 - 0.05 * st.h) + 'px;background:' + c.ink + '"></i>' : "");
+        note(); tags(); st.invalidate();
+      }
+      /* the longest sentence of the story sets the height, so nothing below it jumps */
+      function reserve() {
+        var had = f.say.textContent, most = 0; f.say.style.minHeight = "0";
+        TALE.forEach(function (p) { f.say.textContent = K.pick(p, ui.lang); most = Math.max(most, f.say.offsetHeight); });
+        f.say.textContent = had; f.say.style.minHeight = most + "px";
       }
 
-      ui.seg([{ v: "pristine", label: ["Bare", "맨 표면"] }, { v: "epoxy", label: ["Epoxy", "에폭시"] }, { v: "hydroxyl", label: ["Hydroxyl", "하이드록시"] }, { v: "carboxyl", label: ["Carboxyl", "카복실"] }], site, function (v) {
-        site = v; if (COUNTS[v].indexOf(nw) < 0) { nw = nw === 3 ? 2 : COUNTS[v][COUNTS[v].length - 1]; count.set(nw); } allow(); setState();
-      }, ["Site on the graphene sheet", "그래핀 자리"]);
+      var place4 = ui.seg([{ v: "pristine", label: ["Bare", "맨 표면"] }, { v: "epoxy", label: ["Oxygen", "산소(O)"] }, { v: "hydroxyl", label: ["OH", "OH"] }, { v: "carboxyl", label: ["COOH", "COOH"] }], site, function (v) {
+        story = null; site = v; if (COUNTS[v].indexOf(nw) < 0) { nw = nw === 3 ? 2 : COUNTS[v][COUNTS[v].length - 1]; count.set(nw); } allow(); setState();
+      }, ["What is stuck on the carbon sheet", "탄소 판에 붙은 것"]);
       var row = document.createElement("div"); row.style.cssText = "display:flex;gap:8px;flex:1 1 auto;min-width:0"; f.ctl.appendChild(row);
-      var count = ui.seg([1, 2, 3, 4].map(function (n) { return { v: n, label: [n + " H₂O", "물 " + n] }; }), nw, function (v) { nw = v; setState(); }, ["Number of water molecules", "물 분자 수"]);
-      var heat = [{ v: 0, label: null }, { v: 1, label: null }], wide = null;
-      function heatWords(w) { heat[0].label = w ? ["Still", "멈춘 구조"] : ["Still", "멈춤"]; heat[1].label = w ? ["At room temperature", "상온에서 흔들림"] : ["Warm", "상온"]; }
-      heatWords(false);
-      var mode = ui.seg(heat, 0, function (v) { warm = !!v; idx = warm ? 1 : 0; look(); go(S.frames[idx], MOVE); ghosts(); say(); }, ["Still or at room temperature", "멈춘 구조와 상온"]);
-      row.appendChild(count.el); row.appendChild(mode.el);
-      [count, mode].forEach(function (s) { s.el.style.width = "auto"; s.el.style.flex = "0 1 auto"; });
+      var count = ui.seg([1, 2, 3, 4].map(function (n) { return { v: n, label: n === 1 ? ["Water 1", "물 1개"] : ["" + n, n + "개"] }; }), nw, function (v) { story = null; nw = v; setState(); }, ["Number of water molecules", "물 분자 수"]);
+      var heat = [{ v: 0, label: ["Still", "멈춤"] }, { v: 1, label: ["Moving", "움직임"] }];
+      var motion = ui.seg(heat, 0, function (v) { story = null; warm = !!v; setState(); }, ["Still picture or room temperature", "멈춘 그림과 상온의 움직임"]);
+      row.appendChild(count.el); row.appendChild(motion.el);
+      [count, motion].forEach(function (s) { s.el.style.width = "auto"; s.el.style.flex = "0 1 auto"; });
+      count.el.style.gridAutoColumns = "auto";
       function allow() {      /* only the 12 states that were computed can be chosen */
         [].forEach.call(count.el.children, function (b, i) { var ok = COUNTS[site].indexOf(i + 1) >= 0; b.disabled = !ok; b.style.opacity = ok ? "" : "0.35"; b.style.cursor = ok ? "" : "default"; });
       }
       st.onResize(function (w, h) {
-        st.dist = w / h < 1.2 ? 28 : 26; var big = w >= 520;
-        if (big !== wide) { wide = big; heatWords(big); ui.setLang(ui.lang); [count, mode].forEach(function (s) { [].forEach.call(s.el.children, function (b) { b.style.padding = big ? "" : "0 2px"; b.style.minWidth = "45px"; }); }); count.el.style.flexGrow = mode.el.style.flexGrow = big ? "0" : "1"; }
+        base = w / h < 1.2 ? 28 : 23; var big = w >= 520; place();
+        [count, motion].forEach(function (s) { [].forEach.call(s.el.children, function (b) { b.style.padding = big ? "" : "0 4px"; b.style.minWidth = "44px"; }); s.el.style.flexGrow = big ? "0" : "1"; });
+        reserve();
       });
 
-      st.orbit({ pitch: [0.12, 1.45] }); st.onOrbit = function () { turning = false; yaw1 = st.yaw; };
+      st.orbit({ pitch: [0.12, 1.45] }); st.onOrbit = function () { free = true; cam.yaw = st.yaw; cam.pitch = st.pitch; };
       st.loop(function (dt) {
-        if (t >= 1) return false;
-        t = Math.min(1, t + dt / dur); var k = K.ease(t); mix(from, to, k, cur); mid.lerpVectors(mid0, mid1, k); if (turning) st.yaw = yaw0 + (yaw1 - yaw0) * k; aim(); draw(cur);
-        if (t < 1) return true;
-        st.invalidate(); if (warm) timer = setTimeout(next, HOLD);   /* draw the last step, then rest until the next scene */
-        return false;
+        var busy = false, k, cv = f.view.firstChild;
+        if (swap) {
+          var before = swap.k; swap.k = Math.min(1, before + dt / 1.5); k = swap.k; var into = swap.to === "atom";
+          if (k >= 0.5 && world !== swap.to) {
+            world = swap.to; mode = swapMode; cam = Object.assign({}, cam, swap.g); gAtom.visible = world === "atom"; gFar.visible = world === "far"; ct = 1;
+          }
+          if (k < 0.5) { var p = k * 2; p = p * p; place(into ? 1 - 0.72 * p : 1 + 1.3 * p, into ? p : 0); cv.style.opacity = K.clamp((1 - k * 2) / 0.45, 0, 1); }
+          else { p = Math.pow(2 - 2 * k, 3); place(into ? 1 + 1.3 * p : 1 - 0.72 * p, into ? 0 : p); cv.style.opacity = K.clamp((k * 2 - 1) / 0.4, 0, 1); }
+          if (k >= 1) { swap = null; cv.style.opacity = ""; place(); tags(); }
+          busy = true;
+        } else if (ct < 1) {
+          ct = Math.min(1, ct + dt / cdur); k = K.ease(ct); KEYS.forEach(function (n) { if (!(free && (n === "yaw" || n === "pitch"))) cam[n] = cam0[n] + (cam1[n] - cam0[n]) * k; }); place(); busy = true;
+        }
+        if (world === "far") { if (!ctx.reduced) { farStep(dt); busy = true; } drawFar(); }
+        else if (t < 1) {
+          t = Math.min(1, t + dt / dur); mix(from, to, K.ease(t), cur); draw(cur); busy = true;
+          if (t >= 1 && warm && goal === "atom") timer = setTimeout(next, story != null ? 350 : HOLD);   /* rest until the next computed moment */
+        } else if (cur) draw(cur);
+        return busy;
       });
-      allow(); setState();
+
+      function tell(i, o) { return function () { story = i; site = "epoxy"; nw = o.nw; warm = !!o.warm; place4.set(site); count.set(nw); motion.set(warm ? 1 : 0); allow(); if (o.far != null) setFar(o.far, o.g); else setState(o); }; }
+      var tour = K.tour(f, ctx, [
+        { run: tell(0, { nw: 1, far: 0 }), hold: 4200 },
+        { run: tell(1, { nw: 1, dry: true, told: true }), hold: 4000 },
+        { run: tell(2, { nw: 1, close: true, told: true }), hold: 4200 },
+        { run: tell(3, { nw: 2, warm: true, told: true }), hold: 4500 },
+        { run: tell(4, { nw: 2, warm: true, far: 1 }), hold: 3800 },
+        { run: tell(5, { nw: 2, warm: true, far: 2, g: { zoom: 0.94, x: 0.75, y: 1.6 } }), hold: 4200 }
+      ]);
       return {
-        setLang: function (l) { ui.setLang(l); say(); st.invalidate(); },
-        dispose: function () { clearTimeout(timer); st.dispose(); host.textContent = ""; }
+        setLang: function (l) { ui.setLang(l); tour.setLang(l); reserve(); say(); },
+        dispose: function () { tour.stop(); clearTimeout(timer); st.dispose(); host.textContent = ""; }
       };
     }
   };
