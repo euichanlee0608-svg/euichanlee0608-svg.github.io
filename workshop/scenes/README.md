@@ -1,4 +1,4 @@
-# Workshop 3D scenes
+# Workshop scenes
 
 One file per scene, loaded only when the Workshop's Research tab opens. No build step.
 
@@ -29,4 +29,5 @@ Rules a scene must keep
 - With `ctx.reduced`, nothing moves on its own; controls still change the state instantly.
 - A drawing that is not measured or computed data says so in one short line inside the view (`.sc-note`).
 - It plays itself: `WS_KIT.tour(f, ctx, steps)` walks through the story (3 to 6 steps, 2.5 to 5 s each), each step setting the whole state and the sentence. The controls stay usable; touching anything pauses the tour. Call `tour.stop()` in `dispose()` and `tour.setLang()` in `setLang()`.
+- Form follows the subject (2026-12-29): 3D only when the thing itself is three-dimensional (`dft`). Numbers, comparisons, counts and trends are plain 2D SVG: a big number, two bars, N dots, one line. No invented metaphors. One picture, one sentence, at most one control.
 
